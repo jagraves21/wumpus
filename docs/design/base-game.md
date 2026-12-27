@@ -45,11 +45,11 @@ The arrow starts in the chamber ahead of the player and flies until something st
 
 1. If there is a living Wumpus in the chamber, the arrow kills it and stops. The Wumpus disappears, and so does its stench.
 2. If the way ahead is blocked or is the outer wall, the arrow stops.
-3. Otherwise, it flies on. **Proposal:** pits and treasure do not stop it.
+3. Otherwise, it flies on. Pits and treasure do not stop it.
 
 The player hears a scream when a Wumpus dies, wherever they are. If the arrow misses, the player hears nothing.
 
-**Proposal:** shooting straight into a wall still works as an action. It uses the arrow and scores as a shot.
+Shooting straight into a wall still works as an action. It uses the arrow and scores as a shot.
 
 ## What the Player Senses
 
@@ -109,4 +109,5 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
+- What does the Supmuw, a new creature, do? Nothing about it is settled except that it is in the game.
 - Does the player see their score during the hunt, or only at the end?

@@ -96,6 +96,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The senses are always in this order: glitter, breeze, stench, scream, and bump. |
 | 2026-12-27 | An action and its result both count toward the score. Moving into a pit scores both the move and the fall. |
 | 2026-12-27 | In a chamber with both a pit and a living Wumpus, the Wumpus causes the player's death. |
+| 2026-12-27 | A blocked chamber or the outer wall stops an arrow. An arrow flies over pits and treasure. |
+| 2026-12-27 | Shooting straight into a wall uses up the arrow and costs the same as any other shot. |
+| 2026-12-27 | There is a new creature in the game, called the Supmuw. |
 
 ## Open
 
@@ -105,7 +108,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 |---|---|
 | What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
-| What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
 | Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
 | Where is the player after a bump? | The player stays in the same room. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
@@ -114,8 +116,8 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
+| What does the Supmuw do? | Nothing is proposed yet. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
-| Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
