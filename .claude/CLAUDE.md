@@ -1,8 +1,10 @@
-# General Instructions
+# Instructions for Claude
+
+## General Instructions
 
 These instructions apply to all of the project owner's projects.
 
-## How to Write
+### How to Write
 
 These rules apply to everything you write, in any format, including Markdown, LaTeX, Word documents, websites, code comments, commit messages, and pull requests.
 
@@ -11,7 +13,12 @@ These rules apply to everything you write, in any format, including Markdown, La
 - If a phrase is too long to read easily in title case, make it a full sentence that ends with a period.
 - Within a table column, use all title case phrases or all sentences. Never mix the two.
 
-## How to Use Git and GitHub
+#### Markdown
+
+- Give every Markdown document exactly one top-level heading (`#`), and make it the document's title.
+- Start every section below it with `##`, and don't skip levels: a `###` goes inside a `##`, and a `####` goes inside a `###`.
+
+### How to Use Git and GitHub
 
 - The `main` branch is protected. Never push to it. Every change reaches it through a pull request.
 - Make every change on a branch. Commit and push often, because your machine can be lost at any time, and anything not pushed is lost with it.
@@ -20,23 +27,23 @@ These rules apply to everything you write, in any format, including Markdown, La
 - You may open pull requests, but never merge one unless the project owner explicitly tells you to. This includes turning on auto-merge. Permission to merge one pull request does not cover any other.
 - If you are not sure whether the owner meant for you to merge, ask again before you do.
 
-## How to Work
+### How to Work
 
 - Plan each part with the project owner before you write any code.
 - Write production-quality code that follows best programming practices and design patterns.
 - Record the owner's decisions in the repository, where every session can find them. Keep your own proposals separate until the owner agrees to them.
 
-## Where Files Go
+### Where Files Go
 
 - Put files that are only for Claude in `.claude/`. Everything outside it is written for people.
 - Never put something people need to know only in `.claude/`. When these instructions depend on a rule or a design, link to the document instead of copying it.
 - Keep scratch notes and drafts out of the repository.
 
-# This Project
+## This Project
 
 Wumpus is a grid-based variant of Hunt the Wumpus, written in Java. It is in its design phase, and there is no code yet. Don't add code or a build setup until every component has been planned with the owner.
 
-## Where Things Are
+### Where Things Are
 
 Paths start at the top level of the repository.
 
@@ -45,12 +52,12 @@ Paths start at the top level of the repository.
 - `docs/design.md` holds the architecture, for developers. It is a draft, and the parts not yet agreed are marked as proposals.
 - `docs/design/` holds one file per component, where that component is designed and discussed in detail.
 
-## Decisions
+### Decisions
 
 - When the owner makes or changes a decision, add it to `docs/decisions.md` in the same change, and update the manual or design document to match.
 - Record only what the owner decided under Decided. Your own proposals go under Open.
 
-## The Manual
+### The Manual
 
 - Write it in the style of an old NES game manual, and keep every rule exact.
 - Stay inside the fantasy: no "each game", settings, points, clues, omens, or shapes such as "rectangle" and "square".
@@ -58,6 +65,6 @@ Paths start at the top level of the repository.
 - Keep programming and implementation details out of it, such as which things can share a chamber.
 - Keep the Supmuw mostly a secret. Give rumors about it, but never explain how it behaves.
 
-## Commands
+### Commands
 
 None yet. Add the build, test, and lint commands here once the build is set up.

@@ -131,6 +131,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Files for developers and files for Claude are kept apart so that nobody confuses them. Everything that is only for Claude, including CLAUDE.md, goes in the .claude/ folder. Everything else in the repository is for people. |
 | 2026-12-27 | The title case rule applies to all writing, including LaTeX documents, Word documents, and websites. |
 | 2026-12-27 | The main branch is protected. Every change to it goes through a pull request, its history is linear, and pull requests are merged only as squash commits. |
+| 2026-12-27 | Every Markdown document has a single top-level heading. |
 
 ## Open
 
