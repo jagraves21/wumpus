@@ -37,8 +37,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Point values are configurable per game. |
 | 2026-12-27 | A game ends only when the player dies or leaves the maze from the room they started in. Nothing else ends it, including running out of arrows or killing the last Wumpus. |
 | 2026-12-27 | There are different world initialization strategies. Some generate the world randomly with a percent chance for each thing, some use fixed numbers, and some combine the two. |
-| 2026-12-27 | The starting room is always empty and always in the bottom left of the maze. |
-| 2026-12-27 | When a game has a fixed objective, such as killing the Wumpuses or finding the treasures, the maze must be winnable. Treasure cannot be walled off where it can't be reached. |
+| 2026-12-27 | Superseded in part (a hand-designed level can start in any empty chamber): the starting room is always empty and always in the bottom left of the maze. |
+| 2026-12-27 | Superseded in part (a hand-designed level does not have to be winnable): when a game has a fixed objective, such as killing the Wumpuses or finding the treasures, the maze must be winnable. Treasure cannot be walled off where it can't be reached. |
 | 2026-12-27 | Winnable does not mean solvable without risk: it may be impossible to work out safely where the treasure is. |
 | 2026-12-27 | Superseded in part (the player is told nothing about how many Supmuws there are): the player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
 | 2026-12-27 | The player always knows their starting position and where it is in the maze. This holds even if a later decision allows starts other than the bottom left. |
@@ -157,11 +157,26 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The initializer produces the maze and the game info. The game info tells the player the game mode, the maze size, the starting cell and direction, the number of arrows, all the point values, and the chance or count of each kind of thing, whichever was used. It is mostly for AI players. |
 | 2026-12-27 | The player is never told a chance or a count for Supmuws. |
 | 2026-12-27 | A replay is a real game. The replay player makes the recorded actions in the same maze, which works because nothing is random after the maze is made. |
-| 2026-12-27 | The recorder and the replay player are separate. The recorder is in the server, and it saves the starting maze, the game info, the actions, the final score, and the version of the rules. |
+| 2026-12-27 | Superseded in part (the recorder saves what is needed to make the maze again, not the maze or the game info): the recorder and the replay player are separate. The recorder is in the server, and it saves the starting maze, the game info, the actions, the final score, and the version of the rules. |
 | 2026-12-27 | The player is told when a friendly Supmuw gives them food and when a hostile Supmuw kills them, but not why it was friendly or hostile. They have to work that out for themselves. |
 | 2026-12-27 | The player is meant to deduce from the manual that Supmuws exist, and to learn about them the more they play. The point values for food and for killing a Supmuw are still sent to the player. |
 | 2026-12-27 | When the player moves into the chamber of a friendly Supmuw that has already given its food, they are told that it has nothing to give them. |
 | 2026-12-27 | In a chamber with both a living Wumpus and a hostile Supmuw, the Wumpus causes the player's death. |
+| 2026-12-27 | There are two initializers: a random one and one for hand-designed levels. |
+| 2026-12-27 | In the random initializer, each kind of thing gets either a chance or a count, never both. Different kinds can use different ones, such as a 20% chance of a pit and exactly 5 Wumpuses. |
+| 2026-12-27 | The random initializer is told the game mode and requires a seed. The same settings always give the same maze. The player is never told the seed. |
+| 2026-12-27 | A random maze must have at least one Wumpus, all of which can be killed, in Slay the Beasts!, and at least one treasure, all of which can be reached, in Claim the Treasure! |
+| 2026-12-27 | A random maze must be winnable without killing a Supmuw. The player may have to kill Wumpuses to win in either game mode. |
+| 2026-12-27 | The random initializer fills the maze in this order: blocked cells, pits, treasures, Wumpuses, and Supmuws. A maze that is not winnable is thrown away and another is made from the same generator, up to 1,000 times. |
+| 2026-12-27 | Settings that can never work are refused right away with a reason. |
+| 2026-12-27 | By default, the player faces north at the start. |
+| 2026-12-27 | The smallest maze is 4 by 4, and the largest is 20 by 20. |
+| 2026-12-27 | A hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
+| 2026-12-27 | A hand-designed level does not have to be winnable, and it does not have to have a Wumpus or a treasure, so the player might win just by leaving. The designer gets a warning in these cases. Every other rule still applies, such as a pit and a treasure never sharing a cell. |
+| 2026-12-27 | For a hand-designed level, the player is told the exact number of each thing except Supmuws. |
+| 2026-12-27 | A saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
+| 2026-12-27 | A saved game also holds the final score and the version of the rules, to show when a rule has changed. |
+| 2026-12-27 | The manual does not promise that there is always a way to win. |
 
 ## Open
 
@@ -175,7 +190,6 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
-| Which way do the initializers face the player at the start? | North. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
@@ -192,6 +206,8 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
+| How exactly does the random initializer roll? | A chance is a whole percent from 0 to 100. Cells are visited one row at a time, from south to north, and from west to east within a row. |
+| How are points written in a level file? | Each amount has its own line, such as `Points for Shoot: -20`. |
 
 ## Later
 
@@ -199,14 +215,8 @@ These wait until the rules are settled.
 
 | Question | Current Proposal |
 |---|---|
-| What does winnable require when the objective is killing every Wumpus? | There is at least one arrow per Wumpus, and every Wumpus can be shot from a room the player can reach. |
-| What happens if percent chances produce no Wumpus or no treasure when the objective needs one? | Guarantee at least one. |
 | Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
-| Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, it is the one exception to showing all settings. |
 | Which map version is built first? | Nothing is proposed yet. |
-| What are the smallest and largest allowed mazes? | The smallest is 4 by 4, and the largest is 20 by 20. |
-| How does a person design a level by hand? | They write a plain text file with the settings and a picture of the maze. |
-| Must a hand-designed level be winnable? | Yes, it goes through the same check as any other maze. |
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
 | Is there a level editor in the GUI? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |

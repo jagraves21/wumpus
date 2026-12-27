@@ -25,9 +25,9 @@ It knows nothing about networks, screens, or difficulty levels, so it can be tes
 
 ### Initializers
 
-Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/initializers.md#game-info) that tells the player how it was set up. A game can use percent chances, counts, or a level that a person designed by hand.
+Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/initializers.md#game-info) that tells the player how it was set up. There are two initializers. The random one is given a chance or a count for each kind of thing, and a seed. The hand-designed one reads a level file that a person wrote.
 
-**Proposal:** the rules for a legal and winnable maze are checked in one place, whichever initializer made it. Hand-designed levels are stored as files.
+The same settings always give the same maze. A random maze must be winnable, but a hand-designed one does not have to be.
 
 ### Server
 
@@ -43,17 +43,26 @@ The server does not accept "move north". The player must be turned to face north
 
 #### Saved Games and Replays
 
-The recorder is part of the server. It observes a game and saves these:
+The recorder is part of the server. It observes a game and saves a record of it. The record does not hold the maze, only what is needed to make it again:
 
-- The Starting Maze
-- The Game Info
-- Every Action, in Order
-- The Final Score
-- The Version of the Rules
+| Saved | For a Random Maze | For a Hand-Designed Level |
+| --- | --- | --- |
+| How to Make the Maze | The Settings, Including the Seed | The Text of the Level File |
+| Every Action, in Order | Yes | Yes |
+| [Hash of the Starting Maze](design/initializers.md#the-maze-as-text) | Yes | Not Needed, Because the File Holds the Maze |
+| Final Score | Yes | Yes |
+| Version of the Rules | Yes | Yes |
 
-A replay is a real game. A special initializer builds the same maze from the record, and the replay player takes the place of the client and makes the recorded actions. The base game has no randomness, so everything else, such as the senses and the score, comes out the same as before. The GUI draws a replay like any other game.
+The text of a level file is saved in the record itself, so editing the file later does not break old replays.
 
-If the rules change later, an old record could play out differently. The version of the rules and the final score show when a replay no longer matches its record.
+A replay is a real game. The same initializer makes the same maze again, and the replay player takes the place of the client and makes the recorded actions. The base game has no randomness, so everything else, such as the senses and the score, comes out the same as before. The GUI draws a replay like any other game.
+
+Two changes can make an old record impossible to replay:
+
+- **The Random Initializer Changes:** the same seed can then give a different maze, and the hash no longer matches.
+- **The Rules Change:** the same actions can then play out differently, and the version of the rules or the final score no longer matches.
+
+In either case, the person is told that the game can no longer be replayed.
 
 **Proposal:** only a finished game can be replayed, because a replay shows the true maze.
 

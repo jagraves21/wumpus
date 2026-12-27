@@ -204,9 +204,9 @@ Finished your quest? Well done, but you still have to get out!
 | Slay the Beasts!    | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
 | Claim the Treasure! | You Leave with Every Treasure        | You Die, or Leave Without Them All   |
 
-Whatever your quest, there is always a way to do it. But nobody said it would be
-safe! Sometimes your senses cannot tell you which chamber is deadly, and you
-have to take a chance or turn back. Do you dare?
+Most quests can be done. But nobody said it would be safe! Sometimes your senses
+cannot tell you which chamber is deadly, and you have to take a chance or turn
+back. Do you dare?
 
 ## Glory
 
