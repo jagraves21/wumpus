@@ -103,6 +103,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | A pit's own chamber has a breeze, and a Wumpus's own chamber has a stench, as well as the four chambers around it. |
 | 2026-12-27 | The Supmuw gives the player food. The other details are still being worked out. |
 | 2026-12-27 | The manual and the point amounts are updated only after everything else is settled. |
+| 2026-12-27 | The Supmuw's food gives glory, just like treasure. |
+| 2026-12-27 | A Supmuw that smells a Wumpus acts like a Wumpus for as long as it smells one, as if a Wumpus had replaced it. |
 
 ## Open
 
@@ -120,7 +122,11 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| What does the Supmuw do? | It gives the player food. It may be sensed by a moo in the chambers around it. What the food does, the senses, and what happens if it is shot are still being discussed. |
+| How much glory is the Supmuw's food worth? | Maybe 100. |
+| Can a Supmuw that is acting like a Wumpus turn another Supmuw? | No, only a real Wumpus can. Otherwise, two Supmuws could keep each other turned forever. |
+| How often does a Supmuw give food? | Once, when the player walks into its chamber. |
+| What happens when the player shoots a Supmuw? | Nothing is proposed yet. |
+| How does the player sense a Supmuw? | It may moo in the chambers around it. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |

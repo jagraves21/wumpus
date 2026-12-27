@@ -51,6 +51,16 @@ The arrow starts in the chamber ahead of the player and flies until something st
 
 The player hears a scream when a Wumpus dies, wherever they are. If the arrow misses, the player hears nothing.
 
+## The Supmuw
+
+The Supmuw is a creature that gives the player food. The food is worth glory, just like treasure, but less.
+
+If a Supmuw smells a Wumpus, it acts like a Wumpus for as long as it smells one. While that lasts, treat the Supmuw as if a Wumpus had replaced it: it has a stench, and it kills a player who walks in. When the stench is gone, it is a Supmuw again.
+
+**Proposal:** only a real Wumpus can turn a Supmuw. Otherwise, two Supmuws next to each other could keep each other turned after the last Wumpus is dead.
+
+**Proposal:** the food is given once, when the player walks into the chamber.
+
 ## What the Player Senses
 
 After each player action, the base game produces the player's senses. There are five, always in the order below, and each is either true or false.
@@ -110,5 +120,8 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- What does the Supmuw, a new creature, do? It is friendly and gives the player food, and it may be sensed by a moo. The details are still being discussed.
+- Can a Supmuw that is acting like a Wumpus turn another Supmuw?
+- What happens when the player shoots a Supmuw, in either form?
+- Does the Supmuw moo, and where is the moo heard?
+- Can a Supmuw share a chamber with anything?
 - Does the player see their score during the hunt, or only at the end?
