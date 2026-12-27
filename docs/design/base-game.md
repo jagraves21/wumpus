@@ -12,7 +12,11 @@ The base game holds the maze, applies each player action, and keeps the score. I
 | Player | Their Chamber, the Way They Face, Their Arrows, and the Treasures They Carry |
 | Hunt | The Quest, the Glory Amounts, the Score, and Whether the Hunt Is Over |
 
-**Proposal:** a chamber's position is its column and row, both counted from 1. The chamber in the southwest corner is column 1, row 1.
+A chamber's position is its column and row, both counted from 0.
+
+**Proposal:** the chamber in the southwest corner is column 0, row 0. Columns count up to the east, and rows count up to the north. In a maze 5 chambers wide and 4 high, the northeast corner is column 4, row 3.
+
+The implementation does not have to store the maze in any particular way. A 2D array is a good fit, and a 1D array mapped to columns and rows would also work. **Proposal:** the choice stays hidden inside the maze, and everything else asks for a chamber by its column and row.
 
 **Proposal:** the player faces north when the hunt begins.
 
