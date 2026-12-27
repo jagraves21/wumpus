@@ -173,8 +173,7 @@ have to take a chance or turn back. Do you dare?
 
 Every action can win or cost you glory, and so can every twist of fate. Your
 score at the end of the hunt is the total of every action you take and
-everything that befalls you. The following tables show the default amounts, but
-they can be changed to make the game more challenging:
+everything that befalls you. The following tables show the default amounts:
 
 ### Actions
 
@@ -195,6 +194,8 @@ they can be changed to make the game more challenging:
 | Wumpus        | You Kill It  | +500  |
 | Wumpus        | It Kills You | −1000 |
 | Pit           | You Fall In  | −1000 |
+
+These amounts can be changed to make the hunt more challenging.
 
 The maze is waiting, hunter. Ready your bow, follow your nose, and good luck.
 **You're going to need it!**
