@@ -20,7 +20,7 @@ An initializer sets up a new game. It takes the settings for one hunt and produc
 | Setting | What It Can Be |
 | --- | --- |
 | Width and Height | Whole Numbers, Which Can Be Different |
-| Quest | Slay the Beasts, or Claim the Treasure |
+| Quest | Slay the Beasts!, or Claim the Treasure! |
 | Starting Chamber | Any Chamber, Though Every Current Initializer Uses the Southwest Corner |
 | Starting Direction | North, South, East, or West |
 | Arrows | A Count |
@@ -29,7 +29,7 @@ An initializer sets up a new game. It takes the settings for one hunt and produc
 
 The player knows all of these before the hunt begins.
 
-The initializer sets the starting chamber and the way the player faces. The manual says that the hunt starts in the southwest corner, but only the initializers enforce that. They are written generally enough that it could be changed later.
+The initializer sets the starting chamber and the way the player faces. It can be any chamber in the maze. Starting in the southwest corner is an implementation detail of the current initializers, so the manual does not mention it.
 
 **Proposal:** the player faces north at the start.
 
@@ -50,8 +50,8 @@ The player must be able to complete the quest, but might have to take a risk to 
 
 | Quest | What Must Be Possible |
 | --- | --- |
-| Slay the Beasts | The player can shoot every Wumpus. |
-| Claim the Treasure | The player can reach every treasure. |
+| Slay the Beasts! | The player can shoot every Wumpus. |
+| Claim the Treasure! | The player can reach every treasure. |
 
 **Proposal:** the check plays as a hunter who can see the whole maze:
 
@@ -83,7 +83,7 @@ Throwing mazes away shifts the odds slightly, so a 20% chance of a pit is the ch
 
 ```text
 Name: The First Cave
-Quest: Claim the Treasure
+Quest: Claim the Treasure!
 Arrows: 2
 
 . . T . .

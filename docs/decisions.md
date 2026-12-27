@@ -122,6 +122,10 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The manual keeps the Supmuw mostly a secret. It gives only rumors about the creature and the moo, and does not say that the Supmuw can act like a Wumpus. |
 | 2026-12-27 | The manual lists the glory for food and for killing a Supmuw. It does not say where the food comes from, and the penalty is only a hint that killing a Supmuw is bad. |
 | 2026-12-27 | By default, food is worth +100, and killing a Supmuw costs 500. |
+| 2026-12-27 | Starting in the southwest corner is an implementation detail, and the manual does not mention it. The documentation and the code are general enough that the hunt could start in any chamber. |
+| 2026-12-27 | The quests are named "Slay the Beasts!" and "Claim the Treasure!". The exclamation points are part of the names. |
+| 2026-12-27 | The manual describes each thing in the maze in its own subsection and ends that section with a summary table. |
+| 2026-12-27 | The manual lists the senses in the order the game gives them, and lists grab first among the player's choices. |
 
 ## Open
 
