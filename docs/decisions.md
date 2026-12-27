@@ -93,7 +93,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Chamber positions are counted from 0. The implementation does not have to use a 2D array, but it seems like a good idea. A 1D array mapped to 2D is also possible. |
 | 2026-12-27 | The initializers set the starting chamber and the way the player faces, and they enforce where the hunt starts. The base game does not assume either one. The initializers are written generally enough that the start could be changed later. |
 | 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
-| 2026-12-27 | The senses are always in this order: glitter, breeze, stench, scream, and bump. |
+| 2026-12-27 | Superseded (the moo and the whimper were added): the senses are always in this order: glitter, breeze, stench, scream, and bump. |
 | 2026-12-27 | An action and its result both count toward the score. Moving into a pit scores both the move and the fall. |
 | 2026-12-27 | In a chamber with both a pit and a living Wumpus, the Wumpus causes the player's death. |
 | 2026-12-27 | A blocked chamber or the outer wall stops an arrow. An arrow flies over pits and treasure. |
@@ -111,6 +111,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | There is one penalty for killing a Supmuw, regardless of its form. |
 | 2026-12-27 | The Supmuw's food is a one-time reward. The player gets it automatically when they move into a friendly Supmuw's chamber. |
 | 2026-12-27 | The Supmuw always moos, even while it is acting like a Wumpus. |
+| 2026-12-27 | An arrow that kills a Wumpus, or a Supmuw acting like one, causes a scream. An arrow that kills a friendly Supmuw causes a whimper. Silence means the arrow missed. |
+| 2026-12-27 | The senses are always in this order: glitter, breeze, stench, moo, scream, whimper, and bump. |
 
 ## Open
 
@@ -131,9 +133,8 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | How much glory is the Supmuw's food worth? | Maybe 100. |
 | What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
 | Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
-| Where does the moo go in the order of the senses? | It goes after the stench: glitter, breeze, stench, moo, scream, and bump. |
 | Must the player kill turned Supmuws to win "Slay the Beasts"? | No, only real Wumpuses count. |
-| Is there a scream when a Supmuw dies? | Nothing is proposed yet. |
+| Can a Supmuw share a chamber with anything? | It can share only with treasure. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |

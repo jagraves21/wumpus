@@ -45,11 +45,11 @@ If a chamber holds both a pit and a living Wumpus, the Wumpus kills the player, 
 
 The arrow starts in the chamber ahead of the player and flies until something stops it:
 
-1. If there is a living Wumpus in the chamber, the arrow kills it and stops. The Wumpus disappears, and so does its stench.
+1. If there is a living Wumpus or Supmuw in the chamber, the arrow kills it and stops. The creature disappears, and so do its stench and its moo.
 2. If the way ahead is blocked or is the outer wall, the arrow stops.
 3. Otherwise, it flies on. Pits and treasure do not stop it.
 
-The player hears a scream when a Wumpus dies, wherever they are. If the arrow misses, the player hears nothing.
+The player hears a scream when a Wumpus dies, or when a Supmuw that is acting like one dies. The player hears a whimper when a friendly Supmuw dies. Both are heard wherever the player is. If the arrow misses, the player hears nothing.
 
 ## The Supmuw
 
@@ -73,7 +73,7 @@ The player gets the food automatically when they move into the chamber of a frie
 
 ## What the Player Senses
 
-After each player action, the base game produces the player's senses. There are six, and each is either true or false. The order below is always the same. **Proposal:** the moo comes after the stench.
+After each player action, the base game produces the player's senses. There are seven, always in the order below, and each is either true or false.
 
 | Sense | It Is True When |
 | --- | --- |
@@ -81,18 +81,19 @@ After each player action, the base game produces the player's senses. There are 
 | Breeze | There is a pit in the player's own chamber, or directly north, south, east, or west. |
 | Stench | There is a living Wumpus in the player's own chamber, or directly north, south, east, or west. |
 | Moo | There is a Supmuw in the player's own chamber, or directly north, south, east, or west. |
-| Scream | The player's last action was a shot that killed a Wumpus. |
+| Scream | The player's last action was a shot that killed a Wumpus, or a Supmuw acting like one. |
+| Whimper | The player's last action was a shot that killed a friendly Supmuw. |
 | Bump | The player's last action was a move into something solid. |
 
 Two of the same danger feel the same as one. Senses are never diagonal.
 
 A pit's own chamber has a breeze, and a living Wumpus's own chamber has a stench. A player who walks into either one dies, so they sense it only as they die. It also shows when the true maze is drawn.
 
-The glitter, breeze, stench, and moo describe where the player is, so they stay true while the player stays there and nothing changes. The scream and the bump describe what just happened, so they are true for only one action.
+The glitter, breeze, stench, and moo describe where the player is, so they stay true while the player stays there and nothing changes. The scream, whimper, and bump describe what just happened, so they are true for only one action.
 
 **Proposal:** each sense also has a name, so nothing has to rely on its position alone. For example, `breeze: false, stench: true` is hard to mix up.
 
-**Proposal:** all six senses are given after every action, including turns, and once when the hunt begins.
+**Proposal:** all seven senses are given after every action, including turns, and once when the hunt begins.
 
 **Proposal:** senses are worked out from the maze each time and never stored, so a stench cannot outlast its Wumpus.
 
@@ -132,6 +133,5 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- Is there a scream when a Supmuw dies?
 - Can a Supmuw share a chamber with anything?
 - Does the player see their score during the hunt, or only at the end?
