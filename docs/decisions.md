@@ -46,8 +46,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
 | 2026-12-27 | This phase is only about getting the rules of the game down, like the instruction manual a player is given. Implementation details come later. |
 | 2026-12-27 | When the goal is treasure, the player must get all of it. They can leave without all the treasures, but then they lose. |
-| 2026-12-27 | Superseded in part (each game now sets the points for a failed action, and they can be 0): an action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
-| 2026-12-27 | Shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
+| 2026-12-27 | Agrees with the later one-cost rule, which replaced the separate amounts for failed actions: an action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
+| 2026-12-27 | Superseded (each action now has one cost): shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
 | 2026-12-27 | Repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
@@ -56,8 +56,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual does not include an example hunt. |
 | 2026-12-27 | The game manual does not include a section on the player's map. The three map versions are still planned. |
 | 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
-| 2026-12-27 | Actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
-| 2026-12-27 | Example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
+| 2026-12-27 | Superseded in part (each action now has one cost, whatever the outcome): actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
+| 2026-12-27 | Superseded in part (failed actions now cost the same as any other): example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
 | 2026-12-27 | The game manual is written like an old NES game manual that excites you to play. It stays inside the fantasy, so it does not talk about "each game", its settings, or shapes such as "rectangle" and "square". |
 | 2026-12-27 | The game manual calls each space in the maze a chamber, not a room. |
 | 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
@@ -98,6 +98,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | In a chamber with both a pit and a living Wumpus, the Wumpus causes the player's death. |
 | 2026-12-27 | A blocked chamber or the outer wall stops an arrow. An arrow flies over pits and treasure. |
 | 2026-12-27 | Shooting straight into a wall uses up the arrow and costs the same as any other shot. |
+| 2026-12-27 | Every action has one cost, and the outcome does not matter. A shot costs the same whether it hits a Wumpus or a wall, a grab costs the same with or without treasure, and a move costs the same even if the player bumps. |
 | 2026-12-27 | There is a new creature in the game, called the Supmuw. |
 
 ## Open
@@ -116,7 +117,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| What does the Supmuw do? | Nothing is proposed yet. |
+| What does the Supmuw do? | This is on hold. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |

@@ -22,16 +22,18 @@ The [initializer](initializers.md) sets the starting chamber and the way the pla
 
 ## Actions
 
-| Action | It Works When | What Happens |
-| --- | --- | --- |
-| Turn Left | It always works. | The player turns a quarter of the way around to the left. |
-| Turn Right | It always works. | The player turns a quarter of the way around to the right. |
-| Move | The chamber ahead is not blocked and is inside the maze. | The player enters the chamber ahead. |
-| Shoot | The player has an arrow. | The player has one less arrow, and it flies straight ahead. |
-| Grab | There is treasure in the player's chamber. | The player picks up the treasure, and its glitter is gone. |
-| Leave | The player is in the starting chamber. | The hunt ends. |
+Every action has a cost, and the player pays it every time. The outcome does not matter.
 
-An action that fails changes nothing except the score, and the player is told that it failed. A failed move is a bump. The report never says whether the player hit the outer wall or a blocked chamber.
+| Action | What Happens |
+| --- | --- |
+| Turn Left | The player turns a quarter of the way around to the left. |
+| Turn Right | The player turns a quarter of the way around to the right. |
+| Move | The player enters the chamber ahead, or bumps if something solid is there. |
+| Shoot | An arrow flies straight ahead, if the player has one left. |
+| Grab | The player picks up the treasure in their chamber, if there is one. |
+| Leave | The hunt ends, if the player is in the starting chamber. |
+
+The player is told when an action does nothing, such as grabbing where there is no treasure. A bump never says whether the player hit the outer wall or a blocked chamber.
 
 ### Entering a Chamber
 
@@ -48,8 +50,6 @@ The arrow starts in the chamber ahead of the player and flies until something st
 3. Otherwise, it flies on. Pits and treasure do not stop it.
 
 The player hears a scream when a Wumpus dies, wherever they are. If the arrow misses, the player hears nothing.
-
-Shooting straight into a wall still works as an action. It uses the arrow and scores as a shot.
 
 ## What the Player Senses
 
@@ -69,7 +69,7 @@ The glitter, breeze, and stench describe where the player is, so they stay true 
 
 **Proposal:** each sense also has a name, so nothing has to rely on its position alone. For example, `breeze: false, stench: true` is hard to mix up.
 
-**Proposal:** all five senses are given after every action, including turns, and once when the hunt begins. Along with them, the base game says whether the action worked, because the player does not sense a failed grab, shot, or attempt to leave.
+**Proposal:** all five senses are given after every action, including turns, and once when the hunt begins.
 
 **Proposal:** senses are worked out from the maze each time and never stored, so a stench cannot outlast its Wumpus.
 
@@ -77,13 +77,12 @@ The glitter, breeze, and stench describe where the player is, so they stay true 
 
 The score is the total of every action and everything that happens to the player. Each game can set its own amounts. The defaults are in the [game manual](../manual.md#glory).
 
-- Turning left and turning right each have their own amount.
-- Move, shoot, grab, and leave each have one amount for when they work and one for when they fail.
+- Turn left, turn right, move, shoot, grab, and leave each have one cost, whatever the outcome.
 - Grabbing a treasure, killing a Wumpus, being killed by a Wumpus, and falling into a pit each have an amount.
 
 Scoring as much as possible is not a quest. It is mostly a goal for AI players, and it needs no special rules because every hunt has a score.
 
-An action and its result both count. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
+Anything that happens as a result counts on top of the cost. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 
 ## How the Hunt Ends
 
@@ -109,5 +108,5 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- What does the Supmuw, a new creature, do? Nothing about it is settled except that it is in the game.
+- What does the Supmuw, a new creature, do? This is on hold.
 - Does the player see their score during the hunt, or only at the end?

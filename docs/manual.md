@@ -177,14 +177,17 @@ everything that befalls you. The following tables show the default amounts:
 
 ### Actions
 
-| Action     | Glory If It Works | Glory If It Fails |
-| ---------- | ----------------- | ----------------- |
-| Turn Left  | 0                 | Never Fails       |
-| Turn Right | 0                 | Never Fails       |
-| Move       | −1                | 0                 |
-| Shoot      | −10               | 0                 |
-| Grab       | 0                 | 0                 |
-| Leave      | 0                 | 0                 |
+Every action has its price, and you pay it whether or not the action does you
+any good!
+
+| Action     | Glory |
+| ---------- | ----- |
+| Turn Left  | 0     |
+| Turn Right | 0     |
+| Move       | −1    |
+| Shoot      | −10   |
+| Grab       | 0     |
+| Leave      | 0     |
 
 ### Triumphs and Tragedies
 
