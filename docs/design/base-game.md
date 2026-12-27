@@ -69,6 +69,8 @@ The score is the total of every action and everything that happens to the player
 - Move, shoot, grab, and leave each have one amount for when they work and one for when they fail.
 - Grabbing a treasure, killing a Wumpus, being killed by a Wumpus, and falling into a pit each have an amount.
 
+Scoring as much as possible is not a quest. It is mostly a goal for AI players, and it needs no special rules because every hunt has a score.
+
 **Proposal:** an action and its result both count. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall.
 
 ## How the Hunt Ends
@@ -95,5 +97,4 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- Is there a third quest, to score as much as possible? The manual leaves it out, but an earlier decision lists it as an example.
 - Does the player see their score during the hunt, or only at the end?

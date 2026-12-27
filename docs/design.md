@@ -64,7 +64,7 @@ An easy client lets the player simply say which way to go, and sends the turns f
 
 #### AI Clients
 
-An AI can play the game through a client of its own. **Proposal:** it connects like any other client, and gets the same information a person would. It needs no GUI.
+An AI can play the game through a client of its own. Scoring as much as possible is mostly a goal for AI players, and it is not a quest. **Proposal:** it connects like any other client, and gets the same information a person would. It needs no GUI.
 
 #### Replay Client
 

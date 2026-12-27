@@ -33,7 +33,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Walking into a pit or a living Wumpus always kills the player. |
 | 2026-12-27 | A room cannot have two pits, two Wumpuses, or two treasures. |
 | 2026-12-27 | A pit and a treasure cannot share a room. Other combinations are allowed: Wumpus with treasure, and Wumpus with pit. |
-| 2026-12-27 | The winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
+| 2026-12-27 | Superseded in part (maximizing the score is not a quest): the winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
 | 2026-12-27 | Point values are configurable per game. |
 | 2026-12-27 | A game ends only when the player dies or leaves the maze from the room they started in. Nothing else ends it, including running out of arrows or killing the last Wumpus. |
 | 2026-12-27 | There are different world initialization strategies. Some generate the world randomly with a percent chance for each thing, some use fixed numbers, and some combine the two. |
@@ -89,6 +89,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The server can save games, and a special client replays them. |
 | 2026-12-27 | Each part of the project has its own Markdown file where it is designed and discussed. |
 | 2026-12-27 | The goal of the design phase is a repository with all the instructions needed to build the project. It will then be given to a new Claude project, which will try to build the whole game in one attempt. |
+| 2026-12-27 | Scoring as much as possible is not a quest. It is mostly for AI players, not human ones. |
 
 ## Open
 
@@ -110,7 +111,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What kills the player in a chamber with both a pit and a living Wumpus? | The Wumpus does, and only one death is scored. |
 | Do an action and its result both count toward the score? | Yes. Moving into a pit scores the move and the fall. |
 | Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
-| Is scoring as much as possible still a quest? | Nothing is proposed yet. The manual leaves it out. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
@@ -139,7 +139,11 @@ These wait until the rules are settled.
 | Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
 | Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, it is the one exception to showing all settings. |
 | Which map version is built first? | Nothing is proposed yet. |
-| What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
+| What are the smallest and largest allowed mazes? | The smallest is 4 by 4, and the largest is 20 by 20. |
+| How does a person design a level by hand? | They write a plain text file with the settings and a picture of the maze. |
+| Must a hand-designed level be winnable? | Yes, it goes through the same check as any other maze. |
+| What are the settings for an ordinary game? | Nothing is proposed yet. |
+| Is there a level editor in the GUI? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
 | Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
