@@ -108,5 +108,5 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- What does the Supmuw, a new creature, do? This is on hold.
+- What does the Supmuw, a new creature, do? It is friendly and gives the player a gift, and it may be sensed by a moo. The details are still being discussed.
 - Does the player see their score during the hunt, or only at the end?

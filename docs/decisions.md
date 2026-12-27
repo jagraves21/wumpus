@@ -117,7 +117,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| What does the Supmuw do? | This is on hold. |
+| What does the Supmuw do? | It is friendly and gives the player a gift. It may be sensed by a moo in the chambers around it. The gift, the senses, and what happens if it is shot are still being discussed. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
