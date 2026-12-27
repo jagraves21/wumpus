@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="An example maze with one Wumpus, one pit, one treasure and one blocked room" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="40" y="34" font-size="15" font-weight="600" fill="#1f1f1e">What the maze is hiding, and the clues it gives</text>
+  <rect x="176" y="144" width="136" height="88" fill="#d03b3b" fill-opacity="0.16"/>
+  <rect x="312" y="232" width="136" height="88" fill="#d03b3b" fill-opacity="0.16"/>
+  <rect x="584" y="56" width="136" height="88" fill="#2e9e4f" fill-opacity="0.16"/>
+  <rect x="312" y="144" width="136" height="88" fill="#a8a69e" fill-opacity="0.6"/>
+  <rect x="40" y="320" width="136" height="88" fill="#2a78d6" fill-opacity="0.14"/>
+  <line x1="176" x2="176" y1="56" y2="408" stroke="#a8a69e"/>
+  <line x1="312" x2="312" y1="56" y2="408" stroke="#a8a69e"/>
+  <line x1="448" x2="448" y1="56" y2="408" stroke="#a8a69e"/>
+  <line x1="584" x2="584" y1="56" y2="408" stroke="#a8a69e"/>
+  <line x1="40" x2="720" y1="144" y2="144" stroke="#a8a69e"/>
+  <line x1="40" x2="720" y1="232" y2="232" stroke="#a8a69e"/>
+  <line x1="40" x2="720" y1="320" y2="320" stroke="#a8a69e"/>
+  <rect x="40" y="56" width="680" height="352" fill="none" stroke="#1f1f1e" stroke-width="3"/>
+  <text x="244" y="105" text-anchor="middle" fill="#5c5b57">Stench</text>
+  <text x="108" y="193" text-anchor="middle" fill="#5c5b57">Stench</text>
+  <text x="244" y="193" text-anchor="middle" font-weight="600" fill="#1f1f1e">Wumpus</text>
+  <text x="380" y="193" text-anchor="middle" font-weight="600" fill="#1f1f1e">Blocked</text>
+  <text x="244" y="271" text-anchor="middle" fill="#5c5b57">Stench</text>
+  <text x="244" y="291" text-anchor="middle" fill="#5c5b57">Breeze</text>
+  <text x="380" y="281" text-anchor="middle" font-weight="600" fill="#1f1f1e">Pit</text>
+  <text x="516" y="281" text-anchor="middle" fill="#5c5b57">Breeze</text>
+  <text x="380" y="369" text-anchor="middle" fill="#5c5b57">Breeze</text>
+  <text x="652" y="95" text-anchor="middle" font-weight="600" fill="#1f1f1e">Treasure</text>
+  <text x="652" y="115" text-anchor="middle" fill="#5c5b57">Glitter</text>
+  <text x="108" y="369" text-anchor="middle" font-weight="600" fill="#1f1f1e">You start here</text>
+</svg>

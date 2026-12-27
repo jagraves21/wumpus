@@ -1,7 +1,5 @@
 # Hunt the Wumpus: Game Manual
 
-> **Draft.** A few of these rules are proposals that have not been confirmed yet. They are listed under [Open](decisions.md#open) in the decision log.
-
 You are a hunter in a dark maze. Somewhere in it are Wumpuses, bottomless pits and treasure. You cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
 
 ## Your goal
@@ -22,7 +20,7 @@ Some rooms are blocked and cannot be entered from any side. You cannot see a blo
 
 ## What you know before you start
 
-You are told all of the game's settings:
+You are told all of the game’s settings:
 
 - the size of the maze and where you start
 - your objective
@@ -52,23 +50,9 @@ A maze can have more than one of each, but a room never has two of the same thin
 - **No clue is good news.** If a room has no breeze and no stench, every room next to it is free of pits and Wumpuses.
 - **Wumpuses never move.** A stench stays where it is until the Wumpus dies.
 
-An example maze, showing what it is hiding and the clues it gives. You never see this view while playing.
+![An example maze with one Wumpus, one pit, one treasure and one blocked room](images/example-maze.svg)
 
-```text
-+------------+------------+------------+------------+------------+
-|            |   Stench   |            |            |  Treasure  |
-|            |            |            |            |  Glitter   |
-+------------+------------+------------+------------+------------+
-|   Stench   |   WUMPUS   |  BLOCKED   |            |            |
-|            |            |            |            |            |
-+------------+------------+------------+------------+------------+
-|            |   Stench   |    PIT     |   Breeze   |            |
-|            |   Breeze   |            |            |            |
-+------------+------------+------------+------------+------------+
-|   START    |            |   Breeze   |            |            |
-|            |            |            |            |            |
-+------------+------------+------------+------------+------------+
-```
+*An example maze. You never see this view while playing.*
 
 North is up. The blocked room and the rooms holding the Wumpus and the pit are hidden from you until you find them out.
 

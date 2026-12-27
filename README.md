@@ -10,7 +10,7 @@ The game is being designed and cannot be played yet. The rules are still being s
 
 ## Documentation
 
-- [Game manual](docs/manual.md): how to play
+- [Game manual](docs/manual.md): how to play. This is a draft, and a few rules are [still to be confirmed](docs/decisions.md#open)
 - [Design document](docs/design.md): the proposed architecture, for developers
 - [Decision log](docs/decisions.md): what has been decided and what is still open
 
