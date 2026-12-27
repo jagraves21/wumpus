@@ -106,7 +106,12 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
-| Which way does the player face at the start? | Nothing is proposed yet. |
+| Which way does the player face at the start? | North. |
+| What kills the player in a chamber with both a pit and a living Wumpus? | The Wumpus does, and only one death is scored. |
+| Do an action and its result both count toward the score? | Yes. Moving into a pit scores the move and the fall. |
+| Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
+| Is scoring as much as possible still a quest? | Nothing is proposed yet. The manual leaves it out. |
+| Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
 | Does the base game keep the score? | Yes. |
@@ -136,6 +141,7 @@ These wait until the rules are settled.
 | Which map version is built first? | Nothing is proposed yet. |
 | What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](design.md), where each part not yet agreed is marked as a proposal. |
+| How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
 | Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
 | How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |
