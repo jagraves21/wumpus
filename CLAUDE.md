@@ -5,7 +5,7 @@ A grid-based variant of Hunt the Wumpus. The project is in its rules phase: ther
 ## Where Things Are
 
 - `docs/decisions.md` is the decision log. Read it before starting work.
-- `docs/manual.md` holds the rules, written for the player. Keep programming out of it.
+- `docs/manual.md` holds the rules, written for the player in the style of an old NES game manual. Stay inside the fantasy, and keep every rule exact. Call each space in the maze a chamber, not a room. Keep programming out of it.
 - `docs/design.md` holds the architecture, for developers. It is a draft, not an agreed plan.
 
 ## Conventions
