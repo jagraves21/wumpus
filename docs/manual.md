@@ -1,6 +1,6 @@
 # Hunt the Wumpus: Game Manual
 
-You are a hunter in a dark maze. Somewhere in it are Wumpuses, bottomless pits and treasure. You cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
+You are a hunter in a maze. Somewhere in it are Wumpuses, bottomless pits and treasure. The maze is so poorly lit that you cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
 
 ## Your Goal
 
