@@ -40,7 +40,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The starting room is always empty and always in the bottom left of the maze. |
 | 2026-12-27 | When a game has a fixed objective, such as killing the Wumpuses or finding the treasures, the maze must be winnable. Treasure cannot be walled off where it can't be reached. |
 | 2026-12-27 | Winnable does not mean solvable without risk: it may be impossible to work out safely where the treasure is. |
-| 2026-12-27 | The player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
+| 2026-12-27 | Superseded in part (the player is told nothing about how many Supmuws there are): the player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
 | 2026-12-27 | The player always knows their starting position and where it is in the maze. This holds even if a later decision allows starts other than the bottom left. |
 | 2026-12-27 | The maze can be any rectangle. It does not have to be square. |
 | 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
@@ -86,13 +86,13 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | In the easy, medium, and hard clients, the player can mark where they think there are pits, Wumpuses, and other things. |
 | 2026-12-27 | Clients can be written in languages other than Java. |
 | 2026-12-27 | There will be AI clients, so that an AI can play the game. |
-| 2026-12-27 | The server can save games, and a special client replays them. |
+| 2026-12-27 | Superseded in part (a replay is a real game played by a replay player): the server can save games, and a special client replays them. |
 | 2026-12-27 | Each part of the project has its own Markdown file where it is designed and discussed. |
 | 2026-12-27 | The goal of the design phase is a repository with all the instructions needed to build the project. It will then be given to a new Claude project, which will try to build the whole game in one attempt. |
 | 2026-12-27 | Scoring as much as possible is not a quest. It is mostly for AI players, not human ones. |
 | 2026-12-27 | Chamber positions are counted from 0. The implementation does not have to use a 2D array, but it seems like a good idea. A 1D array mapped to 2D is also possible. |
 | 2026-12-27 | The initializers set the starting chamber and the way the player faces, and they enforce where the hunt starts. The base game does not assume either one. The initializers are written generally enough that the start could be changed later. |
-| 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
+| 2026-12-27 | Superseded in part (there are no senses after the action that ends the game): after each player action, the base game produces the player's senses. Each sense is true or false. |
 | 2026-12-27 | Superseded (the moo and the whimper were added): the senses are always in this order: glitter, breeze, stench, scream, and bump. |
 | 2026-12-27 | An action and its result both count toward the score. Moving into a pit scores both the move and the fall. |
 | 2026-12-27 | In a chamber with both a pit and a living Wumpus, the Wumpus causes the player's death. |
@@ -118,7 +118,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | A chamber holds at most one of each kind of thing. A pit and a treasure still never share a chamber. The player is not told, because these are implementation details. |
 | 2026-12-27 | If a chamber holds a pit and a friendly Supmuw, the player dies before they get the food. |
 | 2026-12-27 | The "Slay the Beasts" quest counts only real Wumpuses, not Supmuws that are acting like one. |
-| 2026-12-27 | The server sends the score along with the senses. The client decides whether to show it. |
+| 2026-12-27 | Superseded in part (the score now goes with the result of each action): the server sends the score along with the senses. The client decides whether to show it. |
 | 2026-12-27 | The manual keeps the Supmuw mostly a secret. It gives only rumors about the creature and the moo, and does not say that the Supmuw can act like a Wumpus. |
 | 2026-12-27 | The manual lists the glory for food and for killing a Supmuw. It does not say where the food comes from, and the penalty is only a hint that killing a Supmuw is bad. |
 | 2026-12-27 | By default, food is worth +100, and killing a Supmuw costs 500. |
@@ -133,6 +133,35 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The main branch is protected. Every change to it goes through a pull request, its history is linear, and pull requests are merged only as squash commits. |
 | 2026-12-27 | Every Markdown document has a single top-level heading. |
 | 2026-12-27 | The decision log is for Claude, so it is in the .claude/ folder, at .claude/decisions.md. |
+| 2026-12-27 | The moo is heard in the Supmuw's own chamber and in the four chambers around it. |
+| 2026-12-27 | After a Supmuw gives its food, it stays in its chamber and still moos. |
+| 2026-12-27 | Being killed by a Supmuw that is acting like a Wumpus scores the same as being killed by a Wumpus, even if there is also a pit in the chamber. |
+| 2026-12-27 | A blocked chamber holds nothing. |
+| 2026-12-27 | Superseded in part (there are no senses after the action that ends the game): all seven senses are given once when the hunt begins, and then after every action, including turns. |
+| 2026-12-27 | Once the hunt is over, the base game refuses every action. |
+| 2026-12-27 | Arrows are limited. |
+| 2026-12-27 | The player must leave alive to win. |
+| 2026-12-27 | Column 0, row 0 is the southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
+| 2026-12-27 | Each sense has a name as well as its place in the order. Senses are worked out from the maze each time and never stored. |
+| 2026-12-27 | There is no chance in the base game. The same maze and the same actions always give the same results. |
+| 2026-12-27 | The base game knows nothing about networks, screens, or difficulty levels, and it hides how it stores the maze. |
+| 2026-12-27 | Superseded in part (the observers are now the server, the GUI, and the recorder): the base game uses the Observer pattern. It receives an action, applies it, and then broadcasts what happened to its observers. The observers are the server's GUI, the messaging system that reports back to the player, and the saved game. |
+| 2026-12-27 | Superseded in part (every observer now gets the same broadcasts, and the GUI and the recorder also get a read-only view of the maze): there are two kinds of updates. The messaging system gets only what the player is allowed to know: the senses, the score, and whether the action failed. The server's GUI and the saved game get the true maze. |
+| 2026-12-27 | The base game document follows the flow of the manual but uses programming terms: the maze, what can be in it and what each thing does, the player's actions, the points, and then the two game modes at the end. |
+| 2026-12-27 | In the base game document, a chamber is a cell, glory is points, a hunt is a game, and a quest is a game mode. The manual keeps its own words. |
+| 2026-12-27 | The default point values are listed in the base game document as well as in the manual, so the two must be kept the same. |
+| 2026-12-27 | The game and the maze are separate. The game holds the maze, the player, the score, and the game info, and it has all the rules. The maze is only the grid and what is in each cell. |
+| 2026-12-27 | The game broadcasts four things: the start, the senses, the result of each action, and game over. It broadcasts the senses whenever it wants an action, and game over is a separate broadcast after the last result. |
+| 2026-12-27 | The result of an action holds the action, whether it succeeded (true or false), a text message, and the score so far. |
+| 2026-12-27 | The observers are the server, which sends every broadcast to the player, the GUI, which draws the maze, and the recorder. The GUI and the recorder get a read-only view of the true maze, and the player's side never does. |
+| 2026-12-27 | The initializer produces the maze and the game info. The game info tells the player the game mode, the maze size, the starting cell and direction, the number of arrows, all the point values, and the chance or count of each kind of thing, whichever was used. It is mostly for AI players. |
+| 2026-12-27 | The player is never told a chance or a count for Supmuws. |
+| 2026-12-27 | A replay is a real game. The replay player makes the recorded actions in the same maze, which works because nothing is random after the maze is made. |
+| 2026-12-27 | The recorder and the replay player are separate. The recorder is in the server, and it saves the starting maze, the game info, the actions, the final score, and the version of the rules. |
+| 2026-12-27 | The player is told when a friendly Supmuw gives them food and when a hostile Supmuw kills them, but not why it was friendly or hostile. They have to work that out for themselves. |
+| 2026-12-27 | The player is meant to deduce from the manual that Supmuws exist, and to learn about them the more they play. The point values for food and for killing a Supmuw are still sent to the player. |
+| 2026-12-27 | When the player moves into the chamber of a friendly Supmuw that has already given its food, they are told that it has nothing to give them. |
+| 2026-12-27 | In a chamber with both a living Wumpus and a hostile Supmuw, the Wumpus causes the player's death. |
 
 ## Open
 
@@ -141,18 +170,12 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Question | Current Proposal |
 |---|---|
 | What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
-| Are arrows limited? | Yes. |
 | Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
 | Where is the player after a bump? | The player stays in the same room. |
-| Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
-| Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| How many Supmuws are in the maze: is the player told? | Nothing is proposed yet. The manual keeps the Supmuw mostly a secret, but an earlier decision says the player knows all the settings. |
-| What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
-| Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
@@ -161,7 +184,6 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Should players have to log in? | No, not in the first version. A player gives a name and gets a random token for reconnecting. |
 | Is each of the five parts its own package? | Yes, and each is also a separate build module, so that a client cannot use the true maze by mistake. |
 | Is there a sixth part for the messages between clients and the server? | Yes. It is a written specification in a text format such as JSON, so that a client in any language can follow it. |
-| What does a saved game hold? | It holds the settings, the starting maze, and every action with its result. |
 | When can a game be replayed? | Only after it is finished, because a replay shows the true maze. |
 | What kind of AI will play: hand-written logic, one that learns from many games, or a language model? | Nothing is proposed yet. |
 | Are the difficulty levels separate programs? | No, they are one client with different settings. |
@@ -169,6 +191,7 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
 | What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
+| Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
 
 ## Later
 

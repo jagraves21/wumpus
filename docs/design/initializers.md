@@ -2,7 +2,7 @@
 
 > **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed.
 
-An initializer sets up a new game. It takes the settings for one hunt and produces a maze that is ready to play, which it hands to the [base game](base-game.md).
+An initializer sets up a new game. It takes the settings for one hunt and produces a maze that is ready to play and the [game info](#game-info) that describes it. It hands both to the [base game](base-game.md).
 
 ## Kinds of Initializers
 
@@ -25,9 +25,9 @@ An initializer sets up a new game. It takes the settings for one hunt and produc
 | Starting Direction | North, South, East, or West |
 | Arrows | A Count |
 | Glory Amounts | The Defaults, or Any Whole Numbers |
-| Blocked Chambers, Pits, Treasures, and Wumpuses | A Percent or a Count for Each |
+| Blocked Chambers, Pits, Treasures, Wumpuses, and Supmuws | A Percent or a Count for Each |
 
-The player knows all of these before the hunt begins.
+The player knows all of these before the hunt begins, except for anything about Supmuws.
 
 The initializer sets the starting chamber and the way the player faces. It can be any chamber in the maze. Starting in the southwest corner is an implementation detail of the current initializers, so the manual does not mention it.
 
@@ -37,12 +37,32 @@ The initializer sets the starting chamber and the way the player faces. It can b
 
 **Proposal:** for a hand-designed level, the player is told how many of each thing there are.
 
+## Game Info
+
+The game info is what the player is told about the setup. The initializer creates it, because a finished maze cannot say what the chances were. The base game sends it to the player when the game starts.
+
+| Game Info | Example |
+| --- | --- |
+| Quest | Claim the Treasure! |
+| Maze Size | 8 Wide, 6 High |
+| Starting Chamber and Direction | Column 0, Row 0, Facing North |
+| Arrows | 3 |
+| Pits | 20% Chance in Each Chamber |
+| Treasures | Exactly 5 |
+| Wumpuses | Exactly 2 |
+| Blocked Chambers | 10% Chance in Each Chamber |
+| Glory Amounts | Every Action and Event, with Its Amount |
+
+Each amount is marked as either a chance or a count, whichever the initializer used. This is mostly for AI players, which can use it in their calculations, but human players may want to see it too.
+
+The game info never holds a chance or a count for Supmuws. The glory amounts still include the ones for food and for killing a Supmuw, as the manual does.
+
 ## What Makes a Maze Legal
 
 - The starting chamber is empty, wherever it is.
 - A chamber holds at most one of each kind of thing.
 - A pit and a treasure never share a chamber. Any other combination is allowed.
-- **Proposal:** a blocked chamber holds nothing.
+- A blocked chamber holds nothing.
 
 ## What Makes a Maze Winnable
 
