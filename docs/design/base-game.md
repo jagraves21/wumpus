@@ -83,7 +83,7 @@ The score is the total of every action and everything that happens to the player
 
 Scoring as much as possible is not a quest. It is mostly a goal for AI players, and it needs no special rules because every hunt has a score.
 
-**Proposal:** an action and its result both count. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall.
+An action and its result both count. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 
 ## How the Hunt Ends
 

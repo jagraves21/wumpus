@@ -94,6 +94,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The initializers set the starting chamber and the way the player faces, and they enforce where the hunt starts. The base game does not assume either one. The initializers are written generally enough that the start could be changed later. |
 | 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
 | 2026-12-27 | The senses are always in this order: glitter, breeze, stench, scream, and bump. |
+| 2026-12-27 | An action and its result both count toward the score. Moving into a pit scores both the move and the fall. |
 
 ## Open
 
@@ -114,7 +115,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Which way do the initializers face the player at the start? | North. |
 | What kills the player in a chamber with both a pit and a living Wumpus? | The Wumpus does, and only one death is scored. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
-| Do an action and its result both count toward the score? | Yes. Moving into a pit scores the move and the fall. |
 | Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
