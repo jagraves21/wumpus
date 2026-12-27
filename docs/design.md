@@ -19,8 +19,8 @@ The manual is written as if these proposals were agreed. They are not decisions 
 | Question | Proposal |
 | --- | --- |
 | What stops an arrow besides a Wumpus and the outer walls? | Blocked rooms stop it. It passes over pits and treasure. |
-| What do you hear when an arrow hits? | A Scream, Heard Anywhere in the Maze |
-| What can score points? | Grabbing Treasure, Killing a Wumpus, Each Action, Each Arrow Shot, and Dying |
+| What do you hear when an arrow hits? | You hear a scream, wherever you are in the maze. |
+| What can score points? | Grabbing treasure, killing a Wumpus, each action, each arrow shot and dying can all score points. |
 | Does every action have separate values for working and failing, as shooting does? | Yes, so moving and bumping, for example, can be worth different amounts. |
 | Is leaving its own action? | Yes, so walking back through the starting room does not end the game by accident. |
 
@@ -176,7 +176,7 @@ A change ships only when formatting, linting, static checks, tests and the produ
 
 | Test Type | What It Proves |
 | --- | --- |
-| Rule Examples | Each Step of Turn Resolution, Including Edge Cases Such as Shooting with the Last Arrow |
+| Rule Examples | Each step of turn resolution is correct, including edge cases such as shooting with the last arrow. |
 | Property Tests | For any seed: a fixed-objective maze is winnable. For any command sequence: positions stay valid, arrows never increase, finished games stay finished. |
 | Replay Tests | A recorded game gives the same events after every change. |
 | Balance Simulation | A scripted hunter plays thousands of seeded games, so difficulty is measured, not guessed. |

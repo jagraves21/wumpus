@@ -26,7 +26,9 @@ You are told all of the game’s settings:
 - Your Objective
 - What Everything Is Worth in Points
 - How Many Arrows You Have
-- What Is in the Maze: Either the Exact Number of Each Thing, or the Chance of Finding It in Any One Room
+- What Is in the Maze
+
+For what is in the maze, you are told either the exact number of each thing, or the chance of finding it in any one room.
 
 You are not told where anything is.
 
@@ -118,9 +120,11 @@ Point values change from game to game, and you see them before you start. These 
 - Grabbing a Treasure
 - Killing a Wumpus
 - Each Action You Take
-- Each Action That Fails, Which Can Have a Different Value from One That Works
+- Each Action That Fails
 - Leaving the Maze Alive
 - Dying
+
+An action that fails can have a different value from one that works.
 
 ## Your Map
 

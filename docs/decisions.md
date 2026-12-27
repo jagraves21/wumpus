@@ -52,6 +52,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
 | 2026-12-27 | Repository layout: README.md, CLAUDE.md and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
 | 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
+| 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
 
 ## Open
 
@@ -59,19 +60,19 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 
 | Question | Current Proposal |
 |---|---|
-| What exists in the world? | Squares, outer walls, the player, Wumpuses, pits, treasure, arrows and warnings (stench, breeze). Other pickups are left out. |
+| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
 | What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
-| What does the player hear when an arrow hits a Wumpus? | A scream, heard anywhere in the maze. |
-| Does a room next to both a dead and a living Wumpus still have a stench? | Yes, from the living one. |
-| Where is the player after a bump? | In the same room as before. |
+| What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
+| Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
+| Where is the player after a bump? | The player stays in the same room. |
 | Is leaving the maze its own action? | Yes. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | Which events score points? | Each kind of action (move, shoot, grab, leave) has its own cost, plus points for collecting a treasure, killing a Wumpus, leaving alive and dying. |
 | Do actions other than shooting have separate values for success and failure? | Yes: moving or bumping, grabbing, and leaving. |
-| What does "no turns" mean? | No winding passages between rooms, so each move goes straight to the adjacent square. |
-| Which rules differ from the original Hunt the Wumpus, and how? | Directions proposed so far: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
+| What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
+| Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
 ## Later
 
@@ -79,11 +80,11 @@ These wait until the rules are settled.
 
 | Question | Current Proposal |
 |---|---|
-| What does winnable require when the objective is killing every Wumpus? | At least one arrow per Wumpus, and every Wumpus can be shot from a room the player can reach. |
+| What does winnable require when the objective is killing every Wumpus? | There is at least one arrow per Wumpus, and every Wumpus can be shot from a room the player can reach. |
 | What happens if percent chances produce no Wumpus or no treasure when the objective needs one? | Guarantee at least one. |
 | Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
-| Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, as the one exception to showing all settings. |
-| Which map version is built first? | None Yet |
-| What are the smallest and largest allowed mazes? | None Yet |
-| What is the architecture? | The one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
-| What are the platform and language? | None Yet |
+| Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, it is the one exception to showing all settings. |
+| Which map version is built first? | Nothing is proposed yet. |
+| What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
+| What is the architecture? | It is the one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
+| What are the platform and language? | Nothing is proposed yet. |
