@@ -71,6 +71,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual has a section on the senses that explains the stench, the breeze, the glitter, and the scream one by one. |
 | 2026-12-27 | The game manual does not include the "Become a Legend" quest, which was to win as much glory as you can. |
 | 2026-12-27 | In the manual's example amounts, turning left and turning right are both 0. |
+| 2026-12-27 | The amounts in the manual's Glory tables are the game's defaults, not just examples. They can be changed to make the game more challenging. The score is the total at the end of the game. |
 
 ## Open
 
@@ -90,7 +91,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which way does the player face at the start? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Nothing is proposed yet. |
-| What does the manual say instead of "points"? | It says "glory" for points and the score. |
+| What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
 ## Later

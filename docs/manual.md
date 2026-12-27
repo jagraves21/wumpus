@@ -172,9 +172,9 @@ have to take a chance or turn back. Do you dare?
 ## Glory
 
 Every action can win or cost you glory, and so can every twist of fate. Your
-glory is the total of every action you take and everything that befalls you.
-Every hunt sets its own amounts, and you learn them before you set out. These
-are examples.
+score is the end-of-game total of every action you take and everything that
+befalls you. The following tables show the default amounts, but they can be
+changed to make the game more challenging:
 
 ### Actions
 
