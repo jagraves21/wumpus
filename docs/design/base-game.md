@@ -62,6 +62,8 @@ The player hears a scream when a Wumpus dies, or when a Supmuw that is acting li
 
 ## The Supmuw
 
+The manual keeps most of this section a secret from the player.
+
 The Supmuw is a creature that gives the player food. The food is worth glory, just like treasure, but less.
 
 If a Supmuw smells a Wumpus, it acts like a Wumpus for as long as it smells one. While that lasts, treat the Supmuw as if a Wumpus had replaced it: it has a stench, and it kills a player who walks in. When the stench is gone, it is a Supmuw again.

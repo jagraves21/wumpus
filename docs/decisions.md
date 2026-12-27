@@ -119,6 +119,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | If a chamber holds a pit and a friendly Supmuw, the player dies before they get the food. |
 | 2026-12-27 | The "Slay the Beasts" quest counts only real Wumpuses, not Supmuws that are acting like one. |
 | 2026-12-27 | The server sends the score along with the senses. The client decides whether to show it. |
+| 2026-12-27 | The manual keeps the Supmuw mostly a secret. It gives only rumors about the creature and the moo, and does not say that the Supmuw can act like a Wumpus. |
+| 2026-12-27 | The manual lists the glory for food and for killing a Supmuw. It does not say where the food comes from, and the penalty is only a hint that killing a Supmuw is bad. |
+| 2026-12-27 | By default, food is worth +100, and killing a Supmuw costs 500. |
 
 ## Open
 
@@ -136,7 +139,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| How much glory is the Supmuw's food worth? | Maybe 100. |
+| How many Supmuws are in the maze: is the player told? | Nothing is proposed yet. The manual keeps the Supmuw mostly a secret, but an earlier decision says the player knows all the settings. |
 | What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
 | Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |

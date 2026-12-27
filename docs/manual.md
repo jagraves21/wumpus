@@ -49,12 +49,18 @@ your quest:
 
 ## What Lurks in the Maze
 
-| In the Chamber  | What You Sense                                                 | If You Walk In                          |
-| --------------- | -------------------------------------------------------------- | --------------------------------------- |
-| Wumpus          | A Stench in the Chambers Directly North, South, East, and West | It Kills You                            |
-| Pit             | A Breeze in the Chambers Directly North, South, East, and West | You Fall to Your Death                  |
-| Treasure        | A Glitter, Only in the Same Chamber                            | You Are Safe and Can Grab It            |
-| Blocked Chamber | Nothing                                                        | You Bump into It and Stay Where You Are |
+| In the Chamber  | What You Sense                                                            | If You Walk In                          |
+| --------------- | ------------------------------------------------------------------------- | --------------------------------------- |
+| Wumpus          | A Stench, There and in the Chambers Directly North, South, East, and West | It Kills You                            |
+| Pit             | A Breeze, There and in the Chambers Directly North, South, East, and West | You Fall to Your Death                  |
+| Treasure        | A Glitter, Only in the Same Chamber                                       | You Are Safe and Can Grab It            |
+| Blocked Chamber | Nothing                                                                   | You Bump into It and Stay Where You Are |
+
+### The Supmuw
+
+Old hunters whisper of another creature in the maze. Some swear it saved them
+from starving. Others went looking for it and never came back. Nobody can agree
+on what it is, but they all give the same advice: listen before you shoot!
 
 ## Trust Your Senses
 
@@ -63,9 +69,9 @@ each one is telling you!
 
 ### The Stench
 
-Phew! A foul smell hangs in the air. A Wumpus is lurking in a chamber right next
-to you, to the north, south, east, or west. The stench stays until that Wumpus
-is dead.
+Phew! A foul smell hangs in the air. Something deadly is lurking in a chamber
+right next to you, to the north, south, east, or west. Is it the Wumpus? Your
+nose seems to think so!
 
 ### The Breeze
 
@@ -79,11 +85,15 @@ Something sparkles in the dark! There is treasure in the very chamber where you
 stand. You never see the glitter from the chamber next door, so you have to walk
 in to find it. Grab the treasure before you move on!
 
+### The Moo
+
+Moo? Down here? You must be hearing things. Aren't you?
+
 ### The Scream
 
-A terrible scream echoes through the maze! Your arrow has struck a Wumpus, and
-the beast is dead. You hear the scream wherever you are. If you shoot and hear
-nothing, you missed.
+A terrible scream echoes through the maze! Your arrow has struck something, and
+it is dead. It certainly sounded like a Wumpus! You hear the scream wherever you
+are. If you shoot and hear nothing, you missed.
 
 ### Secrets of the Wise Hunter
 
@@ -127,12 +137,13 @@ chamber? They feel exactly the same!
 
 ### Shoot
 
-Let an arrow fly straight ahead of you! It keeps going until it hits a Wumpus, a
-blocked chamber, or the outer wall. It sails right over pits and treasure.
+Let an arrow fly straight ahead of you! It keeps going until it hits a living
+creature, a blocked chamber, or the outer wall. It sails right over pits and
+treasure.
 
 If your arrow hits a Wumpus, a terrible scream tells you so, wherever you are.
-The Wumpus is gone, and so is its stench! Each arrow kills only one Wumpus. And
-if you hear nothing? You missed.
+The Wumpus is gone, and so is its stench! Each arrow kills only one creature.
+And if you hear nothing? You missed.
 
 ### Grab
 
@@ -194,7 +205,9 @@ any good!
 | What You Meet | What Happens | Glory |
 | ------------- | ------------ | ----- |
 | Treasure      | You Grab It  | +1000 |
+| Food          | You Find It  | +100  |
 | Wumpus        | You Kill It  | +500  |
+| Supmuw        | You Kill It  | −500  |
 | Wumpus        | It Kills You | −1000 |
 | Pit           | You Fall In  | −1000 |
 

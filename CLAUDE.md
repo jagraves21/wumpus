@@ -5,7 +5,7 @@ A grid-based variant of Hunt the Wumpus. The project is in its design phase, and
 ## Where Things Are
 
 - `docs/decisions.md` is the decision log. Read it before starting work.
-- `docs/manual.md` holds the rules, written for the player in the style of an old NES game manual. Stay inside the fantasy (no "each game", settings, points, clues, omens, or shapes such as "rectangle" and "square"), and keep every rule exact. Call each space in the maze a chamber, not a room. Keep programming and implementation details out of it, such as which things can share a chamber.
+- `docs/manual.md` holds the rules, written for the player in the style of an old NES game manual. Stay inside the fantasy (no "each game", settings, points, clues, omens, or shapes such as "rectangle" and "square"), and keep every rule exact. Call each space in the maze a chamber, not a room. Keep programming and implementation details out of it, such as which things can share a chamber. Keep the Supmuw mostly a secret: give rumors about it, but never explain how it behaves.
 - `docs/design.md` holds the architecture, for developers. It is a draft, and the parts not yet agreed are marked as proposals.
 - `docs/design/` holds one file per component, where that component is designed and discussed in detail.
 
