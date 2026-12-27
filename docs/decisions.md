@@ -7,7 +7,7 @@ What has been decided about the game and the project, and what is still open. Re
 | Date | Decision |
 |---|---|
 | 2026-12-26 | The game should be production quality and follow best programming practices and design patterns. |
-| 2026-12-26 | Design comes first. Platform and language are deliberately not chosen yet. |
+| 2026-12-26 | Superseded in part (the language is now Java): design comes first. Platform and language are deliberately not chosen yet. |
 | 2026-12-26 | Decisions and shared project material are kept where all threads can access them. |
 | 2026-12-26 | The game is a variant on Hunt the Wumpus. Its rules may differ from the original. |
 | 2026-12-26 | Superseded in part (the player now turns to face a direction): the world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
@@ -72,6 +72,18 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual does not include the "Become a Legend" quest, which was to win as much glory as you can. |
 | 2026-12-27 | In the manual's example amounts, turning left and turning right are both 0. |
 | 2026-12-27 | The amounts in the manual's Glory tables are the game's defaults, not just examples. They can be changed to make the game more challenging. The score is the total at the end of the game. |
+| 2026-12-27 | The game is written in Java. |
+| 2026-12-27 | Each component is planned out before anything is written. |
+| 2026-12-27 | The project has five main parts: the base game (the maze, and how the player moves and interacts with it), the game initializers, a server, the clients, and a GUI. |
+| 2026-12-27 | There are different initializers for different setups, such as percent chances or counts of pits, treasures, and Wumpuses. A person can also design a level by hand. |
+| 2026-12-27 | A player connects to a server and gets a game. What appears to the player to be the game is a client. |
+| 2026-12-27 | The server does not accept "move north". The player must turn to face north and then move. An easy client can make the turns for the player, and a harder client makes the player do it. |
+| 2026-12-27 | The server can show the true state of the maze as the player goes through it. The clients can reuse the server's GUI components. |
+| 2026-12-27 | The easy client shows the whole maze under a light fog, and fills in breezes and stenches as the player finds them. |
+| 2026-12-27 | The medium client shows the player's location in the maze, but does not mark or remember what the player senses. |
+| 2026-12-27 | The hard client shows everything as black, so it is hard for the player to know even where they are. |
+| 2026-12-27 | The nightmare client shows no maze and gives only text messages. |
+| 2026-12-27 | In the easy, medium, and hard clients, the player can mark where they think there are pits, Wumpuses, and other things. |
 
 ## Open
 
@@ -90,7 +102,16 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which way does the player face at the start? | Nothing is proposed yet. |
-| When turning has a cost, can the player still say to move north, south, east, or west? | Nothing is proposed yet. |
+| When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
+| Does the medium client make the turns for the player? | Nothing is proposed yet. |
+| Does the base game keep the score? | Yes. |
+| Does the player choose the type of game when they connect? | Yes. |
+| Should players have to log in? | No, not in the first version. A player gives a name and gets a random token for reconnecting. |
+| Is each of the five parts its own package? | Yes, and each is also a separate build module, so that a client cannot use the true maze by mistake. |
+| Is there a sixth part for the messages between clients and the server? | Yes. |
+| Are the difficulty levels separate programs? | No, they are one client with different settings. |
+| Is the map that works things out, such as marking safe chambers, still wanted? | Nothing is proposed yet. None of the four clients has it. |
+| Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
 | What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
@@ -106,6 +127,6 @@ These wait until the rules are settled.
 | Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, it is the one exception to showing all settings. |
 | Which map version is built first? | Nothing is proposed yet. |
 | What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
-| What is the architecture? | It is the one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
-| What are the platform and language? | Nothing is proposed yet. |
+| What is the architecture? | It is the one in the [design document](design.md), where each part not yet agreed is marked as a proposal. |
+| Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |
