@@ -26,9 +26,10 @@ find your way back to the chamber where you began and escape the maze!
 
 ## The Maze
 
-The maze is a rectangle of square chambers, sealed in on every side by solid
-walls. Your hunt begins in the bottom left chamber. It is always empty, so take
-a deep breath. It may be your last easy moment!
+Row upon row of cold stone chambers stretch out into the darkness, sealed in on
+every side by solid walls. Your hunt begins in the chamber at the southwest
+corner. It is always empty, so take a deep breath. It may be your last easy
+moment!
 
 Beware of blocked chambers! They are solid, and you cannot enter them from any
 side. You cannot see a blocked chamber, either. You find it the hard way, by
