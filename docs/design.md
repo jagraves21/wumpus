@@ -33,9 +33,11 @@ Each initializer does the same job in a different way: it produces a maze that i
 
 The server holds the true maze. A player connects, specifies the type of game, and gets one. The server can show the true state of the maze as the player goes through it.
 
+After each action, the server sends the client the player's senses and score.
+
 The server does not accept "move north". The player must be turned to face north first, and then move.
 
-**Proposal:** the server sends a client only what the player has sensed, never the true maze. A client then cannot leak what it was never told.
+**Proposal:** the server never sends a client the true maze during a hunt. A client then cannot leak what it was never told.
 
 **Proposal:** there are no accounts in the first version. A player gives a name, and the server returns a random token that lets them reconnect to their game. Accounts can be added if there is ever a public server or a leaderboard.
 
@@ -55,6 +57,8 @@ The server saves games so that a special client can replay them.
 | Medium | Player's Location Shown | Not Marked or Remembered | Yes |
 | Hard | Everything Black | Not Marked or Remembered | Yes |
 | Nightmare | Nothing, Only Text Messages | Text Messages Only | No |
+
+Each client decides whether to show the score during the hunt.
 
 An easy client lets the player simply say which way to go, and sends the turns for them. A harder client makes the player turn.
 
@@ -107,7 +111,7 @@ Clients can be written in other languages, so they cannot rely on any of the pro
 1. A client connects and asks for a type of game.
 2. The server has an initializer build the maze, and tells the client what the player is allowed to know before the hunt.
 3. The client sends one action.
-4. The base game applies it, and the server sends back what the player senses.
+4. The base game applies it, and the server sends back what the player senses and the score so far.
 5. Steps 3 and 4 repeat until the player dies or leaves, and then the server sends the result and the score, and saves the game.
 
 ## Planning Order

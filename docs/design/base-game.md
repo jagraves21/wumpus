@@ -124,6 +124,8 @@ Scoring as much as possible is not a quest. It is mostly a goal for AI players, 
 
 Anything that happens as a result counts on top of the cost. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 
+The base game gives the score so far along with the senses, and the server sends both to the client. The client decides whether to show the score.
+
 ## How the Hunt Ends
 
 A hunt ends only when the player dies or leaves. Running out of arrows, killing the last Wumpus, or grabbing the last treasure does not end it.
@@ -145,7 +147,3 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 - Drawing, Which Belongs to the [GUI](gui.md)
 
 **Proposal:** there is no chance in the base game. The same maze and the same actions always give the same results.
-
-## Still to Settle
-
-- Does the player see their score during the hunt, or only at the end?

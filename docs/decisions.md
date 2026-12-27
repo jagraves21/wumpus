@@ -118,6 +118,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | A chamber holds at most one of each kind of thing. A pit and a treasure still never share a chamber. The player is not told, because these are implementation details. |
 | 2026-12-27 | If a chamber holds a pit and a friendly Supmuw, the player dies before they get the food. |
 | 2026-12-27 | The "Slay the Beasts" quest counts only real Wumpuses, not Supmuws that are acting like one. |
+| 2026-12-27 | The server sends the score along with the senses. The client decides whether to show it. |
 
 ## Open
 
@@ -139,7 +140,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
 | Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
-| Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
 | Does the base game keep the score? | Yes. |
