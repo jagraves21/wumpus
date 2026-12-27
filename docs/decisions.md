@@ -10,7 +10,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-26 | Design comes first. Platform and language are deliberately not chosen yet. |
 | 2026-12-26 | Decisions and shared project material are kept where all threads can access them. |
 | 2026-12-26 | The game is a variant on Hunt the Wumpus. Its rules may differ from the original. |
-| 2026-12-26 | The world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
+| 2026-12-26 | Superseded in part (the player now turns to face a direction): the world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
 | 2026-12-26 | The grid's edges are solid walls. |
 | 2026-12-26 | Grid size varies and is chosen as part of game setup. |
 | 2026-12-26 | Arrows fly in a straight line until they hit something. |
@@ -63,6 +63,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
 | 2026-12-27 | The game manual leaves out how the maze is put together, such as which things can share a chamber. Those rules still apply, but they are implementation details. |
 | 2026-12-27 | The game manual does not use the words "points", "actions", "clues", and "omens", because they break the immersion. It talks about what your senses tell you instead of clues. |
+| 2026-12-27 | The player always faces north, south, east, or west. Turning left or right is an action, and moving goes one chamber in the direction the player faces. |
+| 2026-12-27 | Turning left and turning right each have their own cost. The costs can be different or the same. |
+| 2026-12-27 | In easy versions of the game, turning costs 0 and the player can simply say to move north, south, east, or west. |
 
 ## Open
 
@@ -79,8 +82,10 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
+| Do arrows fly the way the player is facing? | Yes. In easy versions, the player can shoot in any direction without turning first. |
+| Which way does the player face at the start? | Nothing is proposed yet. |
+| When turning has a cost, can the player still say to move north, south, east, or west? | Nothing is proposed yet. |
 | What does the manual say instead of "points" and "actions"? | It says "glory" for points and the score, and "deeds" for actions. |
-| What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
 ## Later

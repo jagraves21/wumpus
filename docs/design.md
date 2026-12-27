@@ -19,6 +19,7 @@ The manual is written as if these proposals were agreed. They are not decisions 
 | Question | Proposal |
 | --- | --- |
 | What stops an arrow besides a Wumpus and the outer walls? | Blocked rooms stop it. It passes over pits and treasure. |
+| How do turning and facing work in the engine? | The core contract below was written before the player had a facing direction, so its commands still need to be updated. |
 | What do you hear when an arrow hits? | You hear a scream, wherever you are in the maze. |
 
 The rules started from the 1973 game, described on [Wikipedia](https://en.wikipedia.org/wiki/Hunt_the_Wumpus) and in [a documented port](https://gist.github.com/greggirwin/65e7ae806d70d81021f948c405606b36).

@@ -83,17 +83,26 @@ around them. Could you have worked out where the danger was?
 
 ## A Hunter's Deeds
 
-There are four deeds a hunter can do. Choose them wisely!
+There are five deeds a hunter can do. Choose them wisely!
+
+### Turn
+
+You are always facing north, south, east, or west. Turn left or right to face a
+new way. You stay in the same chamber, but choose with care! On some hunts every
+turn costs you glory, and a left turn may not cost the same as a right turn.
+
+On easier hunts, turning costs nothing, and you don't even have to think about
+it. Just choose north, south, east, or west, and off you go!
 
 ### Move
 
-Step boldly into the next chamber to the north, south, east, or west. If
+Step boldly into the chamber straight ahead, the way you are facing. If
 something solid is in the way, you feel a bump and stay where you are. Was it
 the outer wall or a blocked chamber? They feel exactly the same!
 
 ### Shoot
 
-Let an arrow fly to the north, south, east, or west! It flies in a straight line
+Let an arrow fly before you, the way you are facing! It flies in a straight line
 until it hits a Wumpus, a blocked chamber, or the outer wall. It sails right
 over pits and treasure.
 
@@ -150,12 +159,14 @@ are examples.
 
 ### Deeds
 
-| Deed  | Glory If It Works | Glory If It Fails |
-| ----- | ----------------- | ----------------- |
-| Move  | −1                | 0                 |
-| Shoot | −10               | 0                 |
-| Grab  | 0                 | 0                 |
-| Leave | 0                 | 0                 |
+| Deed       | Glory If It Works | Glory If It Fails |
+| ---------- | ----------------- | ----------------- |
+| Turn Left  | −1                | Never Fails       |
+| Turn Right | −1                | Never Fails       |
+| Move       | −1                | 0                 |
+| Shoot      | −10               | 0                 |
+| Grab       | 0                 | 0                 |
+| Leave      | 0                 | 0                 |
 
 ### Triumphs and Tragedies
 
