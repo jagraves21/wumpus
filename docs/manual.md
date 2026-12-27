@@ -195,7 +195,7 @@ everything that befalls you. The following tables show the default amounts:
 | Wumpus        | It Kills You | −1000 |
 | Pit           | You Fall In  | −1000 |
 
-These amounts can be changed to make the hunt more challenging.
+These amounts can be changed for a more challenging hunt.
 
 The maze is waiting, hunter. Ready your bow, follow your nose, and good luck.
 **You're going to need it!**
