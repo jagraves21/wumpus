@@ -112,11 +112,3 @@ Point values change from game to game, and you see them before you start. These 
 - Dying
 
 An action that fails can have a different value from one that works.
-
-## Your Map
-
-How much help you get depends on the version of the game you are playing:
-
-- **No Map.** You keep track of everything yourself.
-- **A Map of What You Have Found.** It shows the rooms you have visited, the clues in them, and where you bumped into something.
-- **A Map That Works Things Out.** It also shows what the clues prove, such as which rooms must be safe.
