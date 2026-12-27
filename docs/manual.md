@@ -180,8 +180,8 @@ These are examples.
 
 | Action     | Glory If It Works | Glory If It Fails |
 | ---------- | ----------------- | ----------------- |
-| Turn Left  | −1                | Never Fails       |
-| Turn Right | −1                | Never Fails       |
+| Turn Left  | 0                 | Never Fails       |
+| Turn Right | 0                 | Never Fails       |
 | Move       | −1                | 0                 |
 | Shoot      | −10               | 0                 |
 | Grab       | 0                 | 0                 |
