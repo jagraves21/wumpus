@@ -120,6 +120,12 @@ A terrible scream echoes through the maze! Your arrow has struck something, and
 it is dead. It certainly sounded like a Wumpus! You hear the scream wherever you
 are. If you shoot and hear nothing, you missed.
 
+### The Bump
+
+Ouch! You have walked into something solid, and you are still in the same
+chamber. It could be the outer wall, or it could be a blocked chamber. In the
+dark, they feel exactly the same!
+
 ### Secrets of the Wise Hunter
 
 - **Which way is the danger?** Your senses tell you that something is next to
@@ -162,8 +168,7 @@ turning left leaves you facing west. You stay in the same chamber when you turn.
 ### Move
 
 Step boldly into the chamber straight ahead of you. If something solid is in the
-way, you feel a bump and stay where you are. Was it the outer wall or a blocked
-chamber? They feel exactly the same!
+way, you feel a bump and stay where you are.
 
 ### Shoot
 
