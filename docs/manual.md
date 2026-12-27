@@ -81,7 +81,7 @@ North is up. The blocked chamber and the chambers holding the Wumpus and the pit
 are hidden from you until you find them out. Study the breezes and stenches
 around them. Could you have worked out where the danger was?
 
-## A Hunter's Actions
+## A Hunter's Choices
 
 In the darkness, it matters which way you are facing. You always face one of
 four directions: north, south, east, or west. When you move, you walk the way

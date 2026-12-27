@@ -67,7 +67,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Turning left and turning right each have their own cost. The costs can be different or the same. |
 | 2026-12-27 | In easy versions of the game, turning costs 0 and the player can simply say to move north, south, east, or west. |
 | 2026-12-27 | Arrows fly in the direction the player is facing. |
-| 2026-12-27 | The manual's section on what the player can do is called "A Hunter's Actions". It explains facing, turning, moving, and shooting, and says nothing about points or glory. |
+| 2026-12-27 | The manual's section on what the player can do is called "A Hunter's Choices". It explains facing, turning, moving, and shooting, and says nothing about points or glory. |
 
 ## Open
 
