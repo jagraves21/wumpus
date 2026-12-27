@@ -93,6 +93,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Chamber positions are counted from 0. The implementation does not have to use a 2D array, but it seems like a good idea. A 1D array mapped to 2D is also possible. |
 | 2026-12-27 | The initializers set the starting chamber and the way the player faces, and they enforce where the hunt starts. The base game does not assume either one. The initializers are written generally enough that the start could be changed later. |
 | 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
+| 2026-12-27 | The senses are always in this order: glitter, breeze, stench, scream, and bump. |
 
 ## Open
 
@@ -103,7 +104,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
 | What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
-| What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
 | Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
 | Where is the player after a bump? | The player stays in the same room. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
@@ -113,7 +113,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
 | What kills the player in a chamber with both a pit and a living Wumpus? | The Wumpus does, and only one death is scored. |
-| Which senses are there? | There are five: stench, breeze, glitter, bump, and scream. The bump and the scream are true for only one action. |
+| How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Do an action and its result both count toward the score? | Yes. Moving into a pit scores the move and the fall. |
 | Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |

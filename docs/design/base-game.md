@@ -47,27 +47,27 @@ The arrow starts in the chamber ahead of the player and flies until something st
 2. If the way ahead is blocked or is the outer wall, the arrow stops.
 3. Otherwise, it flies on. **Proposal:** pits and treasure do not stop it.
 
-**Proposal:** the player hears a scream when a Wumpus dies, wherever they are. If the arrow misses, the player hears nothing.
+The player hears a scream when a Wumpus dies, wherever they are. If the arrow misses, the player hears nothing.
 
 **Proposal:** shooting straight into a wall still works as an action. It uses the arrow and scores as a shot.
 
 ## What the Player Senses
 
-After each player action, the base game produces the player's senses. Each sense is either true or false.
+After each player action, the base game produces the player's senses. There are five, always in the order below, and each is either true or false.
 
 | Sense | It Is True When |
 | --- | --- |
-| Stench | There is a living Wumpus directly north, south, east, or west. |
-| Breeze | There is a pit directly north, south, east, or west. |
 | Glitter | There is treasure in the player's own chamber. |
-| Bump (**Proposal**) | The player's last action was a move into something solid. |
-| Scream (**Proposal**) | The player's last action was a shot that killed a Wumpus. |
+| Breeze | There is a pit directly north, south, east, or west. |
+| Stench | There is a living Wumpus directly north, south, east, or west. |
+| Scream | The player's last action was a shot that killed a Wumpus. |
+| Bump | The player's last action was a move into something solid. |
 
 Two of the same danger feel the same as one. Senses are never diagonal.
 
-The stench, breeze, and glitter describe where the player is, so they stay true while the player stays there and nothing changes. The bump and the scream describe what just happened, so they are true for only one action.
+The glitter, breeze, and stench describe where the player is, so they stay true while the player stays there and nothing changes. The scream and the bump describe what just happened, so they are true for only one action.
 
-**Proposal:** each sense has a name and is not known only by its position in a list. For example, `stench: true, breeze: false` is hard to mix up.
+**Proposal:** each sense also has a name, so nothing has to rely on its position alone. For example, `breeze: false, stench: true` is hard to mix up.
 
 **Proposal:** all five senses are given after every action, including turns, and once when the hunt begins. Along with them, the base game says whether the action worked, because the player does not sense a failed grab, shot, or attempt to leave.
 
