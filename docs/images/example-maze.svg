@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="An example maze with one Wumpus, one pit, one treasure, and one blocked chamber" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
   <rect width="760" height="440" fill="#ffffff"/>
-  <text x="40" y="34" font-size="15" font-weight="600" fill="#1f1f1e">What the Maze Is Hiding, and the Omens It Gives</text>
+  <text x="40" y="34" font-size="15" font-weight="600" fill="#1f1f1e">What the Maze Is Hiding, and What You Can Sense</text>
   <rect x="176" y="144" width="136" height="88" fill="#d03b3b" fill-opacity="0.16"/>
   <rect x="312" y="232" width="136" height="88" fill="#d03b3b" fill-opacity="0.16"/>
   <rect x="584" y="56" width="136" height="88" fill="#2e9e4f" fill-opacity="0.16"/>

@@ -5,12 +5,12 @@ passages waits a priceless treasure, guarded by a fearsome creature known as the
 **Wumpus**. But the Wumpus isn't your only worry. Bottomless pits and other
 deadly dangers lurk around every corner.
 
-You can't see what lies ahead in the darkness, but the chambers around you offer
-omens. Strange smells, distant sounds, and subtle warnings may be all that stand
+You can't see what lies ahead in the darkness, but your other senses can guide
+you. Strange smells, distant sounds, and subtle warnings may be all that stand
 between you and certain doom.
 
-Trust your instincts. Follow the omens. Find the treasure. And whatever you do,
-**make sure you find your way back out alive!**
+Trust your instincts. Follow your senses. Find the treasure. And whatever you
+do, **make sure you find your way back out alive!**
 
 ## Your Quest
 
@@ -50,24 +50,24 @@ your quest:
 
 ## What Lurks in the Maze
 
-| In the Chamber  | Its Omen                                                       | If You Walk In                          |
+| In the Chamber  | What You Sense                                                 | If You Walk In                          |
 | --------------- | -------------------------------------------------------------- | --------------------------------------- |
 | Wumpus          | A Stench in the Chambers Directly North, South, East, and West | It Kills You                            |
 | Pit             | A Breeze in the Chambers Directly North, South, East, and West | You Fall to Your Death                  |
 | Treasure        | A Glitter, Only in the Same Chamber                            | You Are Safe and Can Grab It            |
-| Blocked Chamber | None                                                           | You Bump into It and Stay Where You Are |
+| Blocked Chamber | Nothing                                                        | You Bump into It and Stay Where You Are |
 
-## Reading the Omens
+## Trust Your Senses
 
 Your nose and your wits will keep you alive. Learn these secrets well!
 
 - **Danger is one chamber away!** A breeze or a stench means the danger is right
-  next to you, to the north, south, east, or west. Omens never creep around
-  corners.
-- **But which way?** An omen tells you that something is next to you, but not in
-  which direction. Choose your next step with care!
-- **One pit or two?** Omens do not grow stronger. Two pits next to you feel
-  exactly the same as one.
+  next to you, to the north, south, east, or west. Neither one ever creeps
+  around corners.
+- **But which way?** Your senses tell you that something is next to you, but not
+  in which direction. Choose your next step with care!
+- **One pit or two?** The breeze does not grow stronger. Two pits next to you
+  feel exactly the same as one.
 - **Double trouble!** A chamber can have a breeze and a stench at the same time.
 - **All quiet? Good news!** If a chamber has no breeze and no stench, every
   chamber next to it is free of pits and Wumpus.
@@ -79,8 +79,8 @@ Your nose and your wits will keep you alive. Learn these secrets well!
 _An Example Maze_
 
 North is up. The blocked chamber and the chambers holding the Wumpus and the pit
-are hidden from you until you find them out. Study the omens around them. Could
-you have worked out where the danger was?
+are hidden from you until you find them out. Study the breezes and stenches
+around them. Could you have worked out where the danger was?
 
 ## A Hunter's Deeds
 
@@ -138,8 +138,8 @@ If your quest is to become a legend, there is no winning or losing. Your glory
 is your result, and it is how you will be remembered!
 
 If your quest is to slay the beasts or claim the treasure, there is always a way
-to do it. But nobody said it would be safe! Sometimes the omens cannot tell you
-which chamber is deadly, and you have to take a chance or turn back. Do you
+to do it. But nobody said it would be safe! Sometimes your senses cannot tell
+you which chamber is deadly, and you have to take a chance or turn back. Do you
 dare?
 
 ## Glory
