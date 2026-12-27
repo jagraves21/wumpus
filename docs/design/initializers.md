@@ -42,7 +42,7 @@ The initializer sets the starting chamber and the way the player faces. It can b
 - The starting chamber is empty, wherever it is.
 - A chamber holds at most one of each kind of thing.
 - A pit and a treasure never share a chamber. Any other combination is allowed.
-- **Proposal:** a blocked chamber holds nothing.
+- A blocked chamber holds nothing.
 
 ## What Makes a Maze Winnable
 

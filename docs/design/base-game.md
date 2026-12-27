@@ -14,9 +14,9 @@ The base game holds the maze, applies each player action, and keeps the score. I
 
 A chamber's position is its column and row, both counted from 0.
 
-**Proposal:** the chamber in the southwest corner is column 0, row 0. Columns count up to the east, and rows count up to the north. In a maze 5 chambers wide and 4 high, the northeast corner is column 4, row 3.
+The chamber in the southwest corner is column 0, row 0, wherever the player starts. Columns count up to the east, and rows count up to the north. In a maze 5 chambers wide and 4 high, the northeast corner is column 4, row 3.
 
-The implementation does not have to store the maze in any particular way. A 2D array is a good fit, and a 1D array mapped to columns and rows would also work. **Proposal:** the choice stays hidden inside the maze, and everything else asks for a chamber by its column and row.
+The implementation does not have to store the maze in any particular way. A 2D array is a good fit, and a 1D array mapped to columns and rows would also work. The choice stays hidden inside the maze, and everything else asks for a chamber by its column and row.
 
 The [initializer](initializers.md) sets the starting chamber and the way the player faces at the start. The base game accepts any starting chamber and any direction, and never assumes a particular one.
 
@@ -25,7 +25,7 @@ The [initializer](initializers.md) sets the starting chamber and the way the pla
 - A chamber holds at most one of each kind of thing: one pit, one treasure, one Wumpus, and one Supmuw.
 - A pit and a treasure never share a chamber.
 - Any other combination is allowed.
-- **Proposal:** a blocked chamber holds nothing.
+- A blocked chamber holds nothing.
 
 These are implementation details, so the manual does not mention them.
 
@@ -60,6 +60,31 @@ The arrow starts in the chamber ahead of the player and flies until something st
 
 The player hears a scream when a Wumpus dies, or when a Supmuw that is acting like one dies. The player hears a whimper when a friendly Supmuw dies. Both are heard wherever the player is. If the arrow misses, the player hears nothing.
 
+## Broadcasting What Happened
+
+The base game uses the Observer pattern. It keeps a list of observers and tells each one what happened, without knowing who they are or what they do with it. An action goes through these steps:
+
+1. The base game receives the action that the player wants to take.
+2. It applies the rules and changes whatever needs to change.
+3. It broadcasts what happened to its observers.
+
+The whole action is finished before anything is broadcast, so no observer ever sees a half-finished turn.
+
+There are two kinds of updates, and each observer gets only the kind it is allowed to have:
+
+| Update | What It Includes | Who Gets It |
+| --- | --- | --- |
+| Player | The Senses, the Score, and Whether the Action Failed | The Messaging System, Which Passes It to the Player |
+| True Maze | Everything That Happened and Everything in the Maze | The Server's GUI, and the Saved Game |
+
+The two are kept apart so that a player never learns something they should not know, such as that a Supmuw has turned back. New observers can be added without changing the base game.
+
+An action fails when the player bumps, shoots with no arrows left, grabs where there is no treasure, or tries to leave from any chamber but the starting one.
+
+**Proposal:** the player's update also says why an action failed, that the player found food, and how the hunt ended. The senses alone do not show these. It does not say where the food came from, and it reports a death caused by a turned Supmuw as a death caused by a Wumpus, which keeps the Supmuw's secret.
+
+How each update is worded and sent to the player is decided in the [messages](messages.md) design.
+
 ## The Supmuw
 
 The manual keeps most of this section a secret from the player.
@@ -74,7 +99,7 @@ A chain lasts only while it leads back to a real Wumpus. Killing that Wumpus fre
 
 There is one penalty for killing a Supmuw, and it is the same whether or not the Supmuw is acting like a Wumpus. The player never earns the glory for killing a Wumpus this way.
 
-A Supmuw always moos, even while it is acting like a Wumpus. **Proposal:** the moo is heard in its own chamber and directly north, south, east, and west of it.
+A Supmuw always moos, even while it is acting like a Wumpus. The moo is heard in its own chamber and directly north, south, east, and west of it.
 
 This is how the player can tell the two apart: if the player has been next to a chamber and heard no moo, there is no Supmuw in it.
 
@@ -82,11 +107,11 @@ A Supmuw can share a chamber with a Wumpus. It is turned while the Wumpus lives.
 
 A Supmuw can also share a chamber with treasure or with a pit.
 
-A player who walks into a chamber with a pit and a friendly Supmuw falls in and dies before they get the food. **Proposal:** if the Supmuw is turned, it causes the death, just as a Wumpus would.
+A player who walks into a chamber with a pit and a friendly Supmuw falls in and dies before they get the food. If the Supmuw is turned, it causes the death, just as a Wumpus would.
 
 The "Slay the Beasts!" quest counts only real Wumpuses.
 
-The player gets the food automatically when they move into the chamber of a friendly Supmuw. Each Supmuw gives food only once. **Proposal:** the Supmuw stays in its chamber afterward and still moos.
+The player gets the food automatically when they move into the chamber of a friendly Supmuw. Each Supmuw gives food only once. The Supmuw stays in its chamber afterward and still moos.
 
 ## What the Player Senses
 
@@ -96,7 +121,7 @@ After each player action, the base game produces the player's senses. There are 
 | --- | --- |
 | Glitter | There is treasure in the player's own chamber. |
 | Breeze | There is a pit in the player's own chamber, or directly north, south, east, or west. |
-| Stench | There is a living Wumpus in the player's own chamber, or directly north, south, east, or west. |
+| Stench | There is a living Wumpus, or a Supmuw acting like one, in the player's own chamber, or directly north, south, east, or west. |
 | Moo | There is a Supmuw in the player's own chamber, or directly north, south, east, or west. |
 | Scream | The player's last action was a shot that killed a Wumpus, or a Supmuw acting like one. |
 | Whimper | The player's last action was a shot that killed a friendly Supmuw. |
@@ -108,11 +133,11 @@ A pit's own chamber has a breeze, and a living Wumpus's own chamber has a stench
 
 The glitter, breeze, stench, and moo describe where the player is, so they stay true while the player stays there and nothing changes. The scream, whimper, and bump describe what just happened, so they are true for only one action.
 
-**Proposal:** each sense also has a name, so nothing has to rely on its position alone. For example, `breeze: false, stench: true` is hard to mix up.
+Each sense also has a name, so nothing has to rely on its position alone. For example, `breeze: false, stench: true` is hard to mix up.
 
-**Proposal:** all seven senses are given after every action, including turns, and once when the hunt begins.
+All seven senses are given after every action, including turns, and once when the hunt begins.
 
-**Proposal:** senses are worked out from the maze each time and never stored, so a stench cannot outlast its Wumpus.
+Senses are worked out from the maze each time and never stored, so a stench cannot outlast its Wumpus.
 
 ## Score
 
@@ -120,13 +145,13 @@ The score is the total of every action and everything that happens to the player
 
 - Turn left, turn right, move, shoot, grab, and leave each have one cost, whatever the outcome.
 - Grabbing a treasure, getting food from a Supmuw, killing a Wumpus, killing a Supmuw, being killed by a Wumpus, and falling into a pit each have an amount.
-- **Proposal:** being killed by a turned Supmuw counts as being killed by a Wumpus.
+- Being killed by a turned Supmuw counts as being killed by a Wumpus.
 
 Scoring as much as possible is not a quest. It is mostly a goal for AI players, and it needs no special rules because every hunt has a score.
 
 Anything that happens as a result counts on top of the cost. With the default amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 
-The base game gives the score so far along with the senses, and the server sends both to the client. The client decides whether to show the score.
+The base game broadcasts the score so far along with the senses, and the server sends both to the client. The client decides whether to show the score.
 
 ## How the Hunt Ends
 
@@ -137,15 +162,15 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 | Slay the Beasts! | They leave after every real Wumpus is dead. |
 | Claim the Treasure! | They leave with every treasure. |
 
-**Proposal:** once a hunt is over, the base game refuses every action, and nothing changes.
+The player must leave alive to win. Once a hunt is over, the base game refuses every action, and nothing changes.
 
 ## What It Leaves to Others
 
-**Proposal:** the base game knows nothing about these:
+The base game knows nothing about these:
 
 - How the Maze Was Made and Where the Player Starts, Which Belongs to the [Initializers](initializers.md)
 - Connections and Saved Games, Which Belong to the [Server](server.md)
 - Difficulty Levels, Maps, and Marks, Which Belong to the [Clients](clients.md)
 - Drawing, Which Belongs to the [GUI](gui.md)
 
-**Proposal:** there is no chance in the base game. The same maze and the same actions always give the same results.
+There is no chance in the base game. The same maze and the same actions always give the same results.

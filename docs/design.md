@@ -21,7 +21,7 @@ The game is written in Java, but clients can be written in other languages. Each
 
 The base game is the only place that knows the rules. It accepts the actions in the manual: turn left, turn right, move, shoot, grab, and leave.
 
-**Proposal:** it knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. Each action returns what happened, and the score is added up from those results.
+It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. After each action, it [broadcasts what happened](design/base-game.md#broadcasting-what-happened) to its observers, such as the server's GUI and the messaging system. The messaging system gets only what the player is allowed to know.
 
 ### Initializers
 
@@ -33,7 +33,7 @@ Each initializer does the same job in a different way: it produces a maze that i
 
 The server holds the true maze. A player connects, specifies the type of game, and gets one. The server can show the true state of the maze as the player goes through it.
 
-After each action, the server sends the client the player's senses and score.
+After each action, the server sends the client the player's senses and score, and whether the action failed.
 
 The server does not accept "move north". The player must be turned to face north first, and then move.
 
@@ -111,7 +111,7 @@ Clients can be written in other languages, so they cannot rely on any of the pro
 1. A client connects and asks for a type of game.
 2. The server has an initializer build the maze, and tells the client what the player is allowed to know before the hunt.
 3. The client sends one action.
-4. The base game applies it, and the server sends back what the player senses and the score so far.
+4. The base game applies it and broadcasts what happened. The server's GUI redraws the true maze, and the messaging system sends the player their senses, the score so far, and whether the action failed.
 5. Steps 3 and 4 repeat until the player dies or leaves, and then the server sends the result and the score, and saves the game.
 
 ## Planning Order

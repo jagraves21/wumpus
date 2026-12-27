@@ -133,6 +133,20 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The main branch is protected. Every change to it goes through a pull request, its history is linear, and pull requests are merged only as squash commits. |
 | 2026-12-27 | Every Markdown document has a single top-level heading. |
 | 2026-12-27 | The decision log is for Claude, so it is in the .claude/ folder, at .claude/decisions.md. |
+| 2026-12-27 | The moo is heard in the Supmuw's own chamber and in the four chambers around it. |
+| 2026-12-27 | After a Supmuw gives its food, it stays in its chamber and still moos. |
+| 2026-12-27 | Being killed by a Supmuw that is acting like a Wumpus scores the same as being killed by a Wumpus, even if there is also a pit in the chamber. |
+| 2026-12-27 | A blocked chamber holds nothing. |
+| 2026-12-27 | All seven senses are given once when the hunt begins, and then after every action, including turns. |
+| 2026-12-27 | Once the hunt is over, the base game refuses every action. |
+| 2026-12-27 | Arrows are limited. |
+| 2026-12-27 | The player must leave alive to win. |
+| 2026-12-27 | Column 0, row 0 is the southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
+| 2026-12-27 | Each sense has a name as well as its place in the order. Senses are worked out from the maze each time and never stored. |
+| 2026-12-27 | There is no chance in the base game. The same maze and the same actions always give the same results. |
+| 2026-12-27 | The base game knows nothing about networks, screens, or difficulty levels, and it hides how it stores the maze. |
+| 2026-12-27 | The base game uses the Observer pattern. It receives an action, applies it, and then broadcasts what happened to its observers. The observers are the server's GUI, the messaging system that reports back to the player, and the saved game. |
+| 2026-12-27 | There are two kinds of updates. The messaging system gets only what the player is allowed to know: the senses, the score, and whether the action failed. The server's GUI and the saved game get the true maze. |
 
 ## Open
 
@@ -141,18 +155,13 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Question | Current Proposal |
 |---|---|
 | What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
-| Are arrows limited? | Yes. |
 | Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
 | Where is the player after a bump? | The player stays in the same room. |
-| Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
-| Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
 | How many Supmuws are in the maze: is the player told? | Nothing is proposed yet. The manual keeps the Supmuw mostly a secret, but an earlier decision says the player knows all the settings. |
-| What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
-| Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
@@ -169,6 +178,8 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
 | What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
+| What else is the player told after an action? | They are told why an action failed, that they found food, and how the hunt ended. They are not told where the food came from, and a turned Supmuw is reported as a Wumpus. |
+| How are failed actions worded and sent to the player? | Nothing is proposed yet. It is decided in the messages design. |
 
 ## Later
 
