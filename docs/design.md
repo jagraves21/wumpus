@@ -1,198 +1,123 @@
-# Hunt the Wumpus: Game and Architecture Design
+# Hunt the Wumpus: High-Level Design
 
-> **Draft.** The architecture, quality bar, and milestones are proposals and have not been agreed. The platform and language have not been chosen. Agreed decisions are in the [decision log](decisions.md).
+> **Draft.** The five components and the difficulty levels come from the project owner. Everything marked **Proposal** still needs to be agreed. Agreed decisions are in the [decision log](decisions.md).
 
-## Direction
+This document is for developers. The rules of the game are in the [game manual](manual.md).
 
-The game is a variant on Hunt the Wumpus, played on a 2D grid and built on a pure, deterministic rules engine. The 1973 rules, adapted to the grid, are the starting point for the first ruleset, and the variant changes them from there.
+The game is written in Java, but clients can be written in other languages. Each component below is planned in detail, in its own file in the [design folder](design/), before any code is written.
 
-The current phase is about the rules only, which are written up separately as a manual for the player. The architecture, quality bar, and milestones further down are early drafts to return to once the rules are agreed. Platform and language are chosen after that.
+## Components
 
-## Rules
-
-The rules live in the [game manual](manual.md), written for the player.
-
-## Rules Still to Settle
-
-The manual is written as if these proposals were agreed. They are not decisions yet.
-
-| Question | Proposal |
+| Component | What It Does |
 | --- | --- |
-| What stops an arrow besides a Wumpus and the outer walls? | Blocked rooms stop it. It passes over pits and treasure. |
-| How do turning and facing work in the engine? | The core contract below was written before the player had a facing direction, so its commands still need to be updated. |
-| What do you hear when an arrow hits? | You hear a scream, wherever you are in the maze. |
+| [Base Game](design/base-game.md) | It holds the maze, applies each player action, and keeps the score. |
+| [Initializers](design/initializers.md) | They set up a new game from percent chances, from counts, or from a level designed by hand. |
+| [Server](design/server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and saves it. |
+| [Clients](design/clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients and a replay client. |
+| [GUI](design/gui.md) | It holds the drawing components that the server and the Java clients share. |
+| [Messages](design/messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
 
-The rules started from the 1973 game, described on [Wikipedia](https://en.wikipedia.org/wiki/Hunt_the_Wumpus) and in [a documented port](https://gist.github.com/greggirwin/65e7ae806d70d81021f948c405606b36).
+### Base Game
 
-## Architecture
+The base game is the only place that knows the rules. It accepts the actions in the manual: turn left, turn right, move, shoot, grab, and leave.
 
-The rules live in a core with no input, output, clock, or global randomness. Given the same state and command, it always returns the same result, which makes the game testable, replayable, and portable.
+**Proposal:** it knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. Each action returns what happened, and the score is added up from those results.
 
-There are three layers. Every dependency points down, to a core that knows no screens.
+### Initializers
 
-| Layer | Part | What It Does |
-| --- | --- | --- |
-| Adapters | Graphical UI | Shows the rooms and map, and takes input. Reads `PlayerView`. |
-| | Terminal UI | Shows the same game as text. Reads `PlayerView`. |
-| | Storage | Keeps saves and settings. Implements a port. |
-| | Audio | Plays one sound per event. Listens to events. |
-| Application | `GameSession` | Runs commands, keeps the log, and publishes events to listeners. |
-| | `PlayerView` | Holds only what the player knows. Hides Wumpuses and hazards. |
-| | Ports: `SaveStore`, `SeedSource` | Define the interfaces that adapters implement. |
-| Domain | Engine | Takes a state and a command. Returns a new state and events. |
-| | Ruleset and Objective | Say what things do and sense, and set the winning condition of each game. |
-| | Grid | Holds the rooms by column and row, joined north, south, east, and west. |
+Each initializer does the same job in a different way: it produces a maze that is ready to play. A game can use percent chances, counts, or a level that a person designed by hand.
 
-### Core Contract
+**Proposal:** the rules for a legal and winnable maze are checked in one place, whichever initializer made it. Hand-designed levels are stored as files.
 
-The engine is reached through two functions: one creates a game from its setup, the other plays a turn. Two smaller rules sit behind them: one judges the objective when the player leaves, the other adds up the score. Illegal commands come back as typed errors, not exceptions, so the UI must handle them.
+### Server
 
-```text
-Direction is one of North, South, East, West
-Position is a column and a row, counted from the bottom left
-GameSetup is a width, a height, a start Position, an objective, a points table, a number of arrows, a MapKind, and a SetupStrategy
+The server holds the true maze. A player connects, specifies the type of game, and gets one. The server can show the true state of the maze as the player goes through it.
 
-MapKind is one of None, Found, WorkedOut
+The server does not accept "move north". The player must be turned to face north first, and then move.
 
-Amount is one of
-  Fixed(count)
-  Chance(percent per room)
+**Proposal:** the server sends a client only what the player has sensed, never the true maze. A client then cannot leak what it was never told.
 
-SetupStrategy gives an Amount for each of Wumpus, Pit, Treasure, BlockedRoom
+**Proposal:** there are no accounts in the first version. A player gives a name, and the server returns a random token that lets them reconnect to their game. Accounts can be added if there is ever a public server or a leaderboard.
 
-Objective is one of
-  KillEveryWumpus
-  FindTreasures
-  MaximizeScore
+#### Saved Games
 
-Verdict is one of Met, NotMet, ScoreOnly
-Outcome is one of
-  Died(cause: Pit or Wumpus, score: Points)
-  Left(verdict: Verdict, score: Points)
+The server saves games so that a special client can replay them.
 
-Command is one of
-  Move(direction: Direction)
-  Shoot(direction: Direction)
-  Grab
-  Leave
+**Proposal:** a saved game holds the settings, the starting maze, and every action with what happened as a result. The replay client then only has to show what is recorded. It does not need the rules, so it can be written in any language, and old games still replay correctly if the rules change later.
 
-GameEvent is one of
-  PlayerMoved(to: Position)
-  PlayerBumped(direction: Direction)
-  WumpusKilled
-  TreasureGrabbed
-  NothingToGrab
-  ArrowFlew(direction: Direction)
-  RoomSensed(senses: set of Breeze, Stench, Glitter)
-  GameEnded(outcome: Outcome)
+**Proposal:** only a finished game can be replayed, because a replay shows the true maze.
 
-Turn is one of
-  Accepted(state: GameState, events: list of GameEvent)
-  Rejected(error: CommandError)
+### Clients
 
-newGame(rules: Ruleset, setup: GameSetup, seed: Seed) -> GameState or SetupError
-applyCommand(rules: Ruleset, state: GameState, command: Command) -> Turn
-judge(objective: Objective, state: GameState) -> Verdict
-score(points: PointsTable, events: list of GameEvent) -> Points
-```
+| Level | The Maze on Screen | Breezes and Stenches | Player Can Mark Suspected Dangers |
+| --- | --- | --- | --- |
+| Easy | Whole Maze Under a Light Fog | Filled In as They Are Found | Yes |
+| Medium | Player's Location Shown | Not Marked or Remembered | Yes |
+| Hard | Everything Black | Not Marked or Remembered | Yes |
+| Nightmare | Nothing, Only Text Messages | Text Messages Only | No |
 
-`GameState` is immutable. Randomness is used only when the world is created, so every turn after that is fully predictable to the engine. A bump is an accepted turn, not an error, because the player learns something from it. Its event never says whether it was the edge or a blocked room.
+An easy client lets the player simply say which way to go, and sends the turns for them. A harder client makes the player turn.
 
-Breezes, stenches, and glitter are not stored in the state. The engine works them out from what is in and around a room, so a stench can never outlast the Wumpus that caused it.
+**Proposal:** the levels are one client with different settings, not four separate programs. Turning, fog, remembered senses, and marking are each a setting, and a level is a named set of them.
 
-### Setup Strategies in the Engine
+**Proposal:** the level is the client's business, and the server does not enforce it. Somebody could play a hard game with an easy client. That is harmless unless scores are compared between players.
 
-Every strategy does the same job: given a grid and a seed, it returns a filled maze. The rest of the engine never knows which one was used.
+#### AI Clients
 
-The percent, fixed, and mixed strategies need only one implementation. Each kind of thing has its own amount, either a fixed count or a chance, and a mix is simply different choices for different kinds. A strategy that works in another way, such as loading a hand-made maze, can be added beside it. Tests use exactly that to set up precise situations.
+An AI can play the game through a client of its own. **Proposal:** it connects like any other client, and gets the same information a person would. It needs no GUI.
 
-- **Fixed Order:** blocked rooms are placed first, then pits, treasure, and Wumpuses, so the same settings and seed always give the same maze.
-- **Shared Checks:** the rules on sharing rooms are enforced in one place after any strategy runs, so no strategy can produce an illegal maze.
-- **Clear Errors:** settings that cannot fit, such as 50 pits in 36 rooms, are refused with a reason.
+#### Replay Client
 
-The starting position is a setting like any other. Nothing in the engine assumes it is the bottom left, so moving it later changes one value.
+The replay client plays back a saved game. **Proposal:** it can step forward and backward, and can show either the true maze or only what the player knew at the time.
 
-To guarantee a winnable maze, a solver that can see everything plays each new maze before the player does. If it cannot win, the maze is thrown away and another is generated from the same seed's next numbers. After a set number of failures, setup stops with a clear error. Throwing mazes away shifts the odds slightly, so a stated 10% chance is the chance before unwinnable mazes are removed.
+### GUI
 
-`PlayerView` shows the player every setting except the seed. The seed would let anyone rebuild the maze, so it stays hidden until the game ends.
+The server uses the GUI to show the true maze, and the Java clients use it to show what the player knows. A client in another language needs its own.
 
-### Objectives in the Engine
+**Proposal:** a GUI component draws whatever picture of the maze it is handed and never fetches one itself. The same component can then serve both sides without the client ever touching the true maze.
 
-An objective is a small rule of its own. When the player leaves, it reads the final state and says whether it was met. The engine never mentions a specific objective, so adding one means writing that rule and its tests, with no change to movement, shooting, or grabbing.
+### Messages
 
-- **Chosen at Setup:** the objective and the points table are part of the game setup, so they are saved and replayed with everything else.
-- **Separate from Ending:** death and leaving are rules of the world and work the same whatever the objective.
-- **Separate from Scoring:** the score is added up from the game's events, so it works in every game, and changing a point value never touches the rules.
-- **Checked Before Play:** setup refuses a game whose objective cannot be met, such as killing three Wumpuses with two arrows.
+Clients can be written in other languages, so they cannot rely on any of the project's Java code.
 
-### The Player's Map in the Architecture
+**Proposal:** the messages are defined in a written specification, in a text format that every common language can read, such as JSON. A small Java library implements it for the server and the Java clients. A client in another language needs only the specification.
 
-The kind of map is a setting of the game, but the engine ignores it. The map sits in the application layer and is built in up to three steps:
+**Proposal:** each message reports facts, such as "bump" or "stench", and not finished sentences. An AI can then read it easily, and each client can word it in its own way.
 
-1. **Record:** a notebook is filled only from the events the player has seen. It has no access to the real maze, so it cannot give anything away.
-2. **Work Out:** a separate deduction step takes the notebook and the known settings, and marks rooms that must be safe or must be deadly. It runs only for the third kind of map.
-3. **Show:** `PlayerView` includes the notebook, the notebook with deductions, or neither, depending on the setting.
+**Proposal:** the specification has a version number, which a client sends when it connects. An outdated client then gets a clear error.
 
-Killing a Wumpus removes its stench, so the notebook records when each clue was seen. The deduction step then does not mistake an old stench for a living Wumpus.
+## How the Components Depend on Each Other
 
-The deduction step is also useful before any map uses it. The scripted hunter in the balance simulation can play with it, and it can measure how often a maze forces a guess.
+**Proposal:** dependencies run only in the directions shown.
 
-### Patterns, and the Problem Each One Solves
-
-| Pattern | Where | Problem It Solves |
-| --- | --- | --- |
-| Ports and Adapters | Whole System | The rules can be tested and reused without a screen or a disk. |
-| Command | Player Actions | Actions can be logged, replayed, and sent by a UI, a test, or a bot. |
-| State Machine | Game Phase | A finished game cannot accept another move. |
-| Strategy | Objectives, Maze Setup, Hazards, and Rulesets | Each game picks its winning condition and how its maze is filled, and new ones are added without editing the engine. |
-| Observer | GameSession Events | Sound, animation, and statistics react without the engine knowing they exist. |
-| Factory | New Game Setup | One place runs the chosen strategy and refuses an illegal maze. |
-| Projection | PlayerView | A UI cannot leak hidden information, because it never receives it. |
-
-Patterns left out on purpose: singletons and a global event bus hide dependencies, a deep class hierarchy for hazards is harder to combine than data plus functions, and an entity-component system solves a scale problem this game does not have.
-
-### Saves and Replays
-
-A save holds the game setup, the seed, the ruleset id and version, and the command log. Loading replays the log through the engine. This gives saves, shareable replays, and exact bug reports from one format. Old ruleset versions stay available so an update does not break existing saves.
-
-The daily hunt runs entirely on the player's device, so its results can be faked. A trusted leaderboard would need a server that replays each submitted log.
-
-### Modules
-
-```text
-domain          engine, grid, rulesets, random generator (no dependencies)
-application     GameSession, PlayerView, ports
-ui              one module per user interface
-infrastructure  storage, audio, seed source
-```
-
-An automated check fails the build if `domain` depends on any other module.
-
-## Quality Bar
-
-A change ships only when formatting, linting, static checks, tests, and the production build all pass in continuous integration.
-
-| Test Type | What It Proves |
+| Component | Depends On |
 | --- | --- |
-| Rule Examples | Each step of turn resolution is correct, including edge cases such as shooting with the last arrow. |
-| Property Tests | For any seed: a fixed-objective maze is winnable. For any command sequence: positions stay valid, arrows never increase, finished games stay finished. |
-| Replay Tests | A recorded game gives the same events after every change. |
-| Balance Simulation | A scripted hunter plays thousands of seeded games, so difficulty is measured, not guessed. |
-| End-to-End | A player can start, win, lose, save, and resume on each supported platform. |
+| Base Game | Nothing |
+| Messages | Nothing |
+| GUI | Nothing |
+| Initializers | Base Game |
+| Server | Base Game, Initializers, Messages, and GUI |
+| Java Clients | Messages and GUI |
+| Clients in Other Languages | The Message Specification Only |
 
-The finished game also has to be:
+**Proposal:** each component is a separate build module containing its own Java package. Packages alone would not stop a client from using the base game by mistake. Separate modules make that a build error.
 
-- **Accessible:** fully playable without a pointer, and with a screen reader where the platform has one. Every warning appears as text, never by sound or color alone, and reduced-motion settings are respected.
-- **Resilient:** a damaged or outdated save shows a clear message and offers a new game.
-- **Offline:** once installed or loaded, a hunt needs no network.
-- **Private:** no accounts or tracking in version 1.
+## How a Hunt Runs
 
-## Milestones
+1. A client connects and asks for a type of game.
+2. The server has an initializer build the maze, and tells the client what the player is allowed to know before the hunt.
+3. The client sends one action.
+4. The base game applies it, and the server sends back what the player senses.
+5. Steps 3 and 4 repeat until the player dies or leaves, and then the server sends the result and the score, and saves the game.
 
-Each milestone ends in something playable or checkable.
+## Planning Order
 
-1. **Design Agreed:** variant rules and architecture settled, then platform and language chosen to fit them.
-2. **Engine:** the starting rules complete, with rule, property, and replay tests passing.
-3. **Variant Playable:** the new rules on the simplest interface the platform allows, tuned with the balance simulation.
-4. **Full Game:** finished interface with the map of what was found, the option of no map, saves, sound, and accessibility.
-5. **More to Hunt:** the map that works things out, daily hunt, and difficulty levels, added without changing the engine's contract.
+**Proposal:** plan the components in this order, because each one builds on those before it.
+
+1. Base Game
+2. Initializers
+3. Messages and Server
+4. Nightmare Client, Which Needs No GUI and Proves the Rest Works
+5. AI Clients
+6. GUI, Then the Easy, Medium, and Hard Clients
+7. Replay Client

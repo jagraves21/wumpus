@@ -1,12 +1,13 @@
 # Wumpus
 
-A grid-based variant of Hunt the Wumpus. The project is in its rules phase: there is no code yet, and the platform and language are deliberately not chosen. Don't pick them or add `src/` or `tests/` until that is decided.
+A grid-based variant of Hunt the Wumpus. The project is in its design phase, and there is no code yet. The language is Java. Every component is planned with the project owner before anything is written, so don't add code or a build setup until that is done.
 
 ## Where Things Are
 
 - `docs/decisions.md` is the decision log. Read it before starting work.
 - `docs/manual.md` holds the rules, written for the player in the style of an old NES game manual. Stay inside the fantasy (no "each game", settings, points, clues, omens, or shapes such as "rectangle" and "square"), and keep every rule exact. Call each space in the maze a chamber, not a room. Keep programming and implementation details out of it, such as which things can share a chamber.
-- `docs/design.md` holds the architecture, for developers. It is a draft, not an agreed plan.
+- `docs/design.md` holds the architecture, for developers. It is a draft, and the parts not yet agreed are marked as proposals.
+- `docs/design/` holds one file per component, where that component is designed and discussed in detail.
 
 ## Conventions
 
@@ -20,4 +21,4 @@ A grid-based variant of Hunt the Wumpus. The project is in its rules phase: ther
 
 ## Commands
 
-None yet. Add the build, test, and lint commands here once a language is chosen.
+None yet. Add the build, test, and lint commands here once the build is set up.
