@@ -10,9 +10,8 @@ The game is being designed and cannot be played yet. It will be written in Java,
 
 ## Documentation
 
-- The [game manual](docs/manual.md) explains how to play. It is a draft, and a few rules are [still to be confirmed](docs/decisions.md#open).
+- The [game manual](docs/manual.md) explains how to play. It is a draft, and a few rules are still to be confirmed.
 - The [design document](docs/design.md) describes the proposed architecture, for developers. Each component has its own file in the [design folder](docs/design/).
-- The [decision log](docs/decisions.md) records what has been decided and what is still open.
 
 The `.claude` folder holds instructions for Claude, the AI assistant used on this project. Developers can skip it.
 

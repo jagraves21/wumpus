@@ -56,14 +56,15 @@ Wumpus is a grid-based variant of Hunt the Wumpus, written in Java. It is in its
 
 Paths start at the top level of the repository.
 
-- `docs/decisions.md` is the decision log. Read it before starting work.
+- `.claude/decisions.md` is the decision log. Read it before starting work.
 - `docs/manual.md` holds the rules, written for the player.
 - `docs/design.md` holds the architecture, for developers. It is a draft, and the parts not yet agreed are marked as proposals.
 - `docs/design/` holds one file per component, where that component is designed and discussed in detail.
 
 ### Decisions
 
-- When the owner makes or changes a decision, add it to `docs/decisions.md` in the same change, and update the manual or design document to match.
+- When the owner makes or changes a decision, add it to `.claude/decisions.md` in the same change.
+- When a decision affects players or developers, also update the manual or a design document in the same change. People don't read the decision log, so it can't be the only place a decision is recorded.
 - Record only what the owner decided under Decided. Your own proposals go under Open.
 
 ### The Manual

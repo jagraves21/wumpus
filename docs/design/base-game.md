@@ -1,6 +1,6 @@
 # Base Game
 
-> **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed. Agreed decisions are in the [decision log](../decisions.md), and the rules as the player reads them are in the [game manual](../manual.md).
+> **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed. The rules as the player reads them are in the [game manual](../manual.md).
 
 The base game holds the maze, applies each player action, and keeps the score. It is the only component that knows the rules.
 

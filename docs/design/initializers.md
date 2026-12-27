@@ -1,6 +1,6 @@
 # Initializers
 
-> **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed. Agreed decisions are in the [decision log](../decisions.md).
+> **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed.
 
 An initializer sets up a new game. It takes the settings for one hunt and produces a maze that is ready to play, which it hands to the [base game](base-game.md).
 
