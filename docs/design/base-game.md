@@ -61,6 +61,12 @@ A turned Supmuw has a stench, so it can turn another Supmuw next to it. One Wump
 
 A chain lasts only while it leads back to a real Wumpus. Killing that Wumpus frees the whole chain, and they are all Supmuws again. If the chain also reaches another living Wumpus, that one keeps it turned.
 
+The player loses glory for killing a Supmuw, even while it is acting like a Wumpus.
+
+**Proposal:** a Supmuw always moos, even while it is acting like a Wumpus. The moo is heard in its own chamber and directly north, south, east, and west of it. This is how the player can tell the two apart: if the player has been next to a chamber and heard no moo, there is no Supmuw in it.
+
+**Proposal:** the "Slay the Beasts" quest counts only real Wumpuses.
+
 **Proposal:** the food is given once, when the player walks into the chamber.
 
 ## What the Player Senses
@@ -122,7 +128,7 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- What happens when the player shoots a Supmuw, in either form?
-- Does the Supmuw moo, and where is the moo heard?
+- Where does the moo go in the order of the senses?
+- Is there a scream when a Supmuw dies?
 - Can a Supmuw share a chamber with anything?
 - Does the player see their score during the hunt, or only at the end?

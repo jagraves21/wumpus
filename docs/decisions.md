@@ -107,6 +107,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | A Supmuw that smells a Wumpus acts like a Wumpus for as long as it smells one, as if a Wumpus had replaced it. |
 | 2026-12-27 | A Supmuw that is acting like a Wumpus can turn another Supmuw into a Wumpus. |
 | 2026-12-27 | Killing a Wumpus frees the chain of Supmuws it turned, and they are all Supmuws again. |
+| 2026-12-27 | The player is penalized for killing a Supmuw, whether or not it is acting like a Wumpus. The player needs some way to work out which one it is. |
 
 ## Open
 
@@ -126,8 +127,9 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Which way do the initializers face the player at the start? | North. |
 | How much glory is the Supmuw's food worth? | Maybe 100. |
 | How often does a Supmuw give food? | Once, when the player walks into its chamber. |
-| What happens when the player shoots a Supmuw? | Nothing is proposed yet. |
-| How does the player sense a Supmuw? | It may moo in the chambers around it. |
+| How does the player tell a turned Supmuw from a real Wumpus? | A Supmuw always moos, even while it is turned. The moo is heard in its own chamber and the four around it. |
+| Must the player kill turned Supmuws to win "Slay the Beasts"? | No, only real Wumpuses count. |
+| Is there a scream when a Supmuw dies? | Nothing is proposed yet. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
