@@ -90,3 +90,4 @@ These wait until the rules are settled.
 | What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
 | What are the platform and language? | Nothing is proposed yet. |
+| Should the manual say that what the player can see depends on the game? | Nothing changes for now. The manual keeps its current lines. |
