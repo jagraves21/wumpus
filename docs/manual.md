@@ -37,13 +37,15 @@ bumping into it.
 
 ## Before You Enter
 
-A wise hunter never goes in blind. Before you set out, you learn everything that
-is known about the maze and your quest:
+A wise hunter never goes in blind. Before setting out, you have learned as much
+as you can from the locals. This is everything that is known about the maze and
+your quest:
 
-- The Size of the Maze and Where You Start
 - Your Quest
-- What Every Deed Is Worth in Points
+- The Size of the Maze and the Location of the Secret Entrance
 - How Many Arrows You Carry
+- What Every Deed Is Worth in Points
+- What It Costs You to Perform Actions
 - What Lurks in the Maze
 
 For what lurks in the maze, you are told either the exact number of each thing,
