@@ -158,6 +158,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The player is never told a chance or a count for Supmuws. |
 | 2026-12-27 | A replay is a real game. The replay player makes the recorded actions in the same maze, which works because nothing is random after the maze is made. |
 | 2026-12-27 | The recorder and the replay player are separate. The recorder is in the server, and it saves the starting maze, the game info, the actions, the final score, and the version of the rules. |
+| 2026-12-27 | The player is told when a friendly Supmuw gives them food and when a hostile Supmuw kills them, but not why it was friendly or hostile. They have to work that out for themselves. |
+| 2026-12-27 | The player is meant to deduce from the manual that Supmuws exist, and to learn about them the more they play. The point values for food and for killing a Supmuw are still sent to the player. |
 
 ## Open
 

@@ -76,14 +76,14 @@ The maze hides how it stores the cells, and everything else asks for a cell by i
 
 ### Supmuw
 
-The [manual](../manual.md#the-supmuw) gives only rumors about the Supmuw, so most of this section is a secret from the player.
+The [manual](../manual.md#the-supmuw) gives only rumors about the Supmuw, so most of this section is a secret from the player. The player is meant to guess from the manual that Supmuws exist, and to learn more about them with each game. They are told when a Supmuw feeds them or kills them, but never why it was friendly or hostile.
 
 A Supmuw is always in one of two states:
 
 | State | When the Player Enters | When an Arrow Enters | Effect on Senses |
 | --- | --- | --- | --- |
 | Friendly | The player gets its food, if it has not given it yet. | It dies with a whimper, and the arrow stops. | It causes a moo. |
-| Turned | The player dies, as if a Wumpus had killed them. | It dies with a scream, and the arrow stops. | It causes a moo and a stench. |
+| Turned | The player dies, and it scores the same as being killed by a Wumpus. | It dies with a scream, and the arrow stops. | It causes a moo and a stench. |
 
 The moo and the stench are in its own cell and in the neighboring cells. A Supmuw that dies is removed from the maze, and its moo and any stench go with it.
 
@@ -241,8 +241,9 @@ These are the messages. They are for the player, so they use the manual's words:
 | Player Turned Right | True | You turn to your right. |
 | Player Moved | True | You proceed into the next chamber. |
 | Player Bumped | False | You try to move ahead, but something solid is in the way. |
-| Player Got Food | True | You proceed into the next chamber and find some food. |
-| Player Was Killed by a Wumpus or a Turned Supmuw | True | You proceed into the next chamber, and the Wumpus devours you. |
+| Player Got Food from a Friendly Supmuw | True | You proceed into the next chamber and find a friendly Supmuw. It gives you some food. |
+| Player Was Killed by a Wumpus | True | You proceed into the next chamber, and the Wumpus devours you. |
+| Player Was Killed by a Turned Supmuw | True | You proceed into the next chamber, and a hostile Supmuw kills you. |
 | Player Fell into a Pit | True | You proceed into the next chamber and fall into a bottomless pit. |
 | Player Shot an Arrow | True | You shoot an arrow into the darkness. |
 | Player Had No Arrows | False | You try to shoot an arrow, but you are all out. |
@@ -250,7 +251,7 @@ These are the messages. They are for the player, so they use the manual's words:
 | Player Could Not Leave | False | You look for a way out, but there is none here. |
 
 - **Shots:** a hit and a miss have the same message, because the scream or whimper in the next senses tells the player what happened.
-- **The Supmuw's Secret:** the messages never say where the food came from or that a Supmuw was the killer.
+- **The Supmuw's Secret:** the messages say that a Supmuw was friendly or hostile, but never why. The player has to work that out.
 
 #### Game Over
 
