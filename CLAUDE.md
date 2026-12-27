@@ -14,9 +14,10 @@ A grid-based variant of Hunt the Wumpus. The project is in its rules phase: ther
 - Record only what the owner decided under Decided. Your own proposals go under Open.
 - The game should be production quality and follow best programming practices and design patterns.
 - Everything outside `CLAUDE.md` and `.claude/` is written for people. Don't put anything they need to know only in those files.
+- Use the Oxford comma and American spellings in everything you write, including docs, code, comments, commit messages, and pull requests.
 - In Markdown files, put phrases that stand alone in title case: section titles, table headings, labels, and list items or table cells that are not full sentences. If a phrase is too long to read easily that way, make it a full sentence, in sentence case and ending with a period. Within a table column, use all title case phrases or all sentences, never a mix.
 - Keep scratch notes and drafts out of the repository.
 
 ## Commands
 
-None yet. Add the build, test and lint commands here once a language is chosen.
+None yet. Add the build, test, and lint commands here once a language is chosen.

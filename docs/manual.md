@@ -48,12 +48,12 @@ You are not told where anything is.
 
 ## What You May Find
 
-| In the Room  | Its Clue                                                   | If You Walk In                          |
-| ------------ | ---------------------------------------------------------- | --------------------------------------- |
-| Wumpus       | A Stench in the Rooms Directly North, South, East and West | It Kills You                            |
-| Pit          | A Breeze in the Rooms Directly North, South, East and West | You Fall In and Die                     |
-| Treasure     | A Glitter, Only in the Same Room                           | You Are Safe and Can Grab It            |
-| Blocked Room | None                                                       | You Bump into It and Stay Where You Are |
+| In the Room  | Its Clue                                                    | If You Walk In                          |
+| ------------ | ----------------------------------------------------------- | --------------------------------------- |
+| Wumpus       | A Stench in the Rooms Directly North, South, East, and West | It Kills You                            |
+| Pit          | A Breeze in the Rooms Directly North, South, East, and West | You Fall In and Die                     |
+| Treasure     | A Glitter, Only in the Same Room                            | You Are Safe and Can Grab It            |
+| Blocked Room | None                                                        | You Bump into It and Stay Where You Are |
 
 A maze can have more than one of each, but a room never has two of the same
 thing. A treasure is never in a room with a pit. A Wumpus can be in a room with
@@ -62,7 +62,7 @@ either one.
 ## Reading the Clues
 
 - **Clues reach one room.** A breeze or a stench means the danger is right next
-  to you, to the north, south, east or west. It never reaches diagonally.
+  to you, to the north, south, east, or west. It never reaches diagonally.
 - **Clues do not say where.** You know something is next to you, but not in
   which direction.
 - **Clues do not add up.** Two pits next to you feel the same as one.
@@ -71,7 +71,7 @@ either one.
   next to it is free of pits and Wumpus.
 - **Wumpus never move.** A stench stays where it is until the Wumpus dies.
 
-![An example maze with one Wumpus, one pit, one treasure and one blocked room](images/example-maze.svg)
+![An example maze with one Wumpus, one pit, one treasure, and one blocked room](images/example-maze.svg)
 
 _An Example Maze_
 
@@ -82,14 +82,14 @@ hidden from you until you find them out.
 
 ### Move
 
-Go north, south, east or west into the next room. If something solid is in the
+Go north, south, east, or west into the next room. If something solid is in the
 way, you feel a bump and stay where you are. The outer wall and a blocked room
 feel exactly the same.
 
 ### Shoot
 
-Fire an arrow north, south, east or west. It flies in a straight line until it
-hits a Wumpus, a blocked room or the outer wall. It flies over pits and
+Fire an arrow north, south, east, or west. It flies in a straight line until it
+hits a Wumpus, a blocked room, or the outer wall. It flies over pits and
 treasure.
 
 If the arrow hits a Wumpus, you hear a scream, wherever you are. The Wumpus is

@@ -31,7 +31,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Treasure glitters only in the room it is in. |
 | 2026-12-27 | The player must use a grab action to collect treasure. |
 | 2026-12-27 | Walking into a pit or a living Wumpus always kills the player. |
-| 2026-12-27 | A room cannot have two pits, two Wumpuses or two treasures. |
+| 2026-12-27 | A room cannot have two pits, two Wumpuses, or two treasures. |
 | 2026-12-27 | A pit and a treasure cannot share a room. Other combinations are allowed: Wumpus with treasure, and Wumpus with pit. |
 | 2026-12-27 | The winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
 | 2026-12-27 | Point values are configurable per game. |
@@ -50,7 +50,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
-| 2026-12-27 | Repository layout: README.md, CLAUDE.md and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
+| 2026-12-27 | Repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
 | 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
 | 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
 | 2026-12-27 | The game manual does not include an example hunt. |
@@ -58,6 +58,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
 | 2026-12-27 | Actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
 | 2026-12-27 | Example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
+| 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
 
 ## Open
 
@@ -65,7 +66,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 
 | Question | Current Proposal |
 |---|---|
-| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows and warnings (stench, breeze). Other pickups are left out. |
+| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
 | What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
 | What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
