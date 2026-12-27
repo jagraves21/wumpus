@@ -172,9 +172,9 @@ have to take a chance or turn back. Do you dare?
 ## Glory
 
 Every action can win or cost you glory, and so can every twist of fate. Your
-score is the end-of-game total of every action you take and everything that
-befalls you. The following tables show the default amounts, but they can be
-changed to make the game more challenging:
+score at the end of the hunt is the total of every action you take and
+everything that befalls you. The following tables show the default amounts, but
+they can be changed to make the game more challenging:
 
 ### Actions
 
