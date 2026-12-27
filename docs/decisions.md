@@ -88,6 +88,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | There will be AI clients, so that an AI can play the game. |
 | 2026-12-27 | The server can save games, and a special client replays them. |
 | 2026-12-27 | Each part of the project has its own Markdown file where it is designed and discussed. |
+| 2026-12-27 | The goal of the design phase is a repository with all the instructions needed to build the project. It will then be given to a new Claude project, which will try to build the whole game in one attempt. |
 
 ## Open
 
@@ -136,4 +137,5 @@ These wait until the rules are settled.
 | What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](design.md), where each part not yet agreed is marked as a proposal. |
 | Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
+| How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |
