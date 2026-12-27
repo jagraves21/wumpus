@@ -62,7 +62,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual calls each space in the maze a chamber, not a room. |
 | 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
 | 2026-12-27 | The game manual leaves out how the maze is put together, such as which things can share a chamber. Those rules still apply, but they are implementation details. |
-| 2026-12-27 | The game manual does not use the words "points" and "actions", because they break the immersion. |
+| 2026-12-27 | The game manual does not use the words "points", "actions", and "clues", because they break the immersion. |
 
 ## Open
 
@@ -79,7 +79,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | What is the plural of Wumpus in the manual? | It is "Wumpus", the same as the singular. This is a reading of "Let's go with Wumpus in the descriptions", still to be confirmed. |
-| What does the manual say instead of "points" and "actions"? | It says "glory" for points and the score, and "deeds" for actions. |
+| What does the manual say instead of "points", "actions", and "clues"? | It says "glory" for points and the score, "deeds" for actions, and "omens" for clues. |
 | What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
