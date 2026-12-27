@@ -82,7 +82,7 @@ A Supmuw is always in one of two states:
 
 | State | When the Player Enters | When an Arrow Enters | Effect on Senses |
 | --- | --- | --- | --- |
-| Friendly | The player gets its food, if it has not given it yet. | It dies with a whimper, and the arrow stops. | It causes a moo. |
+| Friendly | The player gets its food, or is told that it has none left. | It dies with a whimper, and the arrow stops. | It causes a moo. |
 | Turned | The player dies, and it scores the same as being killed by a Wumpus. | It dies with a scream, and the arrow stops. | It causes a moo and a stench. |
 
 The moo and the stench are in its own cell and in the neighboring cells. A Supmuw that dies is removed from the maze, and its moo and any stench go with it.
@@ -173,7 +173,7 @@ These are checked in order:
 2. The player enters the cell.
 3. If there is a living Wumpus or a turned Supmuw in the cell, it kills the player, and the game ends.
 4. If there is a pit in the cell, the player falls in and dies, and the game ends.
-5. If there is a friendly Supmuw in the cell that has not given its food yet, the player gets the food.
+5. If there is a friendly Supmuw in the cell that has not given its food yet, the player gets the food. If it has already given its food, the player is told that it has none left.
 
 Only one death is ever scored. In a cell with both a pit and a Wumpus, or a pit and a turned Supmuw, the creature causes the death. In a cell with a pit and a friendly Supmuw, the player dies before they get the food.
 
@@ -242,6 +242,7 @@ These are the messages. They are for the player, so they use the manual's words:
 | Player Moved | True | You proceed into the next chamber. |
 | Player Bumped | False | You try to move ahead, but something solid is in the way. |
 | Player Got Food from a Friendly Supmuw | True | You proceed into the next chamber and find a friendly Supmuw. It gives you some food. |
+| Player Found a Friendly Supmuw with No Food Left | True | You proceed into the next chamber and find a friendly Supmuw, but it is all out of food to give you. |
 | Player Was Killed by a Wumpus | True | You proceed into the next chamber, and the Wumpus devours you. |
 | Player Was Killed by a Turned Supmuw | True | You proceed into the next chamber, and a hostile Supmuw kills you. |
 | Player Fell into a Pit | True | You proceed into the next chamber and fall into a bottomless pit. |
