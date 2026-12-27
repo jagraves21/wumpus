@@ -50,8 +50,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Superseded (each action now has one cost): shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
-| 2026-12-27 | Repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
-| 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
+| 2026-12-27 | Superseded in part (CLAUDE.md and the decision log are now inside .claude/): repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
+| 2026-12-27 | Superseded in part (it now applies to all writing, not only Markdown): in Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
 | 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
 | 2026-12-27 | The game manual does not include an example hunt. |
 | 2026-12-27 | The game manual does not include a section on the player's map. The three map versions are still planned. |
@@ -128,10 +128,15 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The manual lists the senses in the order the game gives them, and lists grab first among the player's choices. |
 | 2026-12-27 | The manual includes the bump as one of the senses and leaves out the whimper. |
 | 2026-12-27 | The manual lists grab and then shoot at the top of the actions table, before turning and moving. |
+| 2026-12-27 | Files for developers and files for Claude are kept apart so that nobody confuses them. Everything that is only for Claude, including CLAUDE.md, goes in the .claude/ folder. Everything else in the repository is for people. |
+| 2026-12-27 | The title case rule applies to all writing, including LaTeX documents, Word documents, and websites. |
+| 2026-12-27 | The main branch is protected. Every change to it goes through a pull request, its history is linear, and pull requests are merged only as squash commits. |
+| 2026-12-27 | Every Markdown document has a single top-level heading. |
+| 2026-12-27 | The decision log is for Claude, so it is in the .claude/ folder, at .claude/decisions.md. |
 
 ## Open
 
-The [manual](manual.md) and [design document](design.md) are written as if these proposals were agreed, but they still need confirming.
+The [manual](../docs/manual.md) and [design document](../docs/design.md) are written as if these proposals were agreed, but they still need confirming.
 
 | Question | Current Proposal |
 |---|---|
@@ -181,7 +186,7 @@ These wait until the rules are settled.
 | Must a hand-designed level be winnable? | Yes, it goes through the same check as any other maze. |
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
 | Is there a level editor in the GUI? | Nothing is proposed yet. |
-| What is the architecture? | It is the one in the [design document](design.md), where each part not yet agreed is marked as a proposal. |
+| What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
 | Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
 | How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |

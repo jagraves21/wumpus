@@ -1,6 +1,6 @@
 # Hunt the Wumpus: High-Level Design
 
-> **Draft.** The five components and the difficulty levels come from the project owner. Everything marked **Proposal** still needs to be agreed. Agreed decisions are in the [decision log](decisions.md).
+> **Draft.** The five components and the difficulty levels come from the project owner. Everything marked **Proposal** still needs to be agreed.
 
 This document is for developers. The rules of the game are in the [game manual](manual.md).
 
