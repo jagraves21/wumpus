@@ -54,7 +54,7 @@ A maze can have more than one of each, but a room never has two of the same thin
 
 ![An example maze with one Wumpus, one pit, one treasure and one blocked room](images/example-maze.svg)
 
-*An Example Maze. You never see this view while playing.*
+*An Example Maze*
 
 North is up. The blocked room and the rooms holding the Wumpus and the pit are hidden from you until you find them out.
 

@@ -55,6 +55,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
 | 2026-12-27 | The game manual does not include an example hunt. |
 | 2026-12-27 | The game manual does not include a section on the player's map. The three map versions are still planned. |
+| 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
 
 ## Open
 
