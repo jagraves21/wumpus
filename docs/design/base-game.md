@@ -61,13 +61,13 @@ A turned Supmuw has a stench, so it can turn another Supmuw next to it. One Wump
 
 A chain lasts only while it leads back to a real Wumpus. Killing that Wumpus frees the whole chain, and they are all Supmuws again. If the chain also reaches another living Wumpus, that one keeps it turned.
 
-The player loses glory for killing a Supmuw, even while it is acting like a Wumpus.
+There is one penalty for killing a Supmuw, and it is the same whether or not the Supmuw is acting like a Wumpus. The player never earns the glory for killing a Wumpus this way.
 
 **Proposal:** a Supmuw always moos, even while it is acting like a Wumpus. The moo is heard in its own chamber and directly north, south, east, and west of it. This is how the player can tell the two apart: if the player has been next to a chamber and heard no moo, there is no Supmuw in it.
 
 **Proposal:** the "Slay the Beasts" quest counts only real Wumpuses.
 
-**Proposal:** the food is given once, when the player walks into the chamber.
+The player gets the food automatically when they move into the chamber of a friendly Supmuw. Each Supmuw gives food only once. **Proposal:** the Supmuw stays in its chamber afterward and still moos.
 
 ## What the Player Senses
 
@@ -98,7 +98,8 @@ The glitter, breeze, and stench describe where the player is, so they stay true 
 The score is the total of every action and everything that happens to the player. Each game can set its own amounts. The defaults are in the [game manual](../manual.md#glory).
 
 - Turn left, turn right, move, shoot, grab, and leave each have one cost, whatever the outcome.
-- Grabbing a treasure, killing a Wumpus, being killed by a Wumpus, and falling into a pit each have an amount.
+- Grabbing a treasure, getting food from a Supmuw, killing a Wumpus, killing a Supmuw, being killed by a Wumpus, and falling into a pit each have an amount.
+- **Proposal:** being killed by a turned Supmuw counts as being killed by a Wumpus.
 
 Scoring as much as possible is not a quest. It is mostly a goal for AI players, and it needs no special rules because every hunt has a score.
 
