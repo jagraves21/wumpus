@@ -29,7 +29,9 @@ These rules apply to everything you write, in any format, including Markdown, La
 
 ### How to Work
 
-- Plan each part with the project owner before you write any code.
+- Never start writing or changing a project's code until the project owner explicitly tells you to. Agreeing on a design is not a go to build it. If you are not sure whether you have a go, ask.
+- Without a go, you can still work on the design and do side tasks, such as benchmarking, trying things out, and looking things up. Keep any throwaway code this takes out of the repository.
+- Plan each part with the owner before you ask for a go.
 - Write production-quality code that follows best programming practices and design patterns.
 - Record the owner's decisions in the repository, where every session can find them. Keep your own proposals separate until the owner agrees to them.
 
