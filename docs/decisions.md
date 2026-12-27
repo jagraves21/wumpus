@@ -1,0 +1,93 @@
+# Decision Log
+
+What has been decided about the game and the project, and what is still open. Read it before starting work. Only agreed decisions go under Decided; proposals and unanswered questions go under Open or Later. When a decision changes, mark the old one superseded instead of deleting it.
+
+## Decided
+
+| Date | Decision |
+|---|---|
+| 2026-12-26 | The game should be production quality and follow best programming practices and design patterns. |
+| 2026-12-26 | Design comes first. Platform and language are deliberately not chosen yet. |
+| 2026-12-26 | Decisions and shared project material are kept where all threads can access them. |
+| 2026-12-26 | The game is a variant on Hunt the Wumpus. Its rules may differ from the original. |
+| 2026-12-26 | The world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
+| 2026-12-26 | The grid's edges are solid walls. |
+| 2026-12-26 | Grid size varies and is chosen as part of game setup. |
+| 2026-12-26 | Arrows fly in a straight line until they hit something. |
+| 2026-12-26 | There are no bats. |
+| 2026-12-26 | The world has pits and treasure. |
+| 2026-12-26 | There can be more than one Wumpus. |
+| 2026-12-27 | Blocked rooms are in the game: a whole grid square that is solid and cannot be entered from any side. |
+| 2026-12-27 | There are no thin walls (walls between two rooms that block only that side). |
+| 2026-12-27 | Superseded (recorded by mistake): the player can see blocked rooms before walking into them. |
+| 2026-12-27 | Breezes and stenches do not stack: there is no double breeze or double stench. |
+| 2026-12-27 | The player cannot see blocked rooms and finds them only by bumping into them. |
+| 2026-12-27 | Breezes and stenches appear in the four rooms N/S/E/W of a pit or Wumpus, never diagonally. |
+| 2026-12-27 | A Wumpus never moves. It only goes away if the player shoots it. |
+| 2026-12-27 | When a Wumpus dies it disappears from the maze, and so does its stench. |
+| 2026-12-27 | An arrow can kill only one Wumpus. |
+| 2026-12-27 | Walking into the grid's edge or a blocked room gives the same bump. The player can't tell the difference. |
+| 2026-12-27 | Arrows make no sound unless they hit a Wumpus. |
+| 2026-12-27 | Treasure glitters only in the room it is in. |
+| 2026-12-27 | The player must use a grab action to collect treasure. |
+| 2026-12-27 | Walking into a pit or a living Wumpus always kills the player. |
+| 2026-12-27 | A room cannot have two pits, two Wumpuses or two treasures. |
+| 2026-12-27 | A pit and a treasure cannot share a room. Other combinations are allowed: Wumpus with treasure, and Wumpus with pit. |
+| 2026-12-27 | The winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
+| 2026-12-27 | Point values are configurable per game. |
+| 2026-12-27 | A game ends only when the player dies or leaves the maze from the room they started in. Nothing else ends it, including running out of arrows or killing the last Wumpus. |
+| 2026-12-27 | There are different world initialization strategies. Some generate the world randomly with a percent chance for each thing, some use fixed numbers, and some combine the two. |
+| 2026-12-27 | The starting room is always empty and always in the bottom left of the maze. |
+| 2026-12-27 | When a game has a fixed objective, such as killing the Wumpuses or finding the treasures, the maze must be winnable. Treasure cannot be walled off where it can't be reached. |
+| 2026-12-27 | Winnable does not mean solvable without risk: it may be impossible to work out safely where the treasure is. |
+| 2026-12-27 | The player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
+| 2026-12-27 | The player always knows their starting position and where it is in the maze. This holds even if a later decision allows starts other than the bottom left. |
+| 2026-12-27 | The maze can be any rectangle. It does not have to be square. |
+| 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
+| 2026-12-27 | This phase is only about getting the rules of the game down, like the instruction manual a player is given. Implementation details come later. |
+| 2026-12-27 | When the goal is treasure, the player must get all of it. They can leave without all the treasures, but then they lose. |
+| 2026-12-27 | Superseded in part (each game now sets the points for a failed action, and they can be 0): an action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
+| 2026-12-27 | Shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
+| 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
+| 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
+| 2026-12-27 | Repository layout: README.md, CLAUDE.md and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
+| 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
+| 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
+| 2026-12-27 | The game manual does not include an example hunt. |
+| 2026-12-27 | The game manual does not include a section on the player's map. The three map versions are still planned. |
+| 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
+| 2026-12-27 | Actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
+| 2026-12-27 | Example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
+
+## Open
+
+The [manual](manual.md) and [design document](design.md) are written as if these proposals were agreed, but they still need confirming.
+
+| Question | Current Proposal |
+|---|---|
+| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows and warnings (stench, breeze). Other pickups are left out. |
+| Are arrows limited? | Yes. |
+| What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
+| What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
+| Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
+| Where is the player after a bump? | The player stays in the same room. |
+| Must the player leave alive to win a Wumpus or treasure game? | Yes. |
+| What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
+| What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
+| Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
+
+## Later
+
+These wait until the rules are settled.
+
+| Question | Current Proposal |
+|---|---|
+| What does winnable require when the objective is killing every Wumpus? | There is at least one arrow per Wumpus, and every Wumpus can be shot from a room the player can reach. |
+| What happens if percent chances produce no Wumpus or no treasure when the objective needs one? | Guarantee at least one. |
+| Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
+| Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, it is the one exception to showing all settings. |
+| Which map version is built first? | Nothing is proposed yet. |
+| What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
+| What is the architecture? | It is the one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
+| What are the platform and language? | Nothing is proposed yet. |
+| Should the manual say that what the player can see depends on the game? | Nothing changes for now. The manual keeps its current lines. |
