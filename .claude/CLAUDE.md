@@ -1,25 +1,61 @@
-# Wumpus
+# General Instructions
 
-A grid-based variant of Hunt the Wumpus. The project is in its design phase, and there is no code yet. The language is Java. Every component is planned with the project owner before anything is written, so don't add code or a build setup until that is done.
+These instructions apply to all of the project owner's projects.
+
+## How to Write
+
+These rules apply to everything you write, in any format, including Markdown, LaTeX, Word documents, websites, code comments, commit messages, and pull requests.
+
+- Use the Oxford comma and American spellings.
+- Put phrases that stand alone in title case, such as titles, section headings, table headings, captions, labels, menus, and buttons.
+- If a phrase is too long to read easily in title case, make it a full sentence that ends with a period.
+- Within a table column, use all title case phrases or all sentences. Never mix the two.
+
+## How to Use Git and GitHub
+
+- The `main` branch is protected. Never push to it. Every change reaches it through a pull request.
+- Make every change on a branch. Commit and push often, because your machine can be lost at any time, and anything not pushed is lost with it.
+- `main` has a linear history, and pull requests are squashed into one commit when they are merged. After a merge, start the next piece of work on a new branch from the latest `main`.
+- You may open pull requests, but never merge one unless the project owner explicitly tells you to. This includes turning on auto-merge. Permission to merge one pull request does not cover any other.
+- If you are not sure whether the owner meant for you to merge, ask again before you do.
+
+## How to Work
+
+- Plan each part with the project owner before you write any code.
+- Write production-quality code that follows best programming practices and design patterns.
+- Record the owner's decisions in the repository, where every session can find them. Keep your own proposals separate until the owner agrees to them.
+
+## Where Files Go
+
+- Put files that are only for Claude in `.claude/`. Everything outside it is written for people.
+- Never put something people need to know only in `.claude/`. When these instructions depend on a rule or a design, link to the document instead of copying it.
+- Keep scratch notes and drafts out of the repository.
+
+# This Project
+
+Wumpus is a grid-based variant of Hunt the Wumpus, written in Java. It is in its design phase, and there is no code yet. Don't add code or a build setup until every component has been planned with the owner.
 
 ## Where Things Are
 
 Paths start at the top level of the repository.
 
 - `docs/decisions.md` is the decision log. Read it before starting work.
-- `docs/manual.md` holds the rules, written for the player in the style of an old NES game manual. Stay inside the fantasy (no "each game", settings, points, clues, omens, or shapes such as "rectangle" and "square"), and keep every rule exact. Call each space in the maze a chamber, not a room. Keep programming and implementation details out of it, such as which things can share a chamber. Keep the Supmuw mostly a secret: give rumors about it, but never explain how it behaves.
+- `docs/manual.md` holds the rules, written for the player.
 - `docs/design.md` holds the architecture, for developers. It is a draft, and the parts not yet agreed are marked as proposals.
 - `docs/design/` holds one file per component, where that component is designed and discussed in detail.
 
-## Conventions
+## Decisions
 
-- When the project owner makes or changes a decision, add it to `docs/decisions.md` in the same change, and update the manual or design document to match.
+- When the owner makes or changes a decision, add it to `docs/decisions.md` in the same change, and update the manual or design document to match.
 - Record only what the owner decided under Decided. Your own proposals go under Open.
-- The game should be production quality and follow best programming practices and design patterns.
-- `.claude/` is only for Claude, and everything outside it is written for people. Put new files that are only for Claude in `.claude/`. Don't put anything people need to know only there. When these instructions depend on a rule or a design, link to the file in `docs/` instead of copying it.
-- Use the Oxford comma and American spellings in everything you write, including docs, code, comments, commit messages, and pull requests.
-- In Markdown files, put phrases that stand alone in title case: section titles, table headings, labels, and list items or table cells that are not full sentences. If a phrase is too long to read easily that way, make it a full sentence, in sentence case and ending with a period. Within a table column, use all title case phrases or all sentences, never a mix.
-- Keep scratch notes and drafts out of the repository.
+
+## The Manual
+
+- Write it in the style of an old NES game manual, and keep every rule exact.
+- Stay inside the fantasy: no "each game", settings, points, clues, omens, or shapes such as "rectangle" and "square".
+- Call each space in the maze a chamber, not a room.
+- Keep programming and implementation details out of it, such as which things can share a chamber.
+- Keep the Supmuw mostly a secret. Give rumors about it, but never explain how it behaves.
 
 ## Commands
 
