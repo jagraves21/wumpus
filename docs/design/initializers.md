@@ -21,11 +21,17 @@ An initializer sets up a new game. It takes the settings for one hunt and produc
 | --- | --- |
 | Width and Height | Whole Numbers, Which Can Be Different |
 | Quest | Slay the Beasts, or Claim the Treasure |
+| Starting Chamber | Any Chamber, Though Every Current Initializer Uses the Southwest Corner |
+| Starting Direction | North, South, East, or West |
 | Arrows | A Count |
 | Glory Amounts | The Defaults, or Any Whole Numbers |
 | Blocked Chambers, Pits, Treasures, and Wumpuses | A Percent or a Count for Each |
 
 The player knows all of these before the hunt begins.
+
+The initializer sets the starting chamber and the way the player faces. The manual says that the hunt starts in the southwest corner, but only the initializers enforce that. They are written generally enough that it could be changed later.
+
+**Proposal:** the player faces north at the start.
 
 **Proposal:** the smallest maze is 4 by 4, and the largest is 20 by 20.
 
@@ -33,7 +39,7 @@ The player knows all of these before the hunt begins.
 
 ## What Makes a Maze Legal
 
-- The starting chamber is in the southwest corner and is empty.
+- The starting chamber is empty, wherever it is.
 - A chamber never holds two pits, two Wumpuses, or two treasures.
 - A pit and a treasure never share a chamber. A Wumpus can share a chamber with either one.
 - **Proposal:** a blocked chamber holds nothing.

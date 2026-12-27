@@ -18,7 +18,7 @@ A chamber's position is its column and row, both counted from 0.
 
 The implementation does not have to store the maze in any particular way. A 2D array is a good fit, and a 1D array mapped to columns and rows would also work. **Proposal:** the choice stays hidden inside the maze, and everything else asks for a chamber by its column and row.
 
-**Proposal:** the player faces north when the hunt begins.
+The [initializer](initializers.md) sets the starting chamber and the way the player faces at the start. The base game accepts any starting chamber and any direction, and never assumes a particular one.
 
 ## Actions
 
@@ -92,7 +92,7 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 **Proposal:** the base game knows nothing about these:
 
-- How the Maze Was Made, Which Belongs to the [Initializers](initializers.md)
+- How the Maze Was Made and Where the Player Starts, Which Belongs to the [Initializers](initializers.md)
 - Connections and Saved Games, Which Belong to the [Server](server.md)
 - Difficulty Levels, Maps, and Marks, Which Belong to the [Clients](clients.md)
 - Drawing, Which Belongs to the [GUI](gui.md)
