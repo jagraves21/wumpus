@@ -10,7 +10,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-26 | Design comes first. Platform and language are deliberately not chosen yet. |
 | 2026-12-26 | Decisions and shared project material are kept where all threads can access them. |
 | 2026-12-26 | The game is a variant on Hunt the Wumpus. Its rules may differ from the original. |
-| 2026-12-26 | The world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
+| 2026-12-26 | Superseded in part (the player now turns to face a direction): the world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
 | 2026-12-26 | The grid's edges are solid walls. |
 | 2026-12-26 | Grid size varies and is chosen as part of game setup. |
 | 2026-12-26 | Arrows fly in a straight line until they hit something. |
@@ -31,7 +31,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Treasure glitters only in the room it is in. |
 | 2026-12-27 | The player must use a grab action to collect treasure. |
 | 2026-12-27 | Walking into a pit or a living Wumpus always kills the player. |
-| 2026-12-27 | A room cannot have two pits, two Wumpuses or two treasures. |
+| 2026-12-27 | A room cannot have two pits, two Wumpuses, or two treasures. |
 | 2026-12-27 | A pit and a treasure cannot share a room. Other combinations are allowed: Wumpus with treasure, and Wumpus with pit. |
 | 2026-12-27 | The winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
 | 2026-12-27 | Point values are configurable per game. |
@@ -50,7 +50,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
-| 2026-12-27 | Repository layout: README.md, CLAUDE.md and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
+| 2026-12-27 | Repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
 | 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
 | 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
 | 2026-12-27 | The game manual does not include an example hunt. |
@@ -58,6 +58,20 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
 | 2026-12-27 | Actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
 | 2026-12-27 | Example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
+| 2026-12-27 | The game manual is written like an old NES game manual that excites you to play. It stays inside the fantasy, so it does not talk about "each game", its settings, or shapes such as "rectangle" and "square". |
+| 2026-12-27 | The game manual calls each space in the maze a chamber, not a room. |
+| 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
+| 2026-12-27 | The game manual leaves out how the maze is put together, such as which things can share a chamber. Those rules still apply, but they are implementation details. |
+| 2026-12-27 | The game manual does not use the words "points", "clues", and "omens", because they break the immersion. "Actions" was on this list but is allowed again. It talks about what your senses tell you instead of clues. |
+| 2026-12-27 | The player always faces north, south, east, or west. Turning left or right is an action, and moving goes one chamber in the direction the player faces. |
+| 2026-12-27 | Turning left and turning right each have their own cost. The costs can be different or the same. |
+| 2026-12-27 | In easy versions of the game, turning costs 0 and the player can simply say to move north, south, east, or west. |
+| 2026-12-27 | Arrows fly in the direction the player is facing. |
+| 2026-12-27 | The manual's section on what the player can do is called "A Hunter's Choices". It explains facing, turning, moving, and shooting, and says nothing about points or glory. |
+| 2026-12-27 | The game manual has a section on the senses that explains the stench, the breeze, the glitter, and the scream one by one. |
+| 2026-12-27 | The game manual does not include the "Become a Legend" quest, which was to win as much glory as you can. |
+| 2026-12-27 | In the manual's example amounts, turning left and turning right are both 0. |
+| 2026-12-27 | The amounts in the manual's Glory tables are the game's defaults, not just examples. They can be changed to make the game more challenging. The score is the total at the end of the game. |
 
 ## Open
 
@@ -65,7 +79,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 
 | Question | Current Proposal |
 |---|---|
-| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows and warnings (stench, breeze). Other pickups are left out. |
+| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
 | What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
 | What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
@@ -73,7 +87,11 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Where is the player after a bump? | The player stays in the same room. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
-| What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
+| How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
+| In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
+| Which way does the player face at the start? | Nothing is proposed yet. |
+| When turning has a cost, can the player still say to move north, south, east, or west? | Nothing is proposed yet. |
+| What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
 ## Later
@@ -90,4 +108,4 @@ These wait until the rules are settled.
 | What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
 | What are the platform and language? | Nothing is proposed yet. |
-| Should the manual say that what the player can see depends on the game? | Nothing changes for now. The manual keeps its current lines. |
+| What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |

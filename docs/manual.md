@@ -1,123 +1,201 @@
 # Hunt the Wumpus: Game Manual
 
-You are a hunter in a dark maze. Somewhere in it are Wumpuses, bottomless pits and treasure. You cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
+Deep beneath the earth lies a dark, twisting maze. Somewhere within its shadowy
+passages waits a priceless treasure, guarded by a fearsome creature known as the
+**Wumpus**. But the Wumpus isn't your only worry. Bottomless pits and other
+deadly dangers lurk around every corner.
 
-## Your Goal
+You can't see what lies ahead in the darkness, but your other senses can guide
+you. Strange smells, distant sounds, and subtle warnings may be all that stand
+between you and certain doom.
 
-Each game gives you one objective. For example:
+Trust your instincts. Follow your senses. Find the treasure. And whatever you
+do, **make sure you find your way back out alive!**
 
-- **Kill every Wumpus.**
-- **Find every treasure.**
-- **Get the highest score you can.**
+## Your Quest
 
-Whatever the objective, you have to make it back to the room you started in and leave the maze.
+No one enters the maze without a reason. Before you take your first step, you
+will learn yours. It may be to:
+
+- **Slay the Beasts!** Hunt down every last Wumpus in the maze.
+- **Claim the Treasure!** Find every treasure and carry it out.
+
+Whatever your quest, reaching your prize is only half the battle. You must still
+find your way back to the chamber where you began and escape the maze!
 
 ## The Maze
 
-The maze is a rectangle of square rooms with solid walls around the outside. You start in the bottom left room, which is always empty.
+Row upon row of cold stone chambers stretch out into the darkness, sealed in on
+every side by solid walls. Your hunt begins in the chamber at the southwest
+corner. It is always empty, so take a deep breath. It may be your last easy
+moment!
 
-Some rooms are blocked and cannot be entered from any side. You cannot see a blocked room. You find it by bumping into it.
+Beware of blocked chambers! They are solid, and you cannot enter them from any
+side. You cannot see a blocked chamber, either. You find it the hard way, by
+bumping into it.
 
-## What You Know Before You Start
+## Before You Enter
 
-You are told all of the game’s settings:
+A wise hunter never goes in blind. Before setting out, you have learned as much
+as you can from the locals. This is everything that is known about the maze and
+your quest:
 
-- The Size of the Maze and Where You Start
-- Your Objective
-- What Everything Is Worth in Points
-- How Many Arrows You Have
-- What Is in the Maze
+- Your Quest
+- The Size of the Maze and the Location of the Secret Entrance
+- How Many Arrows You Carry
+- How Much Glory Every Triumph Is Worth
+- How Much Glory Every Action Costs
+- What Lurks in the Maze
 
-For what is in the maze, you are told either the exact number of each thing, or the chance of finding it in any one room.
+## What Lurks in the Maze
 
-You are not told where anything is.
+| In the Chamber  | What You Sense                                                 | If You Walk In                          |
+| --------------- | -------------------------------------------------------------- | --------------------------------------- |
+| Wumpus          | A Stench in the Chambers Directly North, South, East, and West | It Kills You                            |
+| Pit             | A Breeze in the Chambers Directly North, South, East, and West | You Fall to Your Death                  |
+| Treasure        | A Glitter, Only in the Same Chamber                            | You Are Safe and Can Grab It            |
+| Blocked Chamber | Nothing                                                        | You Bump into It and Stay Where You Are |
 
-## What You May Find
+## Trust Your Senses
 
-| In the Room | Its Clue | If You Walk In |
-| --- | --- | --- |
-| Wumpus | A Stench in the Rooms Directly North, South, East and West | It Kills You |
-| Pit | A Breeze in the Rooms Directly North, South, East and West | You Fall In and Die |
-| Treasure | A Glitter, Only in the Same Room | You Are Safe and Can Grab It |
-| Blocked Room | None | You Bump into It and Stay Where You Are |
+Your nose, your skin, your eyes, and your ears will keep you alive. Learn what
+each one is telling you!
 
-A maze can have more than one of each, but a room never has two of the same thing. A treasure is never in a room with a pit. A Wumpus can be in a room with either one.
+### The Stench
 
-## Reading the Clues
+Phew! A foul smell hangs in the air. A Wumpus is lurking in a chamber right next
+to you, to the north, south, east, or west. The stench stays until that Wumpus
+is dead.
 
-- **Clues reach one room.** A breeze or a stench means the danger is right next to you, to the north, south, east or west. It never reaches diagonally.
-- **Clues do not say where.** You know something is next to you, but not in which direction.
-- **Clues do not add up.** Two pits next to you feel the same as one.
-- **You can sense both at once.** A room can have a breeze and a stench.
-- **No clue is good news.** If a room has no breeze and no stench, every room next to it is free of pits and Wumpuses.
-- **Wumpuses never move.** A stench stays where it is until the Wumpus dies.
+### The Breeze
 
-![An example maze with one Wumpus, one pit, one treasure and one blocked room](images/example-maze.svg)
+A cold draft creeps across your skin. There is a bottomless pit in a chamber
+right next to you, to the north, south, east, or west. One wrong step and down
+you go!
 
-*An Example Maze*
+### The Glitter
 
-North is up. The blocked room and the rooms holding the Wumpus and the pit are hidden from you until you find them out.
+Something sparkles in the dark! There is treasure in the very chamber where you
+stand. You never see the glitter from the chamber next door, so you have to walk
+in to find it. Grab the treasure before you move on!
 
-## What You Can Do
+### The Scream
+
+A terrible scream echoes through the maze! Your arrow has struck a Wumpus, and
+the beast is dead. You hear the scream wherever you are. If you shoot and hear
+nothing, you missed.
+
+### Secrets of the Wise Hunter
+
+- **Which way is the danger?** Your senses tell you that something is next to
+  you, but not in which direction. Choose your next step with care!
+- **What about the corners?** A stench or a breeze never creeps around corners.
+- **One pit or two?** The breeze does not grow stronger. Two pits next to you
+  feel exactly the same as one, and the same goes for the stench.
+- **Double trouble!** A chamber can have a breeze and a stench at the same time.
+- **All quiet? Good news!** If a chamber has no breeze and no stench, every
+  chamber next to it is free of pits and the Wumpus.
+- **The Wumpus never moves.** Once you have worked out where it is, it will
+  still be there when you come back.
+
+![An example maze with one Wumpus, one pit, one treasure, and one blocked chamber](images/example-maze.svg)
+
+_An Example Maze_
+
+North is up. The blocked chamber and the chambers holding the Wumpus and the pit
+are hidden from you until you find them out. Study the breezes and stenches
+around them. Could you have worked out where the danger was?
+
+## A Hunter's Choices
+
+In the darkness, it matters which way you are facing. You always face one of
+four directions: north, south, east, or west. When you move, you walk the way
+you are facing. When you shoot, your arrow flies the way you are facing. To go
+another way, or to aim at something else, you must turn first!
+
+### Turn
+
+Turn left or right to face a new direction. Each turn is a quarter of the way
+around. If you are facing north, turning right leaves you facing east, and
+turning left leaves you facing west. You stay in the same chamber when you turn.
 
 ### Move
 
-Go north, south, east or west into the next room. If something solid is in the way, you feel a bump and stay where you are. The outer wall and a blocked room feel exactly the same.
+Step boldly into the chamber straight ahead of you. If something solid is in the
+way, you feel a bump and stay where you are. Was it the outer wall or a blocked
+chamber? They feel exactly the same!
 
 ### Shoot
 
-Fire an arrow north, south, east or west. It flies in a straight line until it hits a Wumpus, a blocked room or the outer wall. It flies over pits and treasure.
+Let an arrow fly straight ahead of you! It keeps going until it hits a Wumpus, a
+blocked chamber, or the outer wall. It sails right over pits and treasure.
 
-If the arrow hits a Wumpus, you hear a scream, wherever you are. The Wumpus is gone, and so is its stench. Each arrow kills only one Wumpus. If you hear nothing, you missed.
+If your arrow hits a Wumpus, a terrible scream tells you so, wherever you are.
+The Wumpus is gone, and so is its stench! Each arrow kills only one Wumpus. And
+if you hear nothing? You missed.
 
 ### Grab
 
-Pick up the treasure in your room. Walking into the room is not enough.
+You've found treasure! Grab it to pick it up. Walking into the chamber is not
+enough, so don't stroll out empty-handed!
 
 ### Leave
 
-Leave the maze and end the game. You can do this only in the room you started in. Walking back into that room does not end the game until you choose to leave.
+Make your escape! Leaving ends your hunt, and you can do it only in the chamber
+you started in. Walking back into that chamber does not end your hunt until you
+choose to leave, so you can always turn around for one more try.
 
 ### When an Action Fails
 
-You are told when an action fails. Each game sets the points for a failed action, and they can be 0. An action fails if you:
+Even great hunters fumble in the dark. You are told when an action fails. An
+action fails if you:
 
 - Walk into Something Solid
 - Shoot with No Arrows Left
 - Grab Where There Is No Treasure
-- Try to Leave from Any Other Room
+- Try to Leave from Any Other Chamber
 
-## How the Game Ends
+## Victory or Doom
 
-The game ends only when you die or leave the maze. Running out of arrows does not end it, and neither does finishing your objective.
+Your hunt ends only when you die or leave the maze. Out of arrows? Keep going!
+Finished your quest? Well done, but you still have to get out!
 
-| Your Objective | You Win If | You Lose If |
-| --- | --- | --- |
-| Kill Every Wumpus | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
-| Find Every Treasure | You Leave with Every Treasure | You Die, or Leave Without Them All |
+| Your Quest         | You Win If                           | You Lose If                          |
+| ------------------ | ------------------------------------ | ------------------------------------ |
+| Slay the Beasts    | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
+| Claim the Treasure | You Leave with Every Treasure        | You Die, or Leave Without Them All   |
 
-In a game for the highest score there is no winning or losing. Your score is your result.
+Whatever your quest, there is always a way to do it. But nobody said it would be
+safe! Sometimes your senses cannot tell you which chamber is deadly, and you
+have to take a chance or turn back. Do you dare?
 
-If your objective is to kill the Wumpuses or find the treasures, there is always a way to do it. There is not always a safe way. Sometimes the clues cannot tell you which room is deadly, and you have to take a chance or turn back.
+## Glory
 
-## Scoring
+Every action can win or cost you glory, and so can every twist of fate. Your
+score at the end of the hunt is the total of every action you take and
+everything that befalls you. The following tables show the default amounts:
 
-Actions and things have points. Your score is the total of every action you take and everything that happens to you. Each game sets its own points, and you see them before you start. These are examples.
+### Actions
 
-**Actions**
+| Action     | Glory If It Works | Glory If It Fails |
+| ---------- | ----------------- | ----------------- |
+| Turn Left  | 0                 | Never Fails       |
+| Turn Right | 0                 | Never Fails       |
+| Move       | −1                | 0                 |
+| Shoot      | −10               | 0                 |
+| Grab       | 0                 | 0                 |
+| Leave      | 0                 | 0                 |
 
-| Action | Points If It Works | Points If It Fails |
-| --- | --- | --- |
-| Move | −1 | 0 |
-| Shoot | −10 | 0 |
-| Grab | 0 | 0 |
-| Leave | 0 | 0 |
+### Triumphs and Tragedies
 
-**Things**
+| What You Meet | What Happens | Glory |
+| ------------- | ------------ | ----- |
+| Treasure      | You Grab It  | +1000 |
+| Wumpus        | You Kill It  | +500  |
+| Wumpus        | It Kills You | −1000 |
+| Pit           | You Fall In  | −1000 |
 
-| Thing | What Happens | Points |
-| --- | --- | --- |
-| Treasure | You Grab It | +1000 |
-| Wumpus | You Kill It | +500 |
-| Wumpus | It Kills You | −1000 |
-| Pit | You Fall In | −1000 |
+These amounts can be changed for a more challenging hunt.
+
+The maze is waiting, hunter. Ready your bow, follow your nose, and good luck.
+**You're going to need it!**

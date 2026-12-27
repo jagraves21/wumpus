@@ -2,7 +2,7 @@
 
 A grid-based variant of [Hunt the Wumpus](https://en.wikipedia.org/wiki/Hunt_the_Wumpus): explore a dark maze, read the clues, and get out alive.
 
-You move through a grid of rooms you cannot see into. A stench means a Wumpus is in a room next to you, and a breeze means a pit is. Work out where they are, shoot the Wumpuses or collect the treasure, and make it back to the room you started in.
+You move through a grid of chambers you cannot see into. A stench means a Wumpus is in a chamber next to you, and a breeze means a pit is. Work out where they are, shoot the Wumpuses or collect the treasure, and make it back to the chamber you started in.
 
 ## Status
 
