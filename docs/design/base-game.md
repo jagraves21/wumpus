@@ -53,15 +53,23 @@ The arrow starts in the chamber ahead of the player and flies until something st
 
 ## What the Player Senses
 
-| Sense | When the Player Has It |
+After each player action, the base game produces the player's senses. Each sense is either true or false.
+
+| Sense | It Is True When |
 | --- | --- |
 | Stench | There is a living Wumpus directly north, south, east, or west. |
 | Breeze | There is a pit directly north, south, east, or west. |
 | Glitter | There is treasure in the player's own chamber. |
+| Bump (**Proposal**) | The player's last action was a move into something solid. |
+| Scream (**Proposal**) | The player's last action was a shot that killed a Wumpus. |
 
 Two of the same danger feel the same as one. Senses are never diagonal.
 
-**Proposal:** the base game reports the senses in the starting chamber when the hunt begins, and again after every action.
+The stench, breeze, and glitter describe where the player is, so they stay true while the player stays there and nothing changes. The bump and the scream describe what just happened, so they are true for only one action.
+
+**Proposal:** each sense has a name and is not known only by its position in a list. For example, `stench: true, breeze: false` is hard to mix up.
+
+**Proposal:** all five senses are given after every action, including turns, and once when the hunt begins. Along with them, the base game says whether the action worked, because the player does not sense a failed grab, shot, or attempt to leave.
 
 **Proposal:** senses are worked out from the maze each time and never stored, so a stench cannot outlast its Wumpus.
 

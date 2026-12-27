@@ -92,6 +92,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Scoring as much as possible is not a quest. It is mostly for AI players, not human ones. |
 | 2026-12-27 | Chamber positions are counted from 0. The implementation does not have to use a 2D array, but it seems like a good idea. A 1D array mapped to 2D is also possible. |
 | 2026-12-27 | The initializers set the starting chamber and the way the player faces, and they enforce where the hunt starts. The base game does not assume either one. The initializers are written generally enough that the start could be changed later. |
+| 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
 
 ## Open
 
@@ -112,6 +113,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
 | What kills the player in a chamber with both a pit and a living Wumpus? | The Wumpus does, and only one death is scored. |
+| Which senses are there? | There are five: stench, breeze, glitter, bump, and scream. The bump and the scream are true for only one action. |
 | Do an action and its result both count toward the score? | Yes. Moving into a pit scores the move and the fall. |
 | Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
