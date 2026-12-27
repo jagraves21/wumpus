@@ -45,7 +45,7 @@ your quest:
 - The Size of the Maze and the Location of the Secret Entrance
 - How Many Arrows You Carry
 - How Much Glory Every Triumph Is Worth
-- How Much Glory Every Deed Costs
+- How Much Glory Every Action Costs
 - What Lurks in the Maze
 
 ## What Lurks in the Maze
@@ -81,30 +81,32 @@ North is up. The blocked chamber and the chambers holding the Wumpus and the pit
 are hidden from you until you find them out. Study the breezes and stenches
 around them. Could you have worked out where the danger was?
 
-## A Hunter's Deeds
+## A Hunter's Actions
 
-There are five deeds a hunter can do. Choose them wisely!
+In the darkness, it matters which way you are facing. You always face one of
+four directions: north, south, east, or west. When you move, you walk the way
+you are facing. When you shoot, your arrow flies the way you are facing. To go
+another way, or to aim at something else, you must turn first!
+
+On easier hunts, you can move or shoot to the north, south, east, or west
+without turning first.
 
 ### Turn
 
-You are always facing north, south, east, or west. Turn left or right to face a
-new way. You stay in the same chamber, but choose with care! On some hunts every
-turn costs you glory, and a left turn may not cost the same as a right turn.
-
-On easier hunts, turning costs nothing, and you don't even have to think about
-it. Just choose north, south, east, or west, and off you go!
+Turn left or right to face a new direction. Each turn is a quarter of the way
+around. If you are facing north, turning right leaves you facing east, and
+turning left leaves you facing west. You stay in the same chamber when you turn.
 
 ### Move
 
-Step boldly into the chamber straight ahead, the way you are facing. If
-something solid is in the way, you feel a bump and stay where you are. Was it
-the outer wall or a blocked chamber? They feel exactly the same!
+Step boldly into the chamber straight ahead of you. If something solid is in the
+way, you feel a bump and stay where you are. Was it the outer wall or a blocked
+chamber? They feel exactly the same!
 
 ### Shoot
 
-Let an arrow fly before you, the way you are facing! It flies in a straight line
-until it hits a Wumpus, a blocked chamber, or the outer wall. It sails right
-over pits and treasure.
+Let an arrow fly straight ahead of you! It keeps going until it hits a Wumpus, a
+blocked chamber, or the outer wall. It sails right over pits and treasure.
 
 If your arrow hits a Wumpus, a terrible scream tells you so, wherever you are.
 The Wumpus is gone, and so is its stench! Each arrow kills only one Wumpus. And
@@ -121,11 +123,10 @@ Make your escape! Leaving ends your hunt, and you can do it only in the chamber
 you started in. Walking back into that chamber does not end your hunt until you
 choose to leave, so you can always turn around for one more try.
 
-### When a Deed Fails
+### When an Action Fails
 
-Even great hunters fumble in the dark. You are told when a deed fails. Every
-hunt sets how much glory a failed deed costs, and it can be nothing at all. A
-deed fails if you:
+Even great hunters fumble in the dark. You are told when an action fails. An
+action fails if you:
 
 - Walk into Something Solid
 - Shoot with No Arrows Left
@@ -152,14 +153,14 @@ dare?
 
 ## Glory
 
-Every deed can win you glory or cost you some, and so can every twist of fate.
-Your glory is the total of every deed you do and everything that befalls you.
-Every hunt sets its own amounts, and you learn them before you set out. These
-are examples.
+Every action can win you glory or cost you some, and so can every twist of fate.
+Your glory is the total of every action you take and everything that befalls
+you. Every hunt sets its own amounts, and you learn them before you set out.
+These are examples.
 
-### Deeds
+### Actions
 
-| Deed       | Glory If It Works | Glory If It Fails |
+| Action     | Glory If It Works | Glory If It Fails |
 | ---------- | ----------------- | ----------------- |
 | Turn Left  | −1                | Never Fails       |
 | Turn Right | −1                | Never Fails       |

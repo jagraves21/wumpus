@@ -62,10 +62,12 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual calls each space in the maze a chamber, not a room. |
 | 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
 | 2026-12-27 | The game manual leaves out how the maze is put together, such as which things can share a chamber. Those rules still apply, but they are implementation details. |
-| 2026-12-27 | The game manual does not use the words "points", "actions", "clues", and "omens", because they break the immersion. It talks about what your senses tell you instead of clues. |
+| 2026-12-27 | The game manual does not use the words "points", "clues", and "omens", because they break the immersion. "Actions" was on this list but is allowed again. It talks about what your senses tell you instead of clues. |
 | 2026-12-27 | The player always faces north, south, east, or west. Turning left or right is an action, and moving goes one chamber in the direction the player faces. |
 | 2026-12-27 | Turning left and turning right each have their own cost. The costs can be different or the same. |
 | 2026-12-27 | In easy versions of the game, turning costs 0 and the player can simply say to move north, south, east, or west. |
+| 2026-12-27 | Arrows fly in the direction the player is facing. |
+| 2026-12-27 | The manual's section on what the player can do is called "A Hunter's Actions". It explains facing, turning, moving, and shooting, and says nothing about points or glory. |
 
 ## Open
 
@@ -82,10 +84,10 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
-| Do arrows fly the way the player is facing? | Yes. In easy versions, the player can shoot in any direction without turning first. |
+| In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which way does the player face at the start? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Nothing is proposed yet. |
-| What does the manual say instead of "points" and "actions"? | It says "glory" for points and the score, and "deeds" for actions. |
+| What does the manual say instead of "points"? | It says "glory" for points and the score. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 
 ## Later
