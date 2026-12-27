@@ -171,10 +171,10 @@ have to take a chance or turn back. Do you dare?
 
 ## Glory
 
-Every action can win you glory or cost you some, and so can every twist of fate.
-Your glory is the total of every action you take and everything that befalls
-you. Every hunt sets its own amounts, and you learn them before you set out.
-These are examples.
+Every action can win or cost you glory, and so can every twist of fate. Your
+glory is the total of every action you take and everything that befalls you.
+Every hunt sets its own amounts, and you learn them before you set out. These
+are examples.
 
 ### Actions
 
