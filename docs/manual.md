@@ -87,19 +87,6 @@ You are told when an action fails, and trying can still affect your score. An ac
 - Grab Where There Is No Treasure
 - Try to Leave from Any Other Room
 
-## An Example Hunt
-
-This hunt takes place in the maze pictured above. The settings say there is one Wumpus and one pit.
-
-1. You start in the bottom left room and sense nothing. The rooms to the north and east are safe.
-2. You go north and sense nothing. You go north again and smell a stench. The Wumpus is either north or east of you.
-3. You go back south, then east. Here there is a stench and a breeze. You already know that the room to the south is safe, because you sensed nothing at the start.
-4. Only one room you have not been in is next to both of the places where you smelled the stench: the one to your north. The Wumpus is there.
-5. The pit must be to your east. If it were to your north, you would have felt a breeze when you first smelled the Wumpus.
-6. You shoot north and hear a scream. The stench is gone, but the breeze is still there.
-
-Now you can look for the treasure, as long as you stay out of the room to the east.
-
 ## How the Game Ends
 
 The game ends only when you die or leave the maze. Running out of arrows does not end it, and neither does finishing your objective.
