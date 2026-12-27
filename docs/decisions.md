@@ -127,6 +127,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The manual describes each thing in the maze in its own subsection and ends that section with a summary table. |
 | 2026-12-27 | The manual lists the senses in the order the game gives them, and lists grab first among the player's choices. |
 | 2026-12-27 | The manual includes the bump as one of the senses and leaves out the whimper. |
+| 2026-12-27 | The manual lists grab and then shoot at the top of the actions table, before turning and moving. |
 
 ## Open
 

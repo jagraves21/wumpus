@@ -49,21 +49,19 @@ your quest:
 
 Here is the terror of the maze! The Wumpus never moves, because it doesn't have
 to. Step into its chamber, and you are dinner. Its foul stench fills its own
-chamber and seeps into the chambers directly north, south, east, and west. Only
-an arrow can stop it!
+chamber and seeps into the nearby chambers. Only an arrow can stop it!
 
 ### Bottomless Pits
 
 Watch your step! Walk into a chamber with a pit, and you will fall forever. A
-cold breeze blows in the pit's own chamber and in the chambers directly north,
-south, east, and west. Your arrows are no help here. All you can do is stay
-away!
+cold breeze blows from pits and can be felt in the nearby chambers. Your arrows
+are no help here. All you can do is stay away!
 
 ### Treasure
 
 This is what brave hunters dream of! Treasure glitters in the dark, but only in
-the very chamber where it lies. It will not jump into your pack, either. You
-have to grab it!
+the very chamber where it lies. It will not jump into your pack, either, so make
+sure to grab it!
 
 ### Blocked Chambers
 
@@ -223,11 +221,11 @@ any good!
 
 | Action     | Glory |
 | ---------- | ----- |
+| Grab       | 0     |
+| Shoot      | −10   |
 | Turn Left  | 0     |
 | Turn Right | 0     |
 | Move       | −1    |
-| Shoot      | −10   |
-| Grab       | 0     |
 | Leave      | 0     |
 
 ### Triumphs and Tragedies
