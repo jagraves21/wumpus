@@ -95,6 +95,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
 | 2026-12-27 | The senses are always in this order: glitter, breeze, stench, scream, and bump. |
 | 2026-12-27 | An action and its result both count toward the score. Moving into a pit scores both the move and the fall. |
+| 2026-12-27 | In a chamber with both a pit and a living Wumpus, the Wumpus causes the player's death. |
 
 ## Open
 
@@ -113,7 +114,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| What kills the player in a chamber with both a pit and a living Wumpus? | The Wumpus does, and only one death is scored. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does shooting straight into a wall use up an arrow? | Yes, and it scores as a shot. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |

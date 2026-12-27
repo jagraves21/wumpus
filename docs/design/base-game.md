@@ -37,7 +37,7 @@ An action that fails changes nothing except the score, and the player is told th
 
 A pit or a living Wumpus always kills the player, and the hunt ends. This is true even if there is treasure in the chamber.
 
-**Proposal:** if a chamber holds both a pit and a living Wumpus, the Wumpus kills the player. Only one death is scored.
+If a chamber holds both a pit and a living Wumpus, the Wumpus kills the player, and only that death is scored.
 
 ### Shooting an Arrow
 
