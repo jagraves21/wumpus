@@ -175,7 +175,7 @@ These are checked in order:
 4. If there is a pit in the cell, the player falls in and dies, and the game ends.
 5. If there is a friendly Supmuw in the cell that has not given its food yet, the player gets the food. If it has already given its food, the player is told that it has none left.
 
-Only one death is ever scored. In a cell with both a pit and a Wumpus, or a pit and a turned Supmuw, the creature causes the death. In a cell with a pit and a friendly Supmuw, the player dies before they get the food.
+Only one death is ever scored. In a cell with both a pit and a Wumpus, or a pit and a turned Supmuw, the creature causes the death. In a cell with both a Wumpus and a turned Supmuw, the Wumpus causes the death. In a cell with a pit and a friendly Supmuw, the player dies before they get the food.
 
 ### How a Shot Is Resolved
 
