@@ -73,6 +73,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Where is the player after a bump? | The player stays in the same room. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
+| What is the plural of Wumpus in the manual? | It is "Wumpus", the same as the singular. This is a reading of "Let's go with Wumpus in the descriptions", still to be confirmed. |
 | What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 

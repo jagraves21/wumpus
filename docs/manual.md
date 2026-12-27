@@ -1,6 +1,6 @@
 # Hunt the Wumpus: Game Manual
 
-You are a hunter in a maze. Somewhere in it are Wumpuses, bottomless pits and treasure. The maze is so poorly lit that you cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
+You are a hunter in a maze. Somewhere in it are Wumpus, bottomless pits and treasure. The maze is so poorly lit that you cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
 
 ## Your Goal
 
@@ -49,8 +49,8 @@ A maze can have more than one of each, but a room never has two of the same thin
 - **Clues do not say where.** You know something is next to you, but not in which direction.
 - **Clues do not add up.** Two pits next to you feel the same as one.
 - **You can sense both at once.** A room can have a breeze and a stench.
-- **No clue is good news.** If a room has no breeze and no stench, every room next to it is free of pits and Wumpuses.
-- **Wumpuses never move.** A stench stays where it is until the Wumpus dies.
+- **No clue is good news.** If a room has no breeze and no stench, every room next to it is free of pits and Wumpus.
+- **Wumpus never move.** A stench stays where it is until the Wumpus dies.
 
 ![An example maze with one Wumpus, one pit, one treasure and one blocked room](images/example-maze.svg)
 
@@ -98,7 +98,7 @@ The game ends only when you die or leave the maze. Running out of arrows does no
 
 In a game for the highest score there is no winning or losing. Your score is your result.
 
-If your objective is to kill the Wumpuses or find the treasures, there is always a way to do it. There is not always a safe way. Sometimes the clues cannot tell you which room is deadly, and you have to take a chance or turn back.
+If your objective is to kill the Wumpus or find the treasures, there is always a way to do it. There is not always a safe way. Sometimes the clues cannot tell you which room is deadly, and you have to take a chance or turn back.
 
 ## Scoring
 
