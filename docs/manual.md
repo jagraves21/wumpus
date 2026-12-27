@@ -19,7 +19,6 @@ will learn yours. It may be to:
 
 - **Slay the Beasts!** Hunt down every last Wumpus in the maze.
 - **Claim the Treasure!** Find every treasure and carry it out.
-- **Become a Legend!** Win as much glory as you can.
 
 Whatever your quest, reaching your prize is only half the battle. You must still
 find your way back to the chamber where you began and escape the maze!
@@ -166,13 +165,9 @@ Finished your quest? Well done, but you still have to get out!
 | Slay the Beasts    | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
 | Claim the Treasure | You Leave with Every Treasure        | You Die, or Leave Without Them All   |
 
-If your quest is to become a legend, there is no winning or losing. Your glory
-is your result, and it is how you will be remembered!
-
-If your quest is to slay the beasts or claim the treasure, there is always a way
-to do it. But nobody said it would be safe! Sometimes your senses cannot tell
-you which chamber is deadly, and you have to take a chance or turn back. Do you
-dare?
+Whatever your quest, there is always a way to do it. But nobody said it would be
+safe! Sometimes your senses cannot tell you which chamber is deadly, and you
+have to take a chance or turn back. Do you dare?
 
 ## Glory
 
