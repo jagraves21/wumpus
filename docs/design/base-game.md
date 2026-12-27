@@ -82,7 +82,7 @@ A Supmuw can also share a chamber with treasure or with a pit.
 
 A player who walks into a chamber with a pit and a friendly Supmuw falls in and dies before they get the food. **Proposal:** if the Supmuw is turned, it causes the death, just as a Wumpus would.
 
-**Proposal:** the "Slay the Beasts" quest counts only real Wumpuses.
+The "Slay the Beasts" quest counts only real Wumpuses.
 
 The player gets the food automatically when they move into the chamber of a friendly Supmuw. Each Supmuw gives food only once. **Proposal:** the Supmuw stays in its chamber afterward and still moos.
 
@@ -130,7 +130,7 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 | Quest | The Player Wins If |
 | --- | --- |
-| Slay the Beasts | They leave after every Wumpus is dead. |
+| Slay the Beasts | They leave after every real Wumpus is dead. |
 | Claim the Treasure | They leave with every treasure. |
 
 **Proposal:** once a hunt is over, the base game refuses every action, and nothing changes.
