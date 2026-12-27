@@ -59,19 +59,45 @@ your quest:
 
 ## Trust Your Senses
 
-Your nose and your wits will keep you alive. Learn these secrets well!
+Your nose, your skin, your eyes, and your ears will keep you alive. Learn what
+each one is telling you!
 
-- **Danger is one chamber away!** A breeze or a stench means the danger is right
-  next to you, to the north, south, east, or west. Neither one ever creeps
-  around corners.
-- **But which way?** Your senses tell you that something is next to you, but not
-  in which direction. Choose your next step with care!
+### The Stench
+
+Phew! A foul smell hangs in the air. A Wumpus is lurking in a chamber right next
+to you, to the north, south, east, or west. The stench stays until that Wumpus
+is dead.
+
+### The Breeze
+
+A cold draft creeps across your skin. There is a bottomless pit in a chamber
+right next to you, to the north, south, east, or west. One wrong step and down
+you go!
+
+### The Glitter
+
+Something sparkles in the dark! There is treasure in the very chamber where you
+stand. You never see the glitter from the chamber next door, so you have to walk
+in to find it. Grab the treasure before you move on!
+
+### The Scream
+
+A terrible scream echoes through the maze! Your arrow has struck a Wumpus, and
+the beast is dead. You hear the scream wherever you are. If you shoot and hear
+nothing, you missed.
+
+### Secrets of the Wise Hunter
+
+- **Which way is the danger?** Your senses tell you that something is next to
+  you, but not in which direction. Choose your next step with care!
+- **What about the corners?** A stench or a breeze never creeps around corners.
 - **One pit or two?** The breeze does not grow stronger. Two pits next to you
-  feel exactly the same as one.
+  feel exactly the same as one, and the same goes for the stench.
 - **Double trouble!** A chamber can have a breeze and a stench at the same time.
 - **All quiet? Good news!** If a chamber has no breeze and no stench, every
   chamber next to it is free of pits and the Wumpus.
-- **The Wumpus never moves.** A stench stays where it is until the Wumpus dies.
+- **The Wumpus never moves.** Once you have worked out where it is, it will
+  still be there when you come back.
 
 ![An example maze with one Wumpus, one pit, one treasure, and one blocked chamber](images/example-maze.svg)
 
