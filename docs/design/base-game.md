@@ -80,7 +80,7 @@ A Supmuw can share a chamber with a Wumpus. It is turned while the Wumpus lives.
 
 A Supmuw can also share a chamber with treasure or with a pit.
 
-**Proposal:** a player who walks into a chamber with a pit and a friendly Supmuw falls in and dies without getting the food. If the Supmuw is turned, it causes the death, just as a Wumpus would.
+A player who walks into a chamber with a pit and a friendly Supmuw falls in and dies before they get the food. **Proposal:** if the Supmuw is turned, it causes the death, just as a Wumpus would.
 
 **Proposal:** the "Slay the Beasts" quest counts only real Wumpuses.
 
