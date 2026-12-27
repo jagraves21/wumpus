@@ -48,12 +48,6 @@ your quest:
 - How Much Glory Every Deed Costs
 - What Lurks in the Maze
 
-For what lurks in the maze, you are told either the exact number of each thing,
-or the chance of finding it in any one chamber.
-
-But where is it all hiding? That, brave hunter, you are not told. Finding out is
-up to you!
-
 ## What Lurks in the Maze
 
 | In the Chamber  | Its Clue                                                       | If You Walk In                          |
