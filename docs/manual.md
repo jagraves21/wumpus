@@ -1,6 +1,10 @@
 # Hunt the Wumpus: Game Manual
 
-You are a hunter in a maze. Somewhere in it are Wumpus, bottomless pits and treasure. The maze is so poorly lit that you cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
+Deep beneath the earth lies a dark, twisting maze. Somewhere within its shadowy passages waits a priceless treasure, guarded by a fearsome creature known as the **Wumpus**. But the Wumpus isn't your only worry. Bottomless pits and other deadly dangers lurk around every corner.
+
+You can't see what lies ahead in the darkness, but the rooms around you offer clues. Strange smells, distant sounds, and subtle warnings may be all that stand between you and certain doom.
+
+Trust your instincts. Follow the clues. Find the treasure. And whatever you do, **make sure you find your way back out alive!**
 
 ## Your Goal
 
