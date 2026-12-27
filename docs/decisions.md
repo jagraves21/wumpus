@@ -50,7 +50,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Superseded (each action now has one cost): shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
-| 2026-12-27 | Repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
+| 2026-12-27 | Superseded in part (CLAUDE.md is now inside .claude/): repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
 | 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
 | 2026-12-27 | Refines the title case rule: a phrase that is too long for title case is better written as a full sentence. Within one table column, be consistent: all title case phrases or all sentences. |
 | 2026-12-27 | The game manual does not include an example hunt. |
@@ -128,6 +128,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The manual lists the senses in the order the game gives them, and lists grab first among the player's choices. |
 | 2026-12-27 | The manual includes the bump as one of the senses and leaves out the whimper. |
 | 2026-12-27 | The manual lists grab and then shoot at the top of the actions table, before turning and moving. |
+| 2026-12-27 | Files for developers and files for Claude are kept apart so that nobody confuses them. Everything that is only for Claude, including CLAUDE.md, goes in the .claude/ folder. Everything else in the repository is for people. |
 
 ## Open
 
