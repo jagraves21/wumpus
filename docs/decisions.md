@@ -87,6 +87,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Clients can be written in languages other than Java. |
 | 2026-12-27 | There will be AI clients, so that an AI can play the game. |
 | 2026-12-27 | The server can save games, and a special client replays them. |
+| 2026-12-27 | Each part of the project has its own Markdown file where it is designed and discussed. |
 
 ## Open
 

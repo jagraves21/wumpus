@@ -4,18 +4,18 @@
 
 This document is for developers. The rules of the game are in the [game manual](manual.md).
 
-The game is written in Java, but clients can be written in other languages. Each component below is planned in detail before any code is written.
+The game is written in Java, but clients can be written in other languages. Each component below is planned in detail, in its own file in the [design folder](design/), before any code is written.
 
 ## Components
 
 | Component | What It Does |
 | --- | --- |
-| Base Game | It holds the maze, applies each player action, and keeps the score. |
-| Initializers | They set up a new game from percent chances, from counts, or from a level designed by hand. |
-| Server | It accepts connections, gives each player a game of the type they ask for, runs that game, and saves it. |
-| Clients | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients and a replay client. |
-| GUI | It holds the drawing components that the server and the Java clients share. |
-| Messages (**Proposal**) | They define what the clients and the server say to each other. |
+| [Base Game](design/base-game.md) | It holds the maze, applies each player action, and keeps the score. |
+| [Initializers](design/initializers.md) | They set up a new game from percent chances, from counts, or from a level designed by hand. |
+| [Server](design/server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and saves it. |
+| [Clients](design/clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients and a replay client. |
+| [GUI](design/gui.md) | It holds the drawing components that the server and the Java clients share. |
+| [Messages](design/messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
 
 ### Base Game
 
