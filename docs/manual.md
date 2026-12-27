@@ -88,9 +88,6 @@ four directions: north, south, east, or west. When you move, you walk the way
 you are facing. When you shoot, your arrow flies the way you are facing. To go
 another way, or to aim at something else, you must turn first!
 
-On easier hunts, you can move or shoot to the north, south, east, or west
-without turning first.
-
 ### Turn
 
 Turn left or right to face a new direction. Each turn is a quarter of the way
