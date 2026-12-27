@@ -22,7 +22,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Superseded (recorded by mistake): the player can see blocked rooms before walking into them. |
 | 2026-12-27 | Breezes and stenches do not stack: there is no double breeze or double stench. |
 | 2026-12-27 | The player cannot see blocked rooms and finds them only by bumping into them. |
-| 2026-12-27 | Breezes and stenches appear in the four rooms N/S/E/W of a pit or Wumpus, never diagonally. |
+| 2026-12-27 | Superseded in part (they also appear in the pit's or Wumpus's own chamber): breezes and stenches appear in the four rooms N/S/E/W of a pit or Wumpus, never diagonally. |
 | 2026-12-27 | A Wumpus never moves. It only goes away if the player shoots it. |
 | 2026-12-27 | When a Wumpus dies it disappears from the maze, and so does its stench. |
 | 2026-12-27 | An arrow can kill only one Wumpus. |
@@ -100,6 +100,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Shooting straight into a wall uses up the arrow and costs the same as any other shot. |
 | 2026-12-27 | Every action has one cost, and the outcome does not matter. A shot costs the same whether it hits a Wumpus or a wall, a grab costs the same with or without treasure, and a move costs the same even if the player bumps. |
 | 2026-12-27 | There is a new creature in the game, called the Supmuw. |
+| 2026-12-27 | A pit's own chamber has a breeze, and a Wumpus's own chamber has a stench, as well as the four chambers around it. |
+| 2026-12-27 | The Supmuw gives the player food. The other details are still being worked out. |
+| 2026-12-27 | The manual and the point amounts are updated only after everything else is settled. |
 
 ## Open
 
@@ -117,7 +120,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
 | Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | Which way do the initializers face the player at the start? | North. |
-| What does the Supmuw do? | It is friendly and gives the player a gift. It may be sensed by a moo in the chambers around it. The gift, the senses, and what happens if it is shot are still being discussed. |
+| What does the Supmuw do? | It gives the player food. It may be sensed by a moo in the chambers around it. What the food does, the senses, and what happens if it is shot are still being discussed. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |

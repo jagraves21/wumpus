@@ -58,12 +58,14 @@ After each player action, the base game produces the player's senses. There are 
 | Sense | It Is True When |
 | --- | --- |
 | Glitter | There is treasure in the player's own chamber. |
-| Breeze | There is a pit directly north, south, east, or west. |
-| Stench | There is a living Wumpus directly north, south, east, or west. |
+| Breeze | There is a pit in the player's own chamber, or directly north, south, east, or west. |
+| Stench | There is a living Wumpus in the player's own chamber, or directly north, south, east, or west. |
 | Scream | The player's last action was a shot that killed a Wumpus. |
 | Bump | The player's last action was a move into something solid. |
 
 Two of the same danger feel the same as one. Senses are never diagonal.
+
+A pit's own chamber has a breeze, and a living Wumpus's own chamber has a stench. A player who walks into either one dies, so they sense it only as they die. It also shows when the true maze is drawn.
 
 The glitter, breeze, and stench describe where the player is, so they stay true while the player stays there and nothing changes. The scream and the bump describe what just happened, so they are true for only one action.
 
@@ -108,5 +110,5 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- What does the Supmuw, a new creature, do? It is friendly and gives the player a gift, and it may be sensed by a moo. The details are still being discussed.
+- What does the Supmuw, a new creature, do? It is friendly and gives the player food, and it may be sensed by a moo. The details are still being discussed.
 - Does the player see their score during the hunt, or only at the end?
