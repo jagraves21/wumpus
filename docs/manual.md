@@ -80,7 +80,7 @@ Leave the maze and end the game. You can do this only in the room you started in
 
 ### When an Action Fails
 
-You are told when an action fails, and trying can still affect your score. An action fails if you:
+You are told when an action fails. Each game sets the points for a failed action, and they can be 0. An action fails if you:
 
 - Walk into Something Solid
 - Shoot with No Arrows Left
@@ -102,13 +102,22 @@ If your objective is to kill the Wumpuses or find the treasures, there is always
 
 ## Scoring
 
-Point values change from game to game, and you see them before you start. These can add to your score or take away from it:
+Actions and things have points. Your score is the total of every action you take and everything that happens to you. Each game sets its own points, and you see them before you start. These are examples.
 
-- Grabbing a Treasure
-- Killing a Wumpus
-- Each Action You Take
-- Each Action That Fails
-- Leaving the Maze Alive
-- Dying
+**Actions**
 
-An action that fails can have a different value from one that works.
+| Action | Points If It Works | Points If It Fails |
+| --- | --- | --- |
+| Move | −1 | 0 |
+| Shoot | −10 | 0 |
+| Grab | 0 | 0 |
+| Leave | 0 | 0 |
+
+**Things**
+
+| Thing | What Happens | Points |
+| --- | --- | --- |
+| Treasure | You Grab It | +1000 |
+| Wumpus | You Kill It | +500 |
+| Wumpus | It Kills You | −1000 |
+| Pit | You Fall In | −1000 |

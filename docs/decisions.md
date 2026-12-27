@@ -46,7 +46,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
 | 2026-12-27 | This phase is only about getting the rules of the game down, like the instruction manual a player is given. Implementation details come later. |
 | 2026-12-27 | When the goal is treasure, the player must get all of it. They can leave without all the treasures, but then they lose. |
-| 2026-12-27 | An action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
+| 2026-12-27 | Superseded in part (each game now sets the points for a failed action, and they can be 0): an action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
 | 2026-12-27 | Shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
@@ -56,6 +56,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual does not include an example hunt. |
 | 2026-12-27 | The game manual does not include a section on the player's map. The three map versions are still planned. |
 | 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
+| 2026-12-27 | Actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
+| 2026-12-27 | Example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
 
 ## Open
 
@@ -69,11 +71,8 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
 | Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
 | Where is the player after a bump? | The player stays in the same room. |
-| Is leaving the maze its own action? | Yes. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
-| Which events score points? | Each kind of action (move, shoot, grab, leave) has its own cost, plus points for collecting a treasure, killing a Wumpus, leaving alive and dying. |
-| Do actions other than shooting have separate values for success and failure? | Yes: moving or bumping, grabbing, and leaving. |
 | What does "no turns" mean? | There are no winding passages between rooms, so each move goes straight to the adjacent square. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 

@@ -20,9 +20,6 @@ The manual is written as if these proposals were agreed. They are not decisions 
 | --- | --- |
 | What stops an arrow besides a Wumpus and the outer walls? | Blocked rooms stop it. It passes over pits and treasure. |
 | What do you hear when an arrow hits? | You hear a scream, wherever you are in the maze. |
-| What can score points? | Grabbing treasure, killing a Wumpus, each action, each arrow shot and dying can all score points. |
-| Does every action have separate values for working and failing, as shooting does? | Yes, so moving and bumping, for example, can be worth different amounts. |
-| Is leaving its own action? | Yes, so walking back through the starting room does not end the game by accident. |
 
 The rules started from the 1973 game, described on [Wikipedia](https://en.wikipedia.org/wiki/Hunt_the_Wumpus) and in [a documented port](https://gist.github.com/greggirwin/65e7ae806d70d81021f948c405606b36).
 
