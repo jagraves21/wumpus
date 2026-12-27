@@ -147,6 +147,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The base game knows nothing about networks, screens, or difficulty levels, and it hides how it stores the maze. |
 | 2026-12-27 | The base game uses the Observer pattern. It receives an action, applies it, and then broadcasts what happened to its observers. The observers are the server's GUI, the messaging system that reports back to the player, and the saved game. |
 | 2026-12-27 | There are two kinds of updates. The messaging system gets only what the player is allowed to know: the senses, the score, and whether the action failed. The server's GUI and the saved game get the true maze. |
+| 2026-12-27 | The base game document follows the flow of the manual but uses programming terms: the maze, what can be in it and what each thing does, the player's actions, the points, and then the two game modes at the end. |
+| 2026-12-27 | In the base game document, a chamber is a cell, glory is points, a hunt is a game, and a quest is a game mode. The manual keeps its own words. |
+| 2026-12-27 | The default point values are listed in the base game document as well as in the manual, so the two must be kept the same. |
 
 ## Open
 

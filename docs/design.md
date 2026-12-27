@@ -21,7 +21,7 @@ The game is written in Java, but clients can be written in other languages. Each
 
 The base game is the only place that knows the rules. It accepts the actions in the manual: turn left, turn right, move, shoot, grab, and leave.
 
-It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. After each action, it [broadcasts what happened](design/base-game.md#broadcasting-what-happened) to its observers, such as the server's GUI and the messaging system. The messaging system gets only what the player is allowed to know.
+It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. After each action, it [broadcasts what happened](design/base-game.md#broadcasting-updates) to its observers, such as the server's GUI and the messaging system. The messaging system gets only what the player is allowed to know.
 
 ### Initializers
 
