@@ -22,7 +22,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Superseded (recorded by mistake): the player can see blocked rooms before walking into them. |
 | 2026-12-27 | Breezes and stenches do not stack: there is no double breeze or double stench. |
 | 2026-12-27 | The player cannot see blocked rooms and finds them only by bumping into them. |
-| 2026-12-27 | Breezes and stenches appear in the four rooms N/S/E/W of a pit or Wumpus, never diagonally. |
+| 2026-12-27 | Superseded in part (they also appear in the pit's or Wumpus's own chamber): breezes and stenches appear in the four rooms N/S/E/W of a pit or Wumpus, never diagonally. |
 | 2026-12-27 | A Wumpus never moves. It only goes away if the player shoots it. |
 | 2026-12-27 | When a Wumpus dies it disappears from the maze, and so does its stench. |
 | 2026-12-27 | An arrow can kill only one Wumpus. |
@@ -33,7 +33,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Walking into a pit or a living Wumpus always kills the player. |
 | 2026-12-27 | A room cannot have two pits, two Wumpuses, or two treasures. |
 | 2026-12-27 | A pit and a treasure cannot share a room. Other combinations are allowed: Wumpus with treasure, and Wumpus with pit. |
-| 2026-12-27 | The winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
+| 2026-12-27 | Superseded in part (maximizing the score is not a quest): the winning condition is not hardcoded; it can differ from game to game. Examples: kill every Wumpus, get the treasure, or maximize the score. |
 | 2026-12-27 | Point values are configurable per game. |
 | 2026-12-27 | A game ends only when the player dies or leaves the maze from the room they started in. Nothing else ends it, including running out of arrows or killing the last Wumpus. |
 | 2026-12-27 | There are different world initialization strategies. Some generate the world randomly with a percent chance for each thing, some use fixed numbers, and some combine the two. |
@@ -46,8 +46,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
 | 2026-12-27 | This phase is only about getting the rules of the game down, like the instruction manual a player is given. Implementation details come later. |
 | 2026-12-27 | When the goal is treasure, the player must get all of it. They can leave without all the treasures, but then they lose. |
-| 2026-12-27 | Superseded in part (each game now sets the points for a failed action, and they can be 0): an action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
-| 2026-12-27 | Shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
+| 2026-12-27 | Agrees with the later one-cost rule, which replaced the separate amounts for failed actions: an action that can't work, such as shooting with no arrows or grabbing where there is no treasure, still costs the score for doing that action, and the player gets feedback that it failed. |
+| 2026-12-27 | Superseded (each action now has one cost): shooting an arrow and failing to shoot one have two separate point values. A game can set them the same or different. (Refines the failed action rule above.) |
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
 | 2026-12-27 | Repository layout: README.md, CLAUDE.md, and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md, and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
@@ -56,8 +56,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual does not include an example hunt. |
 | 2026-12-27 | The game manual does not include a section on the player's map. The three map versions are still planned. |
 | 2026-12-27 | Different games will show the player different things, so the manual must not say the player never sees a view of the whole maze. |
-| 2026-12-27 | Actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
-| 2026-12-27 | Example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
+| 2026-12-27 | Superseded in part (each action now has one cost, whatever the outcome): actions and things have points, and the score is their total. Each action (move, shoot, grab, leave) has one value for when it works and one for when it fails. Things that score: grabbing a treasure, killing a Wumpus, being killed by a Wumpus, falling into a pit. |
+| 2026-12-27 | Superseded in part (failed actions now cost the same as any other): example points for the manual: move −1, shoot −10, grab 0, leave 0, every failed action 0; treasure +1000, Wumpus killed +500, killed by a Wumpus −1000, pit −1000. Each game still sets its own. This replaces the earlier rule that a failed action always costs the same as the action. |
 | 2026-12-27 | The game manual is written like an old NES game manual that excites you to play. It stays inside the fantasy, so it does not talk about "each game", its settings, or shapes such as "rectangle" and "square". |
 | 2026-12-27 | The game manual calls each space in the maze a chamber, not a room. |
 | 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
@@ -88,6 +88,46 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | There will be AI clients, so that an AI can play the game. |
 | 2026-12-27 | The server can save games, and a special client replays them. |
 | 2026-12-27 | Each part of the project has its own Markdown file where it is designed and discussed. |
+| 2026-12-27 | The goal of the design phase is a repository with all the instructions needed to build the project. It will then be given to a new Claude project, which will try to build the whole game in one attempt. |
+| 2026-12-27 | Scoring as much as possible is not a quest. It is mostly for AI players, not human ones. |
+| 2026-12-27 | Chamber positions are counted from 0. The implementation does not have to use a 2D array, but it seems like a good idea. A 1D array mapped to 2D is also possible. |
+| 2026-12-27 | The initializers set the starting chamber and the way the player faces, and they enforce where the hunt starts. The base game does not assume either one. The initializers are written generally enough that the start could be changed later. |
+| 2026-12-27 | After each player action, the base game produces the player's senses. Each sense is true or false. |
+| 2026-12-27 | Superseded (the moo and the whimper were added): the senses are always in this order: glitter, breeze, stench, scream, and bump. |
+| 2026-12-27 | An action and its result both count toward the score. Moving into a pit scores both the move and the fall. |
+| 2026-12-27 | In a chamber with both a pit and a living Wumpus, the Wumpus causes the player's death. |
+| 2026-12-27 | A blocked chamber or the outer wall stops an arrow. An arrow flies over pits and treasure. |
+| 2026-12-27 | Shooting straight into a wall uses up the arrow and costs the same as any other shot. |
+| 2026-12-27 | Every action has one cost, and the outcome does not matter. A shot costs the same whether it hits a Wumpus or a wall, a grab costs the same with or without treasure, and a move costs the same even if the player bumps. |
+| 2026-12-27 | There is a new creature in the game, called the Supmuw. |
+| 2026-12-27 | A pit's own chamber has a breeze, and a Wumpus's own chamber has a stench, as well as the four chambers around it. |
+| 2026-12-27 | The Supmuw gives the player food. The other details are still being worked out. |
+| 2026-12-27 | The manual and the point amounts are updated only after everything else is settled. |
+| 2026-12-27 | The Supmuw's food gives glory, just like treasure. |
+| 2026-12-27 | A Supmuw that smells a Wumpus acts like a Wumpus for as long as it smells one, as if a Wumpus had replaced it. |
+| 2026-12-27 | A Supmuw that is acting like a Wumpus can turn another Supmuw into a Wumpus. |
+| 2026-12-27 | Killing a Wumpus frees the chain of Supmuws it turned, and they are all Supmuws again. |
+| 2026-12-27 | The player is penalized for killing a Supmuw, whether or not it is acting like a Wumpus. The player needs some way to work out which one it is. |
+| 2026-12-27 | There is one penalty for killing a Supmuw, regardless of its form. |
+| 2026-12-27 | The Supmuw's food is a one-time reward. The player gets it automatically when they move into a friendly Supmuw's chamber. |
+| 2026-12-27 | The Supmuw always moos, even while it is acting like a Wumpus. |
+| 2026-12-27 | An arrow that kills a Wumpus, or a Supmuw acting like one, causes a scream. An arrow that kills a friendly Supmuw causes a whimper. Silence means the arrow missed. |
+| 2026-12-27 | The senses are always in this order: glitter, breeze, stench, moo, scream, whimper, and bump. |
+| 2026-12-27 | A Supmuw can share a chamber with a Wumpus. An arrow shot into that chamber kills the Wumpus first. |
+| 2026-12-27 | A Supmuw can share a chamber with treasure or with a pit. |
+| 2026-12-27 | A chamber holds at most one of each kind of thing. A pit and a treasure still never share a chamber. The player is not told, because these are implementation details. |
+| 2026-12-27 | If a chamber holds a pit and a friendly Supmuw, the player dies before they get the food. |
+| 2026-12-27 | The "Slay the Beasts" quest counts only real Wumpuses, not Supmuws that are acting like one. |
+| 2026-12-27 | The server sends the score along with the senses. The client decides whether to show it. |
+| 2026-12-27 | The manual keeps the Supmuw mostly a secret. It gives only rumors about the creature and the moo, and does not say that the Supmuw can act like a Wumpus. |
+| 2026-12-27 | The manual lists the glory for food and for killing a Supmuw. It does not say where the food comes from, and the penalty is only a hint that killing a Supmuw is bad. |
+| 2026-12-27 | By default, food is worth +100, and killing a Supmuw costs 500. |
+| 2026-12-27 | Starting in the southwest corner is an implementation detail, and the manual does not mention it. The documentation and the code are general enough that the hunt could start in any chamber. |
+| 2026-12-27 | The quests are named "Slay the Beasts!" and "Claim the Treasure!". The exclamation points are part of the names. |
+| 2026-12-27 | The manual describes each thing in the maze in its own subsection and ends that section with a summary table. |
+| 2026-12-27 | The manual lists the senses in the order the game gives them, and lists grab first among the player's choices. |
+| 2026-12-27 | The manual includes the bump as one of the senses and leaves out the whimper. |
+| 2026-12-27 | The manual lists grab and then shoot at the top of the actions table, before turning and moving. |
 
 ## Open
 
@@ -97,15 +137,18 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 |---|---|
 | What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
-| What else does an arrow hit? | Blocked rooms stop it. It passes over pits and treasure. |
-| What does the player hear when an arrow hits a Wumpus? | The player hears a scream, wherever they are in the maze. |
 | Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
 | Where is the player after a bump? | The player stays in the same room. |
 | Must the player leave alive to win a Wumpus or treasure game? | Yes. |
 | What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
-| Which way does the player face at the start? | Nothing is proposed yet. |
+| Which chamber is column 0, row 0? | The southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
+| Which way do the initializers face the player at the start? | North. |
+| How many Supmuws are in the maze: is the player told? | Nothing is proposed yet. The manual keeps the Supmuw mostly a secret, but an earlier decision says the player knows all the settings. |
+| What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
+| Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
+| How long do the scream and the bump last? | They are true for only the action that caused them. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
 | Does the base game keep the score? | Yes. |
@@ -133,7 +176,13 @@ These wait until the rules are settled.
 | Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
 | Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, it is the one exception to showing all settings. |
 | Which map version is built first? | Nothing is proposed yet. |
-| What are the smallest and largest allowed mazes? | Nothing is proposed yet. |
+| What are the smallest and largest allowed mazes? | The smallest is 4 by 4, and the largest is 20 by 20. |
+| How does a person design a level by hand? | They write a plain text file with the settings and a picture of the maze. |
+| Must a hand-designed level be winnable? | Yes, it goes through the same check as any other maze. |
+| What are the settings for an ordinary game? | Nothing is proposed yet. |
+| Is there a level editor in the GUI? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](design.md), where each part not yet agreed is marked as a proposal. |
+| How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
 | Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
+| How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |

@@ -26,13 +26,9 @@ find your way back to the chamber where you began and escape the maze!
 ## The Maze
 
 Row upon row of cold stone chambers stretch out into the darkness, sealed in on
-every side by solid walls. Your hunt begins in the chamber at the southwest
-corner. It is always empty, so take a deep breath. It may be your last easy
-moment!
-
-Beware of blocked chambers! They are solid, and you cannot enter them from any
-side. You cannot see a blocked chamber, either. You find it the hard way, by
-bumping into it.
+every side by solid walls. Your hunt begins at the secret entrance, a lone
+chamber somewhere in the maze. It is always empty, so take a deep breath. It may
+be your last easy moment!
 
 ## Before You Enter
 
@@ -40,7 +36,7 @@ A wise hunter never goes in blind. Before setting out, you have learned as much
 as you can from the locals. This is everything that is known about the maze and
 your quest:
 
-- Your Quest
+- Your Quest (Slay the Beasts! or Claim the Treasure!)
 - The Size of the Maze and the Location of the Secret Entrance
 - How Many Arrows You Carry
 - How Much Glory Every Triumph Is Worth
@@ -49,29 +45,50 @@ your quest:
 
 ## What Lurks in the Maze
 
-| In the Chamber  | What You Sense                                                 | If You Walk In                          |
-| --------------- | -------------------------------------------------------------- | --------------------------------------- |
-| Wumpus          | A Stench in the Chambers Directly North, South, East, and West | It Kills You                            |
-| Pit             | A Breeze in the Chambers Directly North, South, East, and West | You Fall to Your Death                  |
-| Treasure        | A Glitter, Only in the Same Chamber                            | You Are Safe and Can Grab It            |
-| Blocked Chamber | Nothing                                                        | You Bump into It and Stay Where You Are |
+### The Wumpus
+
+Here is the terror of the maze! The Wumpus never moves, because it doesn't have
+to. Step into its chamber, and you are dinner. Its foul stench fills its own
+chamber and seeps into the nearby chambers. Only an arrow can stop it!
+
+### Bottomless Pits
+
+Watch your step! Walk into a chamber with a pit, and you will fall forever. A
+cold breeze blows from pits and can be felt in the nearby chambers. Your arrows
+are no help here. All you can do is stay away!
+
+### Treasure
+
+This is what brave hunters dream of! Treasure glitters in the dark, but only in
+the very chamber where it lies. It will not jump into your pack, either, so make
+sure to grab it!
+
+### Blocked Chambers
+
+Some chambers are solid, and you cannot enter them from any side. You cannot see
+a blocked chamber, and nothing warns you that one is near. You find it the hard
+way, by bumping into it!
+
+### The Supmuw
+
+Old hunters whisper of another creature in the maze. Some swear it saved them
+from starving. Others went looking for it and never came back. Nobody can agree
+on what it is, but they all give the same advice: listen before you shoot!
+
+### The Maze at a Glance
+
+| In the Chamber  | What You Sense                                                            | If You Walk In                          |
+| --------------- | ------------------------------------------------------------------------- | --------------------------------------- |
+| Wumpus          | A Stench, There and in the Chambers Directly North, South, East, and West | It Kills You                            |
+| Pit             | A Breeze, There and in the Chambers Directly North, South, East, and West | You Fall to Your Death                  |
+| Treasure        | A Glitter, Only in the Same Chamber                                       | You Are Safe and Can Grab It            |
+| Blocked Chamber | Nothing                                                                   | You Bump into It and Stay Where You Are |
+| Supmuw          | Nobody Is Sure                                                            | Nobody Can Agree                        |
 
 ## Trust Your Senses
 
-Your nose, your skin, your eyes, and your ears will keep you alive. Learn what
+Your eyes, your skin, your nose, and your ears will keep you alive. Learn what
 each one is telling you!
-
-### The Stench
-
-Phew! A foul smell hangs in the air. A Wumpus is lurking in a chamber right next
-to you, to the north, south, east, or west. The stench stays until that Wumpus
-is dead.
-
-### The Breeze
-
-A cold draft creeps across your skin. There is a bottomless pit in a chamber
-right next to you, to the north, south, east, or west. One wrong step and down
-you go!
 
 ### The Glitter
 
@@ -79,11 +96,33 @@ Something sparkles in the dark! There is treasure in the very chamber where you
 stand. You never see the glitter from the chamber next door, so you have to walk
 in to find it. Grab the treasure before you move on!
 
+### The Breeze
+
+A cold draft creeps across your skin. There is a bottomless pit in a chamber
+right next to you, to the north, south, east, or west. One wrong step and down
+you go!
+
+### The Stench
+
+Phew! A foul smell hangs in the air. Something deadly is lurking in a chamber
+right next to you, to the north, south, east, or west. Is it the Wumpus? Your
+nose seems to think so!
+
+### The Moo
+
+Moo? Down here? You must be hearing things. Aren't you?
+
 ### The Scream
 
-A terrible scream echoes through the maze! Your arrow has struck a Wumpus, and
-the beast is dead. You hear the scream wherever you are. If you shoot and hear
-nothing, you missed.
+A terrible scream echoes through the maze! Your arrow has struck something, and
+it is dead. It certainly sounded like a Wumpus! You hear the scream wherever you
+are. If you shoot and hear nothing, you missed.
+
+### The Bump
+
+Ouch! You have walked into something solid, and you are still in the same
+chamber. It could be the outer wall, or it could be a blocked chamber. In the
+dark, they feel exactly the same!
 
 ### Secrets of the Wise Hunter
 
@@ -113,6 +152,11 @@ four directions: north, south, east, or west. When you move, you walk the way
 you are facing. When you shoot, your arrow flies the way you are facing. To go
 another way, or to aim at something else, you must turn first!
 
+### Grab
+
+You've found treasure! Grab it to pick it up. Walking into the chamber is not
+enough, so don't stroll out empty-handed!
+
 ### Turn
 
 Turn left or right to face a new direction. Each turn is a quarter of the way
@@ -122,22 +166,17 @@ turning left leaves you facing west. You stay in the same chamber when you turn.
 ### Move
 
 Step boldly into the chamber straight ahead of you. If something solid is in the
-way, you feel a bump and stay where you are. Was it the outer wall or a blocked
-chamber? They feel exactly the same!
+way, you feel a bump and stay where you are.
 
 ### Shoot
 
-Let an arrow fly straight ahead of you! It keeps going until it hits a Wumpus, a
-blocked chamber, or the outer wall. It sails right over pits and treasure.
+Let an arrow fly straight ahead of you! It keeps going until it hits a living
+creature, a blocked chamber, or the outer wall. It sails right over pits and
+treasure.
 
 If your arrow hits a Wumpus, a terrible scream tells you so, wherever you are.
-The Wumpus is gone, and so is its stench! Each arrow kills only one Wumpus. And
-if you hear nothing? You missed.
-
-### Grab
-
-You've found treasure! Grab it to pick it up. Walking into the chamber is not
-enough, so don't stroll out empty-handed!
+The Wumpus is gone, and so is its stench! Each arrow kills only one creature.
+And if you hear nothing? You missed.
 
 ### Leave
 
@@ -160,10 +199,10 @@ action fails if you:
 Your hunt ends only when you die or leave the maze. Out of arrows? Keep going!
 Finished your quest? Well done, but you still have to get out!
 
-| Your Quest         | You Win If                           | You Lose If                          |
-| ------------------ | ------------------------------------ | ------------------------------------ |
-| Slay the Beasts    | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
-| Claim the Treasure | You Leave with Every Treasure        | You Die, or Leave Without Them All   |
+| Your Quest          | You Win If                           | You Lose If                          |
+| ------------------- | ------------------------------------ | ------------------------------------ |
+| Slay the Beasts!    | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
+| Claim the Treasure! | You Leave with Every Treasure        | You Die, or Leave Without Them All   |
 
 Whatever your quest, there is always a way to do it. But nobody said it would be
 safe! Sometimes your senses cannot tell you which chamber is deadly, and you
@@ -177,21 +216,26 @@ everything that befalls you. The following tables show the default amounts:
 
 ### Actions
 
-| Action     | Glory If It Works | Glory If It Fails |
-| ---------- | ----------------- | ----------------- |
-| Turn Left  | 0                 | Never Fails       |
-| Turn Right | 0                 | Never Fails       |
-| Move       | −1                | 0                 |
-| Shoot      | −10               | 0                 |
-| Grab       | 0                 | 0                 |
-| Leave      | 0                 | 0                 |
+Every action has its price, and you pay it whether or not the action does you
+any good!
+
+| Action     | Glory |
+| ---------- | ----- |
+| Grab       | 0     |
+| Shoot      | −10   |
+| Turn Left  | 0     |
+| Turn Right | 0     |
+| Move       | −1    |
+| Leave      | 0     |
 
 ### Triumphs and Tragedies
 
 | What You Meet | What Happens | Glory |
 | ------------- | ------------ | ----- |
 | Treasure      | You Grab It  | +1000 |
+| Food          | You Find It  | +100  |
 | Wumpus        | You Kill It  | +500  |
+| Supmuw        | You Kill It  | −500  |
 | Wumpus        | It Kills You | −1000 |
 | Pit           | You Fall In  | −1000 |
 
