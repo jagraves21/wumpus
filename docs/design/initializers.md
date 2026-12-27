@@ -40,8 +40,8 @@ The initializer sets the starting chamber and the way the player faces. The manu
 ## What Makes a Maze Legal
 
 - The starting chamber is empty, wherever it is.
-- A chamber never holds two pits, two Wumpuses, or two treasures.
-- A pit and a treasure never share a chamber. A Wumpus can share a chamber with either one.
+- A chamber holds at most one of each kind of thing.
+- A pit and a treasure never share a chamber. Any other combination is allowed.
 - **Proposal:** a blocked chamber holds nothing.
 
 ## What Makes a Maze Winnable

@@ -115,6 +115,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The senses are always in this order: glitter, breeze, stench, moo, scream, whimper, and bump. |
 | 2026-12-27 | A Supmuw can share a chamber with a Wumpus. An arrow shot into that chamber kills the Wumpus first. |
 | 2026-12-27 | A Supmuw can share a chamber with treasure or with a pit. |
+| 2026-12-27 | A chamber holds at most one of each kind of thing. A pit and a treasure still never share a chamber. The player is not told, because these are implementation details. |
 
 ## Open
 
@@ -136,7 +137,6 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
 | Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
 | Must the player kill turned Supmuws to win "Slay the Beasts"? | No, only real Wumpuses count. |
-| Can two Supmuws share a chamber? | No, the same as two Wumpuses. |
 | What happens when the player walks into a chamber with a pit and a friendly Supmuw? | The player falls in and dies without getting the food. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |

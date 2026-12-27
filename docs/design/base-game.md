@@ -20,6 +20,15 @@ The implementation does not have to store the maze in any particular way. A 2D a
 
 The [initializer](initializers.md) sets the starting chamber and the way the player faces at the start. The base game accepts any starting chamber and any direction, and never assumes a particular one.
 
+### What Can Be in a Chamber
+
+- A chamber holds at most one of each kind of thing: one pit, one treasure, one Wumpus, and one Supmuw.
+- A pit and a treasure never share a chamber.
+- Any other combination is allowed.
+- **Proposal:** a blocked chamber holds nothing.
+
+These are implementation details, so the manual does not mention them.
+
 ## Actions
 
 Every action has a cost, and the player pays it every time. The outcome does not matter.
@@ -69,7 +78,7 @@ This is how the player can tell the two apart: if the player has been next to a 
 
 A Supmuw can share a chamber with a Wumpus. It is turned while the Wumpus lives. An arrow kills the Wumpus first, which frees the Supmuw unless another Wumpus keeps it turned.
 
-A Supmuw can also share a chamber with treasure or with a pit. **Proposal:** two Supmuws cannot share a chamber.
+A Supmuw can also share a chamber with treasure or with a pit.
 
 **Proposal:** a player who walks into a chamber with a pit and a friendly Supmuw falls in and dies without getting the food. If the Supmuw is turned, it causes the death, just as a Wumpus would.
 
