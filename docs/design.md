@@ -4,7 +4,7 @@
 
 This document is for developers. The rules of the game are in the [game manual](manual.md).
 
-The game is written in Java. Each component below is planned in detail before any code is written.
+The game is written in Java, but clients can be written in other languages. Each component below is planned in detail before any code is written.
 
 ## Components
 
@@ -12,9 +12,9 @@ The game is written in Java. Each component below is planned in detail before an
 | --- | --- |
 | Base Game | It holds the maze, applies each player action, and keeps the score. |
 | Initializers | They set up a new game from percent chances, from counts, or from a level designed by hand. |
-| Server | It accepts connections, gives each player a game of the type they ask for, and runs that game. |
-| Clients | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. |
-| GUI | It holds the drawing components that the server and the clients share. |
+| Server | It accepts connections, gives each player a game of the type they ask for, runs that game, and saves it. |
+| Clients | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients and a replay client. |
+| GUI | It holds the drawing components that the server and the Java clients share. |
 | Messages (**Proposal**) | They define what the clients and the server say to each other. |
 
 ### Base Game
@@ -39,6 +39,14 @@ The server does not accept "move north". The player must be turned to face north
 
 **Proposal:** there are no accounts in the first version. A player gives a name, and the server returns a random token that lets them reconnect to their game. Accounts can be added if there is ever a public server or a leaderboard.
 
+#### Saved Games
+
+The server saves games so that a special client can replay them.
+
+**Proposal:** a saved game holds the settings, the starting maze, and every action with what happened as a result. The replay client then only has to show what is recorded. It does not need the rules, so it can be written in any language, and old games still replay correctly if the rules change later.
+
+**Proposal:** only a finished game can be replayed, because a replay shows the true maze.
+
 ### Clients
 
 | Level | The Maze on Screen | Breezes and Stenches | Player Can Mark Suspected Dangers |
@@ -54,15 +62,29 @@ An easy client lets the player simply say which way to go, and sends the turns f
 
 **Proposal:** the level is the client's business, and the server does not enforce it. Somebody could play a hard game with an easy client. That is harmless unless scores are compared between players.
 
+#### AI Clients
+
+An AI can play the game through a client of its own. **Proposal:** it connects like any other client, and gets the same information a person would. It needs no GUI.
+
+#### Replay Client
+
+The replay client plays back a saved game. **Proposal:** it can step forward and backward, and can show either the true maze or only what the player knew at the time.
+
 ### GUI
 
-The server uses the GUI to show the true maze, and the clients use it to show what the player knows.
+The server uses the GUI to show the true maze, and the Java clients use it to show what the player knows. A client in another language needs its own.
 
 **Proposal:** a GUI component draws whatever picture of the maze it is handed and never fetches one itself. The same component can then serve both sides without the client ever touching the true maze.
 
 ### Messages
 
-**Proposal:** the messages are a small component of their own that both the server and the clients use. Without it, the clients would have to depend on the server's code, which holds the true maze.
+Clients can be written in other languages, so they cannot rely on any of the project's Java code.
+
+**Proposal:** the messages are defined in a written specification, in a text format that every common language can read, such as JSON. A small Java library implements it for the server and the Java clients. A client in another language needs only the specification.
+
+**Proposal:** each message reports facts, such as "bump" or "stench", and not finished sentences. An AI can then read it easily, and each client can word it in its own way.
+
+**Proposal:** the specification has a version number, which a client sends when it connects. An outdated client then gets a clear error.
 
 ## How the Components Depend on Each Other
 
@@ -75,7 +97,8 @@ The server uses the GUI to show the true maze, and the clients use it to show wh
 | GUI | Nothing |
 | Initializers | Base Game |
 | Server | Base Game, Initializers, Messages, and GUI |
-| Clients | Messages and GUI |
+| Java Clients | Messages and GUI |
+| Clients in Other Languages | The Message Specification Only |
 
 **Proposal:** each component is a separate build module containing its own Java package. Packages alone would not stop a client from using the base game by mistake. Separate modules make that a build error.
 
@@ -85,7 +108,7 @@ The server uses the GUI to show the true maze, and the clients use it to show wh
 2. The server has an initializer build the maze, and tells the client what the player is allowed to know before the hunt.
 3. The client sends one action.
 4. The base game applies it, and the server sends back what the player senses.
-5. Steps 3 and 4 repeat until the player dies or leaves, and then the server sends the result and the score.
+5. Steps 3 and 4 repeat until the player dies or leaves, and then the server sends the result and the score, and saves the game.
 
 ## Planning Order
 
@@ -95,4 +118,6 @@ The server uses the GUI to show the true maze, and the clients use it to show wh
 2. Initializers
 3. Messages and Server
 4. Nightmare Client, Which Needs No GUI and Proves the Rest Works
-5. GUI, Then the Easy, Medium, and Hard Clients
+5. AI Clients
+6. GUI, Then the Easy, Medium, and Hard Clients
+7. Replay Client

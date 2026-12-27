@@ -84,6 +84,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The hard client shows everything as black, so it is hard for the player to know even where they are. |
 | 2026-12-27 | The nightmare client shows no maze and gives only text messages. |
 | 2026-12-27 | In the easy, medium, and hard clients, the player can mark where they think there are pits, Wumpuses, and other things. |
+| 2026-12-27 | Clients can be written in languages other than Java. |
+| 2026-12-27 | There will be AI clients, so that an AI can play the game. |
+| 2026-12-27 | The server can save games, and a special client replays them. |
 
 ## Open
 
@@ -108,7 +111,10 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Does the player choose the type of game when they connect? | Yes. |
 | Should players have to log in? | No, not in the first version. A player gives a name and gets a random token for reconnecting. |
 | Is each of the five parts its own package? | Yes, and each is also a separate build module, so that a client cannot use the true maze by mistake. |
-| Is there a sixth part for the messages between clients and the server? | Yes. |
+| Is there a sixth part for the messages between clients and the server? | Yes. It is a written specification in a text format such as JSON, so that a client in any language can follow it. |
+| What does a saved game hold? | It holds the settings, the starting maze, and every action with its result. |
+| When can a game be replayed? | Only after it is finished, because a replay shows the true maze. |
+| What kind of AI will play: hand-written logic, one that learns from many games, or a language model? | Nothing is proposed yet. |
 | Are the difficulty levels separate programs? | No, they are one client with different settings. |
 | Is the map that works things out, such as marking safe chambers, still wanted? | Nothing is proposed yet. None of the four clients has it. |
 | Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
