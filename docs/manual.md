@@ -2,7 +2,7 @@
 
 You are a hunter in a dark maze. Somewhere in it are Wumpuses, bottomless pits and treasure. You cannot see any of them from a distance, but the rooms around you give clues. Work out what the clues mean, do what you came to do, and get back out alive.
 
-## Your goal
+## Your Goal
 
 Each game gives you one objective. For example:
 
@@ -12,36 +12,36 @@ Each game gives you one objective. For example:
 
 Whatever the objective, you have to make it back to the room you started in and leave the maze.
 
-## The maze
+## The Maze
 
 The maze is a rectangle of square rooms with solid walls around the outside. You start in the bottom left room, which is always empty.
 
 Some rooms are blocked and cannot be entered from any side. You cannot see a blocked room. You find it by bumping into it.
 
-## What you know before you start
+## What You Know Before You Start
 
 You are told all of the game’s settings:
 
-- the size of the maze and where you start
-- your objective
-- what everything is worth in points
-- how many arrows you have
-- what is in the maze: either the exact number of each thing, or the chance of finding it in any one room
+- The Size of the Maze and Where You Start
+- Your Objective
+- What Everything Is Worth in Points
+- How Many Arrows You Have
+- What Is in the Maze: Either the Exact Number of Each Thing, or the Chance of Finding It in Any One Room
 
 You are not told where anything is.
 
-## What you may find
+## What You May Find
 
-| In the room | Its clue | If you walk in |
+| In the Room | Its Clue | If You Walk In |
 | --- | --- | --- |
-| Wumpus | A stench in the rooms directly north, south, east and west | It kills you |
-| Pit | A breeze in the rooms directly north, south, east and west | You fall in and die |
-| Treasure | A glitter, only in the same room | You are safe and can grab it |
-| Blocked room | None | You bump into it and stay where you are |
+| Wumpus | A Stench in the Rooms Directly North, South, East and West | It Kills You |
+| Pit | A Breeze in the Rooms Directly North, South, East and West | You Fall In and Die |
+| Treasure | A Glitter, Only in the Same Room | You Are Safe and Can Grab It |
+| Blocked Room | None | You Bump into It and Stay Where You Are |
 
 A maze can have more than one of each, but a room never has two of the same thing. A treasure is never in a room with a pit. A Wumpus can be in a room with either one.
 
-## Reading the clues
+## Reading the Clues
 
 - **Clues reach one room.** A breeze or a stench means the danger is right next to you, to the north, south, east or west. It never reaches diagonally.
 - **Clues do not say where.** You know something is next to you, but not in which direction.
@@ -52,11 +52,11 @@ A maze can have more than one of each, but a room never has two of the same thin
 
 ![An example maze with one Wumpus, one pit, one treasure and one blocked room](images/example-maze.svg)
 
-*An example maze. You never see this view while playing.*
+*An Example Maze. You never see this view while playing.*
 
 North is up. The blocked room and the rooms holding the Wumpus and the pit are hidden from you until you find them out.
 
-## What you can do
+## What You Can Do
 
 ### Move
 
@@ -76,16 +76,16 @@ Pick up the treasure in your room. Walking into the room is not enough.
 
 Leave the maze and end the game. You can do this only in the room you started in. Walking back into that room does not end the game until you choose to leave.
 
-### When an action fails
+### When an Action Fails
 
 You are told when an action fails, and trying can still affect your score. An action fails if you:
 
-- walk into something solid
-- shoot with no arrows left
-- grab where there is no treasure
-- try to leave from any other room
+- Walk into Something Solid
+- Shoot with No Arrows Left
+- Grab Where There Is No Treasure
+- Try to Leave from Any Other Room
 
-## An example hunt
+## An Example Hunt
 
 This hunt takes place in the maze pictured above. The settings say there is one Wumpus and one pit.
 
@@ -98,14 +98,14 @@ This hunt takes place in the maze pictured above. The settings say there is one 
 
 Now you can look for the treasure, as long as you stay out of the room to the east.
 
-## How the game ends
+## How the Game Ends
 
 The game ends only when you die or leave the maze. Running out of arrows does not end it, and neither does finishing your objective.
 
-| Your objective | You win if | You lose if |
+| Your Objective | You Win If | You Lose If |
 | --- | --- | --- |
-| Kill every Wumpus | You leave after every Wumpus is dead | You die, or leave while one is alive |
-| Find every treasure | You leave with every treasure | You die, or leave without them all |
+| Kill Every Wumpus | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
+| Find Every Treasure | You Leave with Every Treasure | You Die, or Leave Without Them All |
 
 In a game for the highest score there is no winning or losing. Your score is your result.
 
@@ -115,17 +115,17 @@ If your objective is to kill the Wumpuses or find the treasures, there is always
 
 Point values change from game to game, and you see them before you start. These can add to your score or take away from it:
 
-- grabbing a treasure
-- killing a Wumpus
-- each action you take
-- each action that fails, which can have a different value from one that works
-- leaving the maze alive
-- dying
+- Grabbing a Treasure
+- Killing a Wumpus
+- Each Action You Take
+- Each Action That Fails, Which Can Have a Different Value from One That Works
+- Leaving the Maze Alive
+- Dying
 
-## Your map
+## Your Map
 
 How much help you get depends on the version of the game you are playing:
 
-- **No map.** You keep track of everything yourself.
-- **A map of what you have found.** It shows the rooms you have visited, the clues in them, and where you bumped into something.
-- **A map that works things out.** It also shows what the clues prove, such as which rooms must be safe.
+- **No Map.** You keep track of everything yourself.
+- **A Map of What You Have Found.** It shows the rooms you have visited, the clues in them, and where you bumped into something.
+- **A Map That Works Things Out.** It also shows what the clues prove, such as which rooms must be safe.

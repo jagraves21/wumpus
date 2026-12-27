@@ -2,11 +2,11 @@
 
 A grid-based variant of Hunt the Wumpus. The project is in its rules phase: there is no code yet, and the platform and language are deliberately not chosen. Don't pick them or add `src/` or `tests/` until that is decided.
 
-## Where things are
+## Where Things Are
 
-- `docs/decisions.md`: the decision log. Read it before starting work.
-- `docs/manual.md`: the rules, written for the player. Keep programming out of it.
-- `docs/design.md`: the architecture, for developers. It is a draft, not an agreed plan.
+- `docs/decisions.md` is the decision log. Read it before starting work.
+- `docs/manual.md` holds the rules, written for the player. Keep programming out of it.
+- `docs/design.md` holds the architecture, for developers. It is a draft, not an agreed plan.
 
 ## Conventions
 
@@ -14,6 +14,7 @@ A grid-based variant of Hunt the Wumpus. The project is in its rules phase: ther
 - Record only what the owner decided under Decided. Your own proposals go under Open.
 - The game should be production quality and follow best programming practices and design patterns.
 - Everything outside `CLAUDE.md` and `.claude/` is written for people. Don't put anything they need to know only in those files.
+- In Markdown files, put phrases that stand alone in title case: section titles, table headings, labels, and list items or table cells that are not full sentences. Full sentences stay in sentence case and end with a period.
 - Keep scratch notes and drafts out of the repository.
 
 ## Commands

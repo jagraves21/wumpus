@@ -1,4 +1,4 @@
-# Decision log
+# Decision Log
 
 What has been decided about the game and the project, and what is still open. Read it before starting work. Only agreed decisions go under Decided; proposals and unanswered questions go under Open or Later. When a decision changes, mark the old one superseded instead of deleting it.
 
@@ -51,12 +51,13 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | There is a game manual: something given to the player that explains the game, with no programming in it. |
 | 2026-12-27 | The code repository is https://github.com/jagraves21/wumpus. |
 | 2026-12-27 | Repository layout: README.md, CLAUDE.md and .claude/ (for Claude) at the root; docs/ holds manual.md, design.md and decisions.md; src/ and tests/ come once a language is chosen. The decision log is docs/decisions.md, so there is one copy. |
+| 2026-12-27 | In Markdown files, phrases that stand alone are in title case, such as section titles and table headings. Rule of thumb: if it's not a full sentence ended with a period, it probably should be in title case. |
 
 ## Open
 
 The [manual](manual.md) and [design document](design.md) are written as if these proposals were agreed, but they still need confirming.
 
-| Question | Current proposal |
+| Question | Current Proposal |
 |---|---|
 | What exists in the world? | Squares, outer walls, the player, Wumpuses, pits, treasure, arrows and warnings (stench, breeze). Other pickups are left out. |
 | Are arrows limited? | Yes. |
@@ -76,11 +77,13 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 
 These wait until the rules are settled.
 
-- What winnable requires when the objective is killing every Wumpus. Proposed: at least one arrow per Wumpus, and every Wumpus can be shot from a room the player can reach.
-- What happens if percent chances produce no Wumpus or no treasure when the objective needs one. Proposed: guarantee at least one.
-- Whether to tell the player that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances. Proposed: yes.
-- Whether the random seed is hidden from the player, since it would let anyone rebuild the maze. Proposed: hidden, as the one exception to showing all settings.
-- Which map version to build first.
-- The smallest and largest allowed maze.
-- The architecture in the [design document](design.md): deterministic rules core, ports and adapters, saves as seed plus command log.
-- Platform and language.
+| Question | Current Proposal |
+|---|---|
+| What does winnable require when the objective is killing every Wumpus? | At least one arrow per Wumpus, and every Wumpus can be shot from a room the player can reach. |
+| What happens if percent chances produce no Wumpus or no treasure when the objective needs one? | Guarantee at least one. |
+| Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
+| Is the random seed hidden from the player, since it would let anyone rebuild the maze? | Yes, as the one exception to showing all settings. |
+| Which map version is built first? | None Yet |
+| What are the smallest and largest allowed mazes? | None Yet |
+| What is the architecture? | The one in the [design document](design.md): a deterministic rules core, ports and adapters, and saves as a seed plus a command log. |
+| What are the platform and language? | None Yet |

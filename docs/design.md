@@ -1,4 +1,4 @@
-# Hunt the Wumpus: game and architecture design
+# Hunt the Wumpus: Game and Architecture Design
 
 > **Draft.** The architecture, quality bar and milestones are proposals and have not been agreed. The platform and language have not been chosen. Agreed decisions are in the [decision log](decisions.md).
 
@@ -12,17 +12,17 @@ The current phase is about the rules only, which are written up separately as a 
 
 The rules live in the [game manual](manual.md), written for the player.
 
-## Rules still to settle
+## Rules Still to Settle
 
 The manual is written as if these proposals were agreed. They are not decisions yet.
 
 | Question | Proposal |
 | --- | --- |
-| What stops an arrow besides a Wumpus and the outer walls? | Blocked rooms stop it. It passes over pits and treasure |
-| What do you hear when an arrow hits? | A scream, heard anywhere in the maze |
-| What can score points? | Grabbing treasure, killing a Wumpus, each action, each arrow shot, and dying |
-| Does every action have separate values for working and failing, as shooting does? | Yes, so moving and bumping, for example, can be worth different amounts |
-| Is leaving its own action? | Yes, so walking back through the starting room does not end the game by accident |
+| What stops an arrow besides a Wumpus and the outer walls? | Blocked rooms stop it. It passes over pits and treasure. |
+| What do you hear when an arrow hits? | A Scream, Heard Anywhere in the Maze |
+| What can score points? | Grabbing Treasure, Killing a Wumpus, Each Action, Each Arrow Shot, and Dying |
+| Does every action have separate values for working and failing, as shooting does? | Yes, so moving and bumping, for example, can be worth different amounts. |
+| Is leaving its own action? | Yes, so walking back through the starting room does not end the game by accident. |
 
 The rules started from the 1973 game, described on [Wikipedia](https://en.wikipedia.org/wiki/Hunt_the_Wumpus) and in [a documented port](https://gist.github.com/greggirwin/65e7ae806d70d81021f948c405606b36).
 
@@ -32,20 +32,20 @@ The rules live in a core with no input, output, clock or global randomness. Give
 
 There are three layers. Every dependency points down, to a core that knows no screens.
 
-| Layer | Part | What it does |
+| Layer | Part | What It Does |
 | --- | --- | --- |
-| Adapters | Graphical UI | Rooms, map and input. Reads `PlayerView` |
-| | Terminal UI | The same game as text. Reads `PlayerView` |
-| | Storage | Saves and settings. Implements a port |
-| | Audio | One sound per event. Listens to events |
-| Application | `GameSession` | Runs commands, keeps the log and publishes events to listeners |
-| | `PlayerView` | Only what the player knows. Hides Wumpuses and hazards |
-| | Ports: `SaveStore`, `SeedSource` | Interfaces that adapters implement |
-| Domain | Engine | Takes a state and a command. Returns a new state and events |
-| | Ruleset and objective | What things do and sense, and the winning condition of each game |
-| | Grid | Rooms by column and row, joined north, south, east and west |
+| Adapters | Graphical UI | Shows the rooms and map, and takes input. Reads `PlayerView`. |
+| | Terminal UI | Shows the same game as text. Reads `PlayerView`. |
+| | Storage | Keeps saves and settings. Implements a port. |
+| | Audio | Plays one sound per event. Listens to events. |
+| Application | `GameSession` | Runs commands, keeps the log and publishes events to listeners. |
+| | `PlayerView` | Holds only what the player knows. Hides Wumpuses and hazards. |
+| | Ports: `SaveStore`, `SeedSource` | Define the interfaces that adapters implement. |
+| Domain | Engine | Takes a state and a command. Returns a new state and events. |
+| | Ruleset and Objective | Say what things do and sense, and set the winning condition of each game. |
+| | Grid | Holds the rooms by column and row, joined north, south, east and west. |
 
-### Core contract
+### Core Contract
 
 The engine is reached through two functions: one creates a game from its setup, the other plays a turn. Two smaller rules sit behind them: one judges the objective when the player leaves, the other adds up the score. Illegal commands come back as typed errors, not exceptions, so the UI must handle them.
 
@@ -102,15 +102,15 @@ score(points: PointsTable, events: list of GameEvent) -> Points
 
 Breezes, stenches and glitter are not stored in the state. The engine works them out from what is in and around a room, so a stench can never outlast the Wumpus that caused it.
 
-### Setup strategies in the engine
+### Setup Strategies in the Engine
 
 Every strategy does the same job: given a grid and a seed, it returns a filled maze. The rest of the engine never knows which one was used.
 
 The percent, fixed and mixed strategies need only one implementation. Each kind of thing has its own amount, either a fixed count or a chance, and a mix is simply different choices for different kinds. A strategy that works in another way, such as loading a hand-made maze, can be added beside it. Tests use exactly that to set up precise situations.
 
-- **Fixed order:** blocked rooms are placed first, then pits, treasure and Wumpuses, so the same settings and seed always give the same maze.
-- **Shared checks:** the rules on sharing rooms are enforced in one place after any strategy runs, so no strategy can produce an illegal maze.
-- **Clear errors:** settings that cannot fit, such as 50 pits in 36 rooms, are refused with a reason.
+- **Fixed Order:** blocked rooms are placed first, then pits, treasure and Wumpuses, so the same settings and seed always give the same maze.
+- **Shared Checks:** the rules on sharing rooms are enforced in one place after any strategy runs, so no strategy can produce an illegal maze.
+- **Clear Errors:** settings that cannot fit, such as 50 pits in 36 rooms, are refused with a reason.
 
 The starting position is a setting like any other. Nothing in the engine assumes it is the bottom left, so moving it later changes one value.
 
@@ -118,42 +118,42 @@ To guarantee a winnable maze, a solver that can see everything plays each new ma
 
 `PlayerView` shows the player every setting except the seed. The seed would let anyone rebuild the maze, so it stays hidden until the game ends.
 
-### Objectives in the engine
+### Objectives in the Engine
 
 An objective is a small rule of its own. When the player leaves, it reads the final state and says whether it was met. The engine never mentions a specific objective, so adding one means writing that rule and its tests, with no change to movement, shooting or grabbing.
 
-- **Chosen at setup:** the objective and the points table are part of the game setup, so they are saved and replayed with everything else.
-- **Separate from ending:** death and leaving are rules of the world and work the same whatever the objective.
-- **Separate from scoring:** the score is added up from the game's events, so it works in every game, and changing a point value never touches the rules.
-- **Checked before play:** setup refuses a game whose objective cannot be met, such as killing three Wumpuses with two arrows.
+- **Chosen at Setup:** the objective and the points table are part of the game setup, so they are saved and replayed with everything else.
+- **Separate from Ending:** death and leaving are rules of the world and work the same whatever the objective.
+- **Separate from Scoring:** the score is added up from the game's events, so it works in every game, and changing a point value never touches the rules.
+- **Checked Before Play:** setup refuses a game whose objective cannot be met, such as killing three Wumpuses with two arrows.
 
-### The player's map in the architecture
+### The Player's Map in the Architecture
 
 The kind of map is a setting of the game, but the engine ignores it. The map sits in the application layer and is built in up to three steps:
 
 1. **Record:** a notebook is filled only from the events the player has seen. It has no access to the real maze, so it cannot give anything away.
-2. **Work out:** a separate deduction step takes the notebook and the known settings, and marks rooms that must be safe or must be deadly. It runs only for the third kind of map.
+2. **Work Out:** a separate deduction step takes the notebook and the known settings, and marks rooms that must be safe or must be deadly. It runs only for the third kind of map.
 3. **Show:** `PlayerView` includes the notebook, the notebook with deductions, or neither, depending on the setting.
 
 Killing a Wumpus removes its stench, so the notebook records when each clue was seen. The deduction step then does not mistake an old stench for a living Wumpus.
 
 The deduction step is also useful before any map uses it. The scripted hunter in the balance simulation can play with it, and it can measure how often a maze forces a guess.
 
-### Patterns, and the problem each one solves
+### Patterns, and the Problem Each One Solves
 
-| Pattern | Where | Problem it solves |
+| Pattern | Where | Problem It Solves |
 | --- | --- | --- |
-| Ports and adapters | Whole system | The rules can be tested and reused without a screen or a disk |
-| Command | Player actions | Actions can be logged, replayed and sent by a UI, a test or a bot |
-| State machine | Game phase | A finished game cannot accept another move |
-| Strategy | Objectives, maze setup, hazards and rulesets | Each game picks its winning condition and how its maze is filled, and new ones are added without editing the engine |
-| Observer | GameSession events | Sound, animation and statistics react without the engine knowing they exist |
-| Factory | New game setup | One place runs the chosen strategy and refuses an illegal maze |
-| Projection | PlayerView | A UI cannot leak hidden information, because it never receives it |
+| Ports and Adapters | Whole System | The rules can be tested and reused without a screen or a disk. |
+| Command | Player Actions | Actions can be logged, replayed and sent by a UI, a test or a bot. |
+| State Machine | Game Phase | A finished game cannot accept another move. |
+| Strategy | Objectives, Maze Setup, Hazards and Rulesets | Each game picks its winning condition and how its maze is filled, and new ones are added without editing the engine. |
+| Observer | GameSession Events | Sound, animation and statistics react without the engine knowing they exist. |
+| Factory | New Game Setup | One place runs the chosen strategy and refuses an illegal maze. |
+| Projection | PlayerView | A UI cannot leak hidden information, because it never receives it. |
 
 Patterns left out on purpose: singletons and a global event bus hide dependencies, a deep class hierarchy for hazards is harder to combine than data plus functions, and an entity-component system solves a scale problem this game does not have.
 
-### Saves and replays
+### Saves and Replays
 
 A save holds the game setup, the seed, the ruleset id and version, and the command log. Loading replays the log through the engine. This gives saves, shareable replays and exact bug reports from one format. Old ruleset versions stay available so an update does not break existing saves.
 
@@ -170,17 +170,17 @@ infrastructure  storage, audio, seed source
 
 An automated check fails the build if `domain` depends on any other module.
 
-## Quality bar
+## Quality Bar
 
 A change ships only when formatting, linting, static checks, tests and the production build all pass in continuous integration.
 
-| Test type | What it proves |
+| Test Type | What It Proves |
 | --- | --- |
-| Rule examples | Each step of turn resolution, including edge cases such as shooting with the last arrow |
-| Property tests | For any seed: a fixed-objective maze is winnable. For any command sequence: positions stay valid, arrows never increase, finished games stay finished |
-| Replay tests | A recorded game gives the same events after every change |
-| Balance simulation | A scripted hunter plays thousands of seeded games, so difficulty is measured, not guessed |
-| End-to-end | A player can start, win, lose, save and resume on each supported platform |
+| Rule Examples | Each Step of Turn Resolution, Including Edge Cases Such as Shooting with the Last Arrow |
+| Property Tests | For any seed: a fixed-objective maze is winnable. For any command sequence: positions stay valid, arrows never increase, finished games stay finished. |
+| Replay Tests | A recorded game gives the same events after every change. |
+| Balance Simulation | A scripted hunter plays thousands of seeded games, so difficulty is measured, not guessed. |
+| End-to-End | A player can start, win, lose, save and resume on each supported platform. |
 
 The finished game also has to be:
 
@@ -193,8 +193,8 @@ The finished game also has to be:
 
 Each milestone ends in something playable or checkable.
 
-1. **Design agreed:** variant rules and architecture settled, then platform and language chosen to fit them.
+1. **Design Agreed:** variant rules and architecture settled, then platform and language chosen to fit them.
 2. **Engine:** the starting rules complete, with rule, property and replay tests passing.
-3. **Variant playable:** the new rules on the simplest interface the platform allows, tuned with the balance simulation.
-4. **Full game:** finished interface with the map of what was found, the option of no map, saves, sound and accessibility.
-5. **More to hunt:** the map that works things out, daily hunt and difficulty levels, added without changing the engine's contract.
+3. **Variant Playable:** the new rules on the simplest interface the platform allows, tuned with the balance simulation.
+4. **Full Game:** finished interface with the map of what was found, the option of no map, saves, sound and accessibility.
+5. **More to Hunt:** the map that works things out, daily hunt and difficulty levels, added without changing the engine's contract.
