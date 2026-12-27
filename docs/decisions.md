@@ -61,6 +61,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game manual is written like an old NES game manual that excites you to play. It stays inside the fantasy, so it does not talk about "each game" or its settings. |
 | 2026-12-27 | The game manual calls each space in the maze a chamber, not a room. |
 | 2026-12-27 | Everything written for the project uses the Oxford comma and American spellings. |
+| 2026-12-27 | The game manual leaves out how the maze is put together, such as which things can share a chamber. Those rules still apply, but they are implementation details. |
 
 ## Open
 

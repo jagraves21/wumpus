@@ -60,11 +60,6 @@ up to you!
 | Treasure        | A Glitter, Only in the Same Chamber                            | You Are Safe and Can Grab It            |
 | Blocked Chamber | None                                                           | You Bump into It and Stay Where You Are |
 
-A maze can have more than one of each, but a chamber never has two of the same
-thing. A treasure is never in a chamber with a pit. A Wumpus, though, can be in
-a chamber with either one. That treasure you're after may have a very hungry
-guard!
-
 ## Reading the Clues
 
 Your nose and your wits will keep you alive. Learn these secrets well!
