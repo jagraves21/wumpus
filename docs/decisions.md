@@ -110,6 +110,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The player is penalized for killing a Supmuw, whether or not it is acting like a Wumpus. The player needs some way to work out which one it is. |
 | 2026-12-27 | There is one penalty for killing a Supmuw, regardless of its form. |
 | 2026-12-27 | The Supmuw's food is a one-time reward. The player gets it automatically when they move into a friendly Supmuw's chamber. |
+| 2026-12-27 | The Supmuw always moos, even while it is acting like a Wumpus. |
 
 ## Open
 
@@ -129,7 +130,8 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | Which way do the initializers face the player at the start? | North. |
 | How much glory is the Supmuw's food worth? | Maybe 100. |
 | What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
-| How does the player tell a turned Supmuw from a real Wumpus? | A Supmuw always moos, even while it is turned. The moo is heard in its own chamber and the four around it. |
+| Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
+| Where does the moo go in the order of the senses? | It goes after the stench: glitter, breeze, stench, moo, scream, and bump. |
 | Must the player kill turned Supmuws to win "Slay the Beasts"? | No, only real Wumpuses count. |
 | Is there a scream when a Supmuw dies? | Nothing is proposed yet. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
