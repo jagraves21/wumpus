@@ -113,6 +113,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The Supmuw always moos, even while it is acting like a Wumpus. |
 | 2026-12-27 | An arrow that kills a Wumpus, or a Supmuw acting like one, causes a scream. An arrow that kills a friendly Supmuw causes a whimper. Silence means the arrow missed. |
 | 2026-12-27 | The senses are always in this order: glitter, breeze, stench, moo, scream, whimper, and bump. |
+| 2026-12-27 | A Supmuw can share a chamber with a Wumpus. An arrow shot into that chamber kills the Wumpus first. |
 
 ## Open
 
@@ -134,7 +135,7 @@ The [manual](manual.md) and [design document](design.md) are written as if these
 | What does a Supmuw do after it gives food? | It stays in its chamber and still moos. |
 | Where is the moo heard? | It is heard in the Supmuw's own chamber and the four around it. |
 | Must the player kill turned Supmuws to win "Slay the Beasts"? | No, only real Wumpuses count. |
-| Can a Supmuw share a chamber with anything? | It can share only with treasure. |
+| Can a Supmuw share a chamber with anything besides a Wumpus? | It can share with treasure, but not with a pit or another Supmuw. |
 | How long do the scream and the bump last? | They are true for only the action that caused them. |
 | Does the player see their score during the hunt? | Nothing is proposed yet. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |

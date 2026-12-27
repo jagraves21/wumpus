@@ -45,7 +45,7 @@ If a chamber holds both a pit and a living Wumpus, the Wumpus kills the player, 
 
 The arrow starts in the chamber ahead of the player and flies until something stops it:
 
-1. If there is a living Wumpus or Supmuw in the chamber, the arrow kills it and stops. The creature disappears, and so do its stench and its moo.
+1. If there is a living Wumpus or Supmuw in the chamber, the arrow kills it and stops. The creature disappears, and so do its stench and its moo. If both are in the chamber, the arrow kills only the Wumpus.
 2. If the way ahead is blocked or is the outer wall, the arrow stops.
 3. Otherwise, it flies on. Pits and treasure do not stop it.
 
@@ -66,6 +66,10 @@ There is one penalty for killing a Supmuw, and it is the same whether or not the
 A Supmuw always moos, even while it is acting like a Wumpus. **Proposal:** the moo is heard in its own chamber and directly north, south, east, and west of it.
 
 This is how the player can tell the two apart: if the player has been next to a chamber and heard no moo, there is no Supmuw in it.
+
+A Supmuw can share a chamber with a Wumpus. It is turned while the Wumpus lives. An arrow kills the Wumpus first, which frees the Supmuw unless another Wumpus keeps it turned.
+
+**Proposal:** a Supmuw can also share a chamber with treasure, but not with a pit or another Supmuw.
 
 **Proposal:** the "Slay the Beasts" quest counts only real Wumpuses.
 
@@ -133,5 +137,4 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- Can a Supmuw share a chamber with anything?
 - Does the player see their score during the hunt, or only at the end?
