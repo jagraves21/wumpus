@@ -19,7 +19,7 @@ will learn yours. It may be to:
 
 - **Slay the Beasts!** Hunt down every last Wumpus in the maze.
 - **Claim the Treasure!** Find every treasure and carry it out.
-- **Become a Legend!** Earn the highest score you can.
+- **Become a Legend!** Win as much glory as you can.
 
 Whatever your quest, reaching your prize is only half the battle. You must still
 find your way back to the chamber where you began and escape the maze!
@@ -44,8 +44,8 @@ your quest:
 - Your Quest
 - The Size of the Maze and the Location of the Secret Entrance
 - How Many Arrows You Carry
-- What Every Deed Is Worth in Points
-- What It Costs You to Perform Actions
+- How Much Glory Every Triumph Is Worth
+- How Much Glory Every Deed Costs
 - What Lurks in the Maze
 
 For what lurks in the maze, you are told either the exact number of each thing,
@@ -87,9 +87,9 @@ North is up. The blocked chamber and the chambers holding the Wumpus and the pit
 are hidden from you until you find them out. Study the clues around them. Could
 you have worked out where the danger was?
 
-## Your Moves
+## A Hunter's Deeds
 
-You have four actions. Use them wisely!
+There are four deeds a hunter can do. Choose them wisely!
 
 ### Move
 
@@ -118,11 +118,11 @@ Make your escape! Leaving ends your hunt, and you can do it only in the chamber
 you started in. Walking back into that chamber does not end your hunt until you
 choose to leave, so you can always turn around for one more try.
 
-### When an Action Fails
+### When a Deed Fails
 
-Even great hunters fumble in the dark. You are told when an action fails. Every
-hunt sets its own points for a failed action, and they can be 0. An action fails
-if you:
+Even great hunters fumble in the dark. You are told when a deed fails. Every
+hunt sets how much glory a failed deed costs, and it can be nothing at all. A
+deed fails if you:
 
 - Walk into Something Solid
 - Shoot with No Arrows Left
@@ -139,7 +139,7 @@ Finished your quest? Well done, but you still have to get out!
 | Slay the Beasts    | You Leave After Every Wumpus Is Dead | You Die, or Leave While One Is Alive |
 | Claim the Treasure | You Leave with Every Treasure        | You Die, or Leave Without Them All   |
 
-If your quest is to become a legend, there is no winning or losing. Your score
+If your quest is to become a legend, there is no winning or losing. Your glory
 is your result, and it is how you will be remembered!
 
 If your quest is to slay the beasts or claim the treasure, there is always a way
@@ -147,29 +147,30 @@ to do it. But nobody said it would be safe! Sometimes the clues cannot tell you
 which chamber is deadly, and you have to take a chance or turn back. Do you
 dare?
 
-## Scoring
+## Glory
 
-Every deed in the maze has its points, for better or worse. Your score is the
-total of every action you take and everything that happens to you. Every hunt
-sets its own points, and you learn them before you set out. These are examples.
+Every deed can win you glory or cost you some, and so can every twist of fate.
+Your glory is the total of every deed you do and everything that befalls you.
+Every hunt sets its own amounts, and you learn them before you set out. These
+are examples.
 
-### Actions
+### Deeds
 
-| Action | Points If It Works | Points If It Fails |
-| ------ | ------------------ | ------------------ |
-| Move   | −1                 | 0                  |
-| Shoot  | −10                | 0                  |
-| Grab   | 0                  | 0                  |
-| Leave  | 0                  | 0                  |
+| Deed  | Glory If It Works | Glory If It Fails |
+| ----- | ----------------- | ----------------- |
+| Move  | −1                | 0                 |
+| Shoot | −10               | 0                 |
+| Grab  | 0                 | 0                 |
+| Leave | 0                 | 0                 |
 
-### Things
+### Triumphs and Tragedies
 
-| Thing    | What Happens | Points |
-| -------- | ------------ | ------ |
-| Treasure | You Grab It  | +1000  |
-| Wumpus   | You Kill It  | +500   |
-| Wumpus   | It Kills You | −1000  |
-| Pit      | You Fall In  | −1000  |
+| What You Meet | What Happens | Glory |
+| ------------- | ------------ | ----- |
+| Treasure      | You Grab It  | +1000 |
+| Wumpus        | You Kill It  | +500  |
+| Wumpus        | It Kills You | −1000 |
+| Pit           | You Fall In  | −1000 |
 
 The maze is waiting, hunter. Ready your bow, follow your nose, and good luck.
 **You're going to need it!**
