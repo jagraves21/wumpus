@@ -12,8 +12,8 @@ The game is written in Java, but clients can be written in other languages. Each
 | --- | --- |
 | [Base Game](design/base-game.md) | It holds the maze, applies each player action, and keeps the score. |
 | [Initializers](design/initializers.md) | They set up a new game from percent chances, from counts, or from a level designed by hand. |
-| [Server](design/server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and saves it. |
-| [Clients](design/clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients and a replay client. |
+| [Server](design/server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and records it. |
+| [Clients](design/clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients. |
 | [GUI](design/gui.md) | It holds the drawing components that the server and the Java clients share. |
 | [Messages](design/messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
 
@@ -21,11 +21,11 @@ The game is written in Java, but clients can be written in other languages. Each
 
 The base game is the only place that knows the rules. It accepts the actions in the manual: turn left, turn right, move, shoot, grab, and leave.
 
-It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. After each action, it [broadcasts what happened](design/base-game.md#broadcasting-updates) to its observers, such as the server's GUI and the messaging system. The messaging system gets only what the player is allowed to know.
+It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. It [broadcasts what happens](design/base-game.md#broadcasts) to its observers: the server, the GUI, and the recorder.
 
 ### Initializers
 
-Each initializer does the same job in a different way: it produces a maze that is ready to play. A game can use percent chances, counts, or a level that a person designed by hand.
+Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/initializers.md#game-info) that tells the player how it was set up. A game can use percent chances, counts, or a level that a person designed by hand.
 
 **Proposal:** the rules for a legal and winnable maze are checked in one place, whichever initializer made it. Hand-designed levels are stored as files.
 
@@ -33,7 +33,7 @@ Each initializer does the same job in a different way: it produces a maze that i
 
 The server holds the true maze. A player connects, specifies the type of game, and gets one. The server can show the true state of the maze as the player goes through it.
 
-After each action, the server sends the client the player's senses and score, and whether the action failed.
+The server passes each of the base game's broadcasts on to the client: the start, the senses, the result of each action with the score, and the end of the game.
 
 The server does not accept "move north". The player must be turned to face north first, and then move.
 
@@ -41,13 +41,23 @@ The server does not accept "move north". The player must be turned to face north
 
 **Proposal:** there are no accounts in the first version. A player gives a name, and the server returns a random token that lets them reconnect to their game. Accounts can be added if there is ever a public server or a leaderboard.
 
-#### Saved Games
+#### Saved Games and Replays
 
-The server saves games so that a special client can replay them.
+The recorder is part of the server. It observes a game and saves these:
 
-**Proposal:** a saved game holds the settings, the starting maze, and every action with what happened as a result. The replay client then only has to show what is recorded. It does not need the rules, so it can be written in any language, and old games still replay correctly if the rules change later.
+- The Starting Maze
+- The Game Info
+- Every Action, in Order
+- The Final Score
+- The Version of the Rules
+
+A replay is a real game. A special initializer builds the same maze from the record, and the replay player takes the place of the client and makes the recorded actions. The base game has no randomness, so everything else, such as the senses and the score, comes out the same as before. The GUI draws a replay like any other game.
+
+If the rules change later, an old record could play out differently. The version of the rules and the final score show when a replay no longer matches its record.
 
 **Proposal:** only a finished game can be replayed, because a replay shows the true maze.
+
+**Proposal:** a replay can step backward by starting over and running quickly to the action before.
 
 ### Clients
 
@@ -70,10 +80,6 @@ An easy client lets the player simply say which way to go, and sends the turns f
 
 An AI can play the game through a client of its own. Scoring as much as possible is mostly a goal for AI players, and it is not a quest. **Proposal:** it connects like any other client, and gets the same information a person would. It needs no GUI.
 
-#### Replay Client
-
-The replay client plays back a saved game. **Proposal:** it can step forward and backward, and can show either the true maze or only what the player knew at the time.
-
 ### GUI
 
 The server uses the GUI to show the true maze, and the Java clients use it to show what the player knows. A client in another language needs its own.
@@ -86,7 +92,7 @@ Clients can be written in other languages, so they cannot rely on any of the pro
 
 **Proposal:** the messages are defined in a written specification, in a text format that every common language can read, such as JSON. A small Java library implements it for the server and the Java clients. A client in another language needs only the specification.
 
-**Proposal:** each message reports facts, such as "bump" or "stench", and not finished sentences. An AI can then read it easily, and each client can word it in its own way.
+The senses and whether an action succeeded are sent as true or false values, so an AI can read them easily. Each result also has a finished sentence for a person to read.
 
 **Proposal:** the specification has a version number, which a client sends when it connects. An outdated client then gets a clear error.
 
@@ -109,10 +115,12 @@ Clients can be written in other languages, so they cannot rely on any of the pro
 ## How a Hunt Runs
 
 1. A client connects and asks for a type of game.
-2. The server has an initializer build the maze, and tells the client what the player is allowed to know before the hunt.
-3. The client sends one action.
-4. The base game applies it and broadcasts what happened. The server's GUI redraws the true maze, and the messaging system sends the player their senses, the score so far, and whether the action failed.
-5. Steps 3 and 4 repeat until the player dies or leaves, and then the server sends the result and the score, and saves the game.
+2. The server has an initializer build the maze and the game info, and starts the game.
+3. The game broadcasts the start. The server sends it to the client, the GUI draws the maze, and the recorder starts the record.
+4. The game broadcasts the senses, and the server sends them to the client.
+5. The client sends one action, and the game applies it.
+6. The game broadcasts the result. The server sends it to the client, the GUI redraws the maze, and the recorder records the action.
+7. Steps 4 to 6 repeat until the player dies or leaves. The game then broadcasts that it is over, and the recorder closes the record.
 
 ## Planning Order
 
@@ -124,4 +132,4 @@ Clients can be written in other languages, so they cannot rely on any of the pro
 4. Nightmare Client, Which Needs No GUI and Proves the Rest Works
 5. AI Clients
 6. GUI, Then the Easy, Medium, and Hard Clients
-7. Replay Client
+7. Recorder and Replay Player

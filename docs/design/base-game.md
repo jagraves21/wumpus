@@ -4,12 +4,21 @@
 
 ## Overview
 
-The base game holds the state of one game: the maze, the player, and the score. It accepts one action at a time, applies the rules, and broadcasts what happened. It is the only component that knows the rules.
+The base game runs one game from start to finish. It accepts one action at a time, applies the rules, and broadcasts what happened. It is the only component that knows the rules.
+
+It has two main parts:
+
+| Part | What It Holds | What It Does |
+| --- | --- | --- |
+| Game | The Maze, the Player, the Score, and the Game Info | It receives actions, applies the rules, and broadcasts the results. |
+| Maze | The Grid and What Is in Each Cell | It answers questions about cells, and adds or removes nothing unless the game tells it to. |
+
+All of the rules are in the game. The maze does not know about actions, points, or the player. It only answers questions such as "is there a pit in this cell?" and makes changes such as "remove this Wumpus".
 
 The base game knows nothing about these:
 
 - How the Maze Was Made and Where the Player Starts, Which Belongs to the [Initializers](initializers.md)
-- Connections and Saved Games, Which Belong to the [Server](server.md)
+- Connections, Saved Games, and Replays, Which Belong to the [Server](server.md)
 - Difficulty Levels, Maps, and Marks, Which Belong to the [Clients](clients.md)
 - Drawing, Which Belongs to the [GUI](gui.md)
 
@@ -129,13 +138,13 @@ The senses are seven true or false values. They are always in this order, and ea
 | Whimper | The last action was a shot that killed a friendly Supmuw. |
 | Bump | The last action was a move into a blocked cell or the edge of the grid. |
 
-- **When They Are Given:** all seven are given once when the game begins, and then after every action, including turns.
+- **When They Are Given:** all seven are given whenever the game wants an action. That is once when the game begins, and then after every action that does not end the game, including turns.
 - **No Counting:** two pits nearby feel the same as one, and the same goes for every other sense.
 - **How Long They Last:** the glitter, breeze, stench, and moo describe where the player is, so they stay true while the player stays there and nothing changes. The scream, whimper, and bump describe the last action, so they are true for only that action.
 - **Distance:** the player hears a scream or a whimper anywhere in the maze.
 - **No Stored Senses:** senses are worked out from the maze each time and never stored, so a stench cannot outlast its Wumpus.
 
-A player who enters a cell with a pit, a Wumpus, or a turned Supmuw dies, so they sense the breeze or stench of that cell only as they die. Those senses also show when the true maze is drawn.
+A player who enters a cell with a pit, a Wumpus, or a turned Supmuw dies, and no senses are given after that. The breeze or stench in such a cell therefore shows only when the true maze is drawn.
 
 ## Actions
 
@@ -150,7 +159,7 @@ The base game accepts six actions. Each has one cost, which the player pays ever
 | Shoot | An arrow flies in the direction the player faces. | The player has no arrows left. |
 | Leave | The game ends. | The player is not in the starting cell. |
 
-An action that fails changes nothing except the score. The player is told that it failed.
+An action that fails changes nothing except the score. The [move result](#move-result) tells the player that it failed.
 
 ### How a Grab Is Resolved
 
@@ -185,28 +194,97 @@ Whether a dying Supmuw screams or whimpers depends on its state when the arrow h
 
 If the player is in the starting cell, the game ends, and the [game mode](#game-modes) decides whether they won. Entering the starting cell does not end the game by itself.
 
-## Broadcasting Updates
+## Game Info
 
-The base game uses the Observer pattern. It keeps a list of observers and tells each one what happened, without knowing who they are or what they do with it. An action goes through these steps:
+The game info describes how the game was set up. The [initializer](initializers.md#game-info) creates it along with the maze, because a finished maze holds only what is really there and cannot say what the chances were.
 
-1. The base game receives the action that the player wants to take.
-2. It applies the rules and changes whatever needs to change.
-3. It broadcasts what happened to its observers.
+The game uses the point values to keep score and the game mode to decide whether the player won. It never uses the chances and counts. It only passes them on in the [start](#start) broadcast.
 
-The whole action is finished before anything is broadcast, so no observer ever sees a half-finished turn.
+## Broadcasts
 
-There are two kinds of updates, and each observer gets only the kind it is allowed to have:
+The game uses the Observer pattern. It keeps a list of observers and tells each one what happened, without knowing who they are or what they do with it. New observers can be added without changing the game.
 
-| Update | What It Includes | Who Gets It |
+### The Game Loop
+
+1. The game starts and broadcasts the **start**.
+2. It broadcasts the **senses**, which means that it wants an action.
+3. It receives an action and applies it.
+4. It broadcasts the **move result**.
+5. If the game is over, it broadcasts **game over** and stops. Otherwise, it goes back to step 2.
+
+The game never waits for the player. It does nothing until it receives the next action. The whole action is finished before anything is broadcast, so no observer ever sees a half-finished turn.
+
+### What Each Broadcast Holds
+
+| Broadcast | When It Is Sent | What It Holds |
 | --- | --- | --- |
-| Player | The Senses, the Score, and Whether the Action Failed | The Messaging System, Which Passes It to the Player |
-| True Maze | Everything That Happened and Everything in the Maze | The Server's GUI, and the Saved Game |
+| Start | Once, When the Game Starts | The Game Info |
+| Senses | Whenever the Game Wants an Action | The Seven Senses |
+| Move Result | After Every Action | The Action, Whether It Succeeded, a Message, and the Score So Far |
+| Game Over | Once, After the Last Move Result | Whether the Player Won, the Final Score, and a Message |
 
-The two are kept apart so that a player never learns something they should not know, such as that a Supmuw has turned back. New observers can be added without changing the base game.
+#### Start
 
-**Proposal:** the player's update also says why an action failed, that the player found food, and how the game ended. The senses alone do not show these. It does not say where the food came from, and it reports a death caused by a turned Supmuw as a death caused by a Wumpus, which keeps the Supmuw's secret.
+The start broadcast tells the player everything they know before the first action. It has nothing about Supmuws except their point values: the player is never told a chance or a count for them.
 
-How each update is worded and sent to the player is decided in the [messages](messages.md) design.
+#### Move Result
+
+Whether the action succeeded is true or false. It is false only when the action [fails](#actions). A shot that misses still succeeds, and so does a move into a pit, because the player did what they tried to do.
+
+These are the messages. They are for the player, so they use the manual's words:
+
+| What Happened | Succeeded | Message |
+| --- | --- | --- |
+| Player Grabbed a Treasure | True | You grab the treasure. |
+| Player Found No Treasure to Grab | False | You reach for treasure, but there is nothing here. |
+| Player Turned Left | True | You turn to your left. |
+| Player Turned Right | True | You turn to your right. |
+| Player Moved | True | You proceed into the next chamber. |
+| Player Bumped | False | You try to move ahead, but something solid is in the way. |
+| Player Got Food | True | You proceed into the next chamber and find some food. |
+| Player Was Killed by a Wumpus or a Turned Supmuw | True | You proceed into the next chamber, and the Wumpus devours you. |
+| Player Fell into a Pit | True | You proceed into the next chamber and fall into a bottomless pit. |
+| Player Shot an Arrow | True | You shoot an arrow into the darkness. |
+| Player Had No Arrows | False | You try to shoot an arrow, but you are all out. |
+| Player Left | True | You climb out of the maze. |
+| Player Could Not Leave | False | You look for a way out, but there is none here. |
+
+- **Shots:** a hit and a miss have the same message, because the scream or whimper in the next senses tells the player what happened.
+- **The Supmuw's Secret:** the messages never say where the food came from or that a Supmuw was the killer.
+
+#### Game Over
+
+| How the Game Ended | Player Won | Message |
+| --- | --- | --- |
+| Player Died | False | Your hunt is over. |
+| Player Left After Meeting the Goal | True | You have completed your quest! |
+| Player Left Before Meeting the Goal | False | You have failed your quest. |
+
+### Observers
+
+| Broadcast | Server | GUI | Recorder |
+| --- | --- | --- | --- |
+| Start | Sends It to the Player | Draws the Maze | Starts the Record |
+| Senses | Sends Them to the Player | Ignores Them | Ignores Them |
+| Move Result | Sends It to the Player | Redraws the Maze | Records the Action |
+| Game Over | Sends It to the Player | Shows the End | Saves the Final Score and Closes the Record |
+
+Every observer gets the same broadcasts, and the server passes them on to the player. A broadcast therefore holds only what the player is allowed to know.
+
+The GUI and the recorder also need the true maze, so they are given a read-only view of it. The part of the server that talks to the player never gets that view, so it cannot leak anything.
+
+How each broadcast is sent to the player is decided in the [messages](messages.md) design.
+
+### Example
+
+The player starts at column 0, row 0, facing north. The only pit is at column 1, row 1. The amounts are the defaults.
+
+| Step | What the Game Does | What It Broadcasts |
+| --- | --- | --- |
+| Start | It works out the first senses. | It broadcasts the start, and then the senses, which are all false. |
+| Move | It moves the player to column 0, row 1. | It broadcasts "You proceed into the next chamber." with a score of −1, and then the senses, with a breeze. |
+| Turn Right | It turns the player to face east. | It broadcasts "You turn to your right." with a score of −1, and then the senses, with a breeze. |
+| Move | It moves the player to column 1, row 1, where they fall into the pit. | It broadcasts "You proceed into the next chamber and fall into a bottomless pit." with a score of −1002, and then game over. |
 
 ## Scoring
 
@@ -233,7 +311,7 @@ The score is the total of the points for every action and every event. Each game
 - **Actions and Events Add Up:** an event counts on top of the cost of the action that caused it. By default, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 - **One Cost for Each Action:** the cost of an action does not depend on what happens. Shooting a wall costs the same as shooting a Wumpus.
 - **Killing a Supmuw:** the penalty is the same in both states. The player never earns the points for killing a Wumpus this way.
-- **Showing the Score:** the base game broadcasts the score so far with the senses, and the server sends both to the client. The client decides whether to show the score.
+- **Showing the Score:** the game broadcasts the score so far with every move result, and the server sends it to the client. The client decides whether to show the score.
 
 Scoring as much as possible is not a game mode. It is mostly a goal for AI players, and it needs no special rules because every game has a score.
 
@@ -250,4 +328,4 @@ Slay the Beasts! counts only real Wumpuses, not turned Supmuws.
 
 In both modes, the game ends only when the player dies or leaves. Running out of arrows, killing the last Wumpus, or grabbing the last treasure does not end it. A player who dies, or who leaves before the goal is met, loses.
 
-Once the game is over, the base game refuses every action, and nothing changes.
+Once the game is over, it refuses every action, and nothing changes.
