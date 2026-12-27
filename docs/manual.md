@@ -71,8 +71,7 @@ Your nose and your wits will keep you alive. Learn these secrets well!
 - **Double trouble!** A chamber can have a breeze and a stench at the same time.
 - **All quiet? Good news!** If a chamber has no breeze and no stench, every
   chamber next to it is free of pits and the Wumpus.
-- **The Wumpus waits.** It never moves. A stench stays where it is until the
-  Wumpus dies.
+- **The Wumpus never moves.** A stench stays where it is until the Wumpus dies.
 
 ![An example maze with one Wumpus, one pit, one treasure, and one blocked chamber](images/example-maze.svg)
 
