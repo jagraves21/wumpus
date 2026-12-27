@@ -15,6 +15,7 @@ These rules apply to everything you write, in any format, including Markdown, La
 
 - The `main` branch is protected. Never push to it. Every change reaches it through a pull request.
 - Make every change on a branch. Commit and push often, because your machine can be lost at any time, and anything not pushed is lost with it.
+- Give each new branch a meaningful name that says what the work is, such as `claude/rewrite-manual`. You can add an ID at the end if it helps, but an ID is never enough by itself. If you were assigned a branch with a generated name, such as `claude/project-thread-za9fic`, create one with a meaningful name and use that instead.
 - `main` has a linear history, and pull requests are squashed into one commit when they are merged. After a merge, start the next piece of work on a new branch from the latest `main`.
 - You may open pull requests, but never merge one unless the project owner explicitly tells you to. This includes turning on auto-merge. Permission to merge one pull request does not cover any other.
 - If you are not sure whether the owner meant for you to merge, ask again before you do.
