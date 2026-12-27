@@ -57,7 +57,9 @@ The Supmuw is a creature that gives the player food. The food is worth glory, ju
 
 If a Supmuw smells a Wumpus, it acts like a Wumpus for as long as it smells one. While that lasts, treat the Supmuw as if a Wumpus had replaced it: it has a stench, and it kills a player who walks in. When the stench is gone, it is a Supmuw again.
 
-**Proposal:** only a real Wumpus can turn a Supmuw. Otherwise, two Supmuws next to each other could keep each other turned after the last Wumpus is dead.
+A turned Supmuw has a stench, so it can turn another Supmuw next to it. One Wumpus can turn a whole chain of Supmuws this way.
+
+**Proposal:** a chain lasts only while it leads back to a real Wumpus. When that Wumpus dies, every Supmuw in the chain is friendly again, unless the chain also reaches another living Wumpus. Without this, two Supmuws next to each other would keep each other turned forever.
 
 **Proposal:** the food is given once, when the player walks into the chamber.
 
@@ -120,7 +122,7 @@ A hunt ends only when the player dies or leaves. Running out of arrows, killing 
 
 ## Still to Settle
 
-- Can a Supmuw that is acting like a Wumpus turn another Supmuw?
+- When the real Wumpus dies, do the Supmuws in a chain turn friendly again?
 - What happens when the player shoots a Supmuw, in either form?
 - Does the Supmuw moo, and where is the moo heard?
 - Can a Supmuw share a chamber with anything?
