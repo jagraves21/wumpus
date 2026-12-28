@@ -176,7 +176,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | For a hand-designed level, the player is told the exact number of each thing except Supmuws. |
 | 2026-12-27 | A saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
 | 2026-12-27 | A saved game also holds the final score and the version of the rules, to show when a rule has changed. |
-| 2026-12-27 | The manual does not promise that there is always a way to win. |
+| 2026-12-28 | The manual stays as it is. It still says that there is always a way to complete the quest, even though a hand-designed level can be impossible to win. |
 
 ## Open
 
