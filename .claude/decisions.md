@@ -74,7 +74,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The amounts in the manual's Glory tables are the game's defaults, not just examples. They can be changed to make the game more challenging. The score is the total at the end of the game. |
 | 2026-12-27 | The game is written in Java. |
 | 2026-12-27 | Each component is planned out before anything is written. |
-| 2026-12-27 | The project has five main parts: the base game (the maze, and how the player moves and interacts with it), the game initializers, a server, the clients, and a GUI. |
+| 2026-12-27 | Superseded in part (the level editor was added): the project has five main parts: the base game (the maze, and how the player moves and interacts with it), the game initializers, a server, the clients, and a GUI. |
 | 2026-12-27 | There are different initializers for different setups, such as percent chances or counts of pits, treasures, and Wumpuses. A person can also design a level by hand. |
 | 2026-12-27 | A player connects to a server and gets a game. What appears to the player to be the game is a client. |
 | 2026-12-27 | The server does not accept "move north". The player must turn to face north and then move. An easy client can make the turns for the player, and a harder client makes the player do it. |
@@ -177,6 +177,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | A saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
 | 2026-12-27 | A saved game also holds the final score and the version of the rules, to show when a rule has changed. |
 | 2026-12-28 | The manual stays as it is. It still says that there is always a way to complete the quest, even though a hand-designed level can be impossible to win. |
+| 2026-12-28 | There is a level editor with a GUI. It is its own part of the project, reuses the GUI package that the server uses, and saves the same level file that a person can write by hand. It uses the initializer's checks to warn the designer. |
+| 2026-12-28 | The GUI is its own package. It draws mazes and reports clicks, and it does nothing else. |
 
 ## Open
 
@@ -196,7 +198,7 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Does the base game keep the score? | Yes. |
 | Does the player choose the type of game when they connect? | Yes. |
 | Should players have to log in? | No, not in the first version. A player gives a name and gets a random token for reconnecting. |
-| Is each of the five parts its own package? | Yes, and each is also a separate build module, so that a client cannot use the true maze by mistake. |
+| Is each of the other parts its own package, as the GUI is? | Yes, and each is also a separate build module, so that a client cannot use the true maze by mistake. |
 | Is there a sixth part for the messages between clients and the server? | Yes. It is a written specification in a text format such as JSON, so that a client in any language can follow it. |
 | When can a game be replayed? | Only after it is finished, because a replay shows the true maze. |
 | What kind of AI will play: hand-written logic, one that learns from many games, or a language model? | Nothing is proposed yet. |
@@ -218,7 +220,6 @@ These wait until the rules are settled.
 | Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
 | Which map version is built first? | Nothing is proposed yet. |
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
-| Is there a level editor in the GUI? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
 | Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |

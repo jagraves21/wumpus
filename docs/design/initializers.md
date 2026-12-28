@@ -104,7 +104,7 @@ The level file holds the whole game: the game mode, the arrows, the points, and 
 
 ### The Level File
 
-A level is a plain text file that a person can write in any editor. The settings come first, then a blank line, and then a picture of the maze with north at the top.
+A level is a plain text file. A person can write it in any text editor, or make it in the [level editor](level-editor.md). The settings come first, then a blank line, and then a picture of the maze with north at the top.
 
 ```text
 Name: The First Cave
@@ -184,4 +184,3 @@ The same maze must always give the same text, so there is exactly one space betw
 ## Still to Settle
 
 - What are the settings for an ordinary game, when the player does not choose their own?
-- Is a text file enough for designing levels, or should there also be a level editor in the GUI?

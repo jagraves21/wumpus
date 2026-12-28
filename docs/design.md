@@ -1,6 +1,6 @@
 # Hunt the Wumpus: High-Level Design
 
-> **Draft.** The five components and the difficulty levels come from the project owner. Everything marked **Proposal** still needs to be agreed.
+> **Draft.** The components, apart from the messages, and the difficulty levels come from the project owner. Everything marked **Proposal** still needs to be agreed.
 
 This document is for developers. The rules of the game are in the [game manual](manual.md).
 
@@ -14,7 +14,8 @@ The game is written in Java, but clients can be written in other languages. Each
 | [Initializers](design/initializers.md) | They set up a new game from percent chances, from counts, or from a level designed by hand. |
 | [Server](design/server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and records it. |
 | [Clients](design/clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients. |
-| [GUI](design/gui.md) | It holds the drawing components that the server and the Java clients share. |
+| [GUI](design/gui.md) | It holds the drawing components that the server, the Java clients, and the level editor share. |
+| [Level Editor](design/level-editor.md) | It lets a designer build, check, and save a level. |
 | [Messages](design/messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
 
 ### Base Game
@@ -93,7 +94,15 @@ An AI can play the game through a client of its own. Scoring as much as possible
 
 The server uses the GUI to show the true maze, and the Java clients use it to show what the player knows. A client in another language needs its own.
 
+The GUI is its own package. It draws mazes and reports clicks, and it does nothing else.
+
 **Proposal:** a GUI component draws whatever picture of the maze it is handed and never fetches one itself. The same component can then serve both sides without the client ever touching the true maze.
+
+### Level Editor
+
+The level editor is a program for making [hand-designed levels](design/initializers.md#the-hand-designed-initializer) on screen. It draws the maze with the same GUI package that the server uses.
+
+It saves the same level file that a person can write in a text editor, so a level can be made either way. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
 
 ### Messages
 
@@ -117,6 +126,7 @@ The senses and whether an action succeeded are sent as true or false values, so 
 | Initializers | Base Game |
 | Server | Base Game, Initializers, Messages, and GUI |
 | Java Clients | Messages and GUI |
+| Level Editor | Initializers and GUI |
 | Clients in Other Languages | The Message Specification Only |
 
 **Proposal:** each component is a separate build module containing its own Java package. Packages alone would not stop a client from using the base game by mistake. Separate modules make that a build error.
@@ -141,4 +151,5 @@ The senses and whether an action succeeded are sent as true or false values, so 
 4. Nightmare Client, Which Needs No GUI and Proves the Rest Works
 5. AI Clients
 6. GUI, Then the Easy, Medium, and Hard Clients
-7. Recorder and Replay Player
+7. Level Editor
+8. Recorder and Replay Player
