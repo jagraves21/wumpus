@@ -269,7 +269,7 @@ These are the messages. They are for the player, so they use the manual's words:
 | Start | Sends It to the Player | Draws the Maze | Starts the Record |
 | Senses | Sends Them to the Player | Ignores Them | Ignores Them |
 | Move Result | Sends It to the Player | Redraws the Maze | Records the Action |
-| Game Over | Sends It to the Player | Shows the End | Closes the Record |
+| Game Over | Sends It to the Player | Shows the End | Saves the Final Score and Closes the Record |
 
 Every observer gets the same broadcasts, and the server passes them on to the player. A broadcast therefore holds only what the player is allowed to know.
 

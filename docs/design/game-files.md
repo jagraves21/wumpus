@@ -10,7 +10,7 @@ A game file holds everything needed to set up one game. There are three kinds, a
 | --- | --- | --- |
 | Designed Game | It holds the rows of the maze. | The [Level Editor](level-editor.md), or a Person in a Text Editor with the Hash Tool |
 | Random Game | It holds a seed and an amount for each kind of thing. | Only a Program |
-| Saved Game | It is either of the other two, plus the player's actions. | The [Recorder](../design.md#saved-games-and-replays) |
+| Saved Game | It is either of the other two, plus the player's actions and final score. | The [Recorder](../design.md#saved-games-and-replays) |
 
 The [initializers](initializers.md) read a game file and make the maze from it. A replay reads a saved game, makes the same maze, and repeats the actions.
 
@@ -30,6 +30,7 @@ This document uses the same [programming terms](base-game.md#overview) as the ba
 | `points` | The Points for Each Action and Event | Yes |
 | `maze` | How to Make the Maze | Yes |
 | `actions` | Every Action the Player Took | Only in a Saved Game |
+| `finalScore` | The Score After the Last Action | Only in a Saved Game |
 
 Nothing is ever assumed for a missing field. If a required field is missing, the file is refused.
 
@@ -173,19 +174,29 @@ If the hash is missing or does not match, the file is refused with a message tha
 - **Random:** somebody has changed the settings, or the initializer has changed since the file was written, so the file now gives a different maze. If the initializer has changed, a saved game can no longer be replayed.
 - **Designed:** somebody has changed the rows. They can use the level editor or the hash tool to accept the change.
 
-The hash does not notice a change to the rules of the game. If a rule changes and the maze does not, an old replay can play out differently without a warning.
+The hash does not notice a change to the rules of the game. The [final score](#saved-games) of a saved game is a check for that.
 
 ## Saved Games
 
-A saved game is a complete game file with one more field, `actions`. It holds every action the player took, in order, including the ones that failed.
+A saved game is a complete game file with two more fields, `actions` and `finalScore`. It must have both.
+
+`actions` holds every action the player took, in order, including the ones that failed.
 
 ```json
 "actions": ["move", "turnRight", "move"]
 ```
 
-The actions are `"grab"`, `"shoot"`, `"turnLeft"`, `"turnRight"`, `"move"`, and `"leave"`. The senses, the messages, and the score are not saved, because a replay produces them again.
+The actions are `"grab"`, `"shoot"`, `"turnLeft"`, `"turnRight"`, `"move"`, and `"leave"`. The senses and the messages are not saved, because a replay produces them again.
 
-Without `actions`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
+`finalScore` is the score after the last action. It is a sanity check at the end of a replay:
+
+```json
+"finalScore": -1002
+```
+
+If the replay ends with a different score, the person is told that the game did not play out as it did the first time, which usually means that a rule has changed. A rule can also change without changing the score, so this catches most changes, but not all of them.
+
+Without `actions` and `finalScore`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
 
 ## Errors
 
@@ -318,6 +329,7 @@ This is a game played from the random file above, so it has the same made-up has
     "supmuws": 1,
     "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46"
   },
-  "actions": ["move", "turnRight", "move"]
+  "actions": ["move", "turnRight", "move"],
+  "finalScore": -1002
 }
 ```
