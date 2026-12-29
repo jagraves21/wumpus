@@ -178,7 +178,7 @@ The hash does not notice a change to the rules of the game. The [final score](#s
 
 ## Saved Games
 
-A saved game is a complete game file with two more fields, `actions` and `finalScore`. It must have both.
+A saved game is a complete game file with two more fields, `actions` and `finalScore`. If a file has one of them, the other is required too.
 
 `actions` holds every action the player took, in order, including the ones that failed.
 
@@ -205,6 +205,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The File Is Not Valid JSON
 - A Required Field Is Missing
 - A Field Has a Value That Is Not Allowed
+- Only One of `actions` and `finalScore` Is Present
 - The Rows Do Not Match the Width and Height
 - The Starting Cell Is Outside the Maze or Is Not Empty
 - The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
