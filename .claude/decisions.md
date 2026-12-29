@@ -194,7 +194,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | Every game file has a hash of the maze. It can never be empty, so a person who writes a file by hand must use the level editor or a small tool to fill it in. The recorder fills it in for saved games. A file whose hash is missing or does not match is refused. |
 | 2026-12-28 | Every field in a game file is required except `actions`, which only a saved game has. If nothing is hidden, `hidden` is an empty list. |
 | 2026-12-28 | The chance or count of Supmuws is sent to the player like any other amount. Most games will probably put it in `hidden`, so that the player gets a `?`, which fits the Supmuw's secret nature. |
-| 2026-12-28 | In a designed maze, each cell is a single character, with no spaces between them. Every allowed combination of things has its own character, and a lowercase letter is the same as its uppercase letter plus a Wumpus. |
+| 2026-12-28 | In a designed maze, each cell is a single character, with no spaces between them. Every allowed combination of things has its own character. All letters are lowercase for now, so that uppercase and lowercase are never mixed. |
 
 ## Open
 

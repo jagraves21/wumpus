@@ -91,9 +91,9 @@ A designed maze also has `rows`, which is a picture of the maze. It has one line
 
 ```json
 "rows": [
-  "..T.",
-  ".#.t",
-  ".PS.",
+  "..t.",
+  ".#.c",
+  ".ps.",
   "...."
 ]
 ```
@@ -104,19 +104,19 @@ Each cell is a single character, with nothing between them:
 | --- | --- |
 | `.` | Nothing |
 | `#` | A Blocked Cell |
-| `W` | A Wumpus |
-| `S` | A Supmuw |
-| `P` | A Pit |
-| `T` | A Treasure |
-| `s` | A Wumpus and a Supmuw |
-| `p` | A Wumpus and a Pit |
-| `t` | A Wumpus and a Treasure |
-| `H` | A Supmuw and a Pit |
-| `G` | A Supmuw and a Treasure |
-| `h` | A Wumpus, a Supmuw, and a Pit |
+| `w` | A Wumpus |
+| `s` | A Supmuw |
+| `p` | A Pit |
+| `t` | A Treasure |
+| `a` | A Wumpus and a Supmuw |
+| `b` | A Wumpus and a Pit |
+| `c` | A Wumpus and a Treasure |
+| `d` | A Supmuw and a Pit |
+| `e` | A Supmuw and a Treasure |
+| `f` | A Wumpus, a Supmuw, and a Pit |
 | `g` | A Wumpus, a Supmuw, and a Treasure |
 
-These are all the combinations that the [rules for sharing a cell](base-game.md#sharing-a-cell) allow. A lowercase letter always means the same as its uppercase letter, plus a Wumpus.
+These are all the combinations that the [rules for sharing a cell](base-game.md#sharing-a-cell) allow. Every letter is lowercase, and an uppercase letter is an error.
 
 The starting cell is a plain `.`, because `start` says where it is.
 
@@ -229,12 +229,12 @@ A file with a mistake is refused, with a message that says what is wrong and whe
     "width": 4,
     "height": 4,
     "rows": [
-      "..T.",
-      ".#.t",
-      ".PS.",
+      "..t.",
+      ".#.c",
+      ".ps.",
       "...."
     ],
-    "hash": "7a7624f8bc16c9f93227b83e19ce3f2db2b2dc89ae7f29ffcfbf8e587b39858b"
+    "hash": "d771b3d7ef11bdbf604519a60c146e041f4df81b31f6e166af13c1a3fc151d02"
   }
 }
 ```
