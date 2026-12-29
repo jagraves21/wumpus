@@ -18,6 +18,8 @@ The game is written in Java 16, so it cannot use features from later versions. C
 | [Level Editor](design/level-editor.md) | It lets a designer build, check, and save a level. |
 | [Messages](design/messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
 
+The [game file](design/game-files.md) format is used by several components, so it has its own document. It describes how designed, random, and saved games are stored.
+
 ### Base Game
 
 The base game is the only place that knows the rules. It accepts the actions in the manual: turn left, turn right, move, shoot, grab, and leave.
@@ -26,7 +28,7 @@ It knows nothing about networks, screens, or difficulty levels, so it can be tes
 
 ### Initializers
 
-Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/initializers.md#game-info) that tells the player how it was set up. There are two initializers. The random one is given a chance or a count for each kind of thing, and a seed. The hand-designed one reads a level file that a person wrote.
+Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/initializers.md#game-info) that tells the player how it was set up. There are two initializers. The random one is given a chance or a count for each kind of thing, and a seed. The hand-designed one reads a maze that a person drew. Both get their settings from a [game file](design/game-files.md).
 
 The same settings always give the same maze. A random maze must be winnable, but a hand-designed one does not have to be.
 
@@ -44,26 +46,11 @@ The server does not accept "move north". The player must be turned to face north
 
 #### Saved Games and Replays
 
-The recorder is part of the server. It observes a game and saves a record of it. The record does not hold the maze, only what is needed to make it again:
-
-| Saved | For a Random Maze | For a Hand-Designed Level |
-| --- | --- | --- |
-| How to Make the Maze | The Settings, Including the Seed | The Text of the Level File |
-| Every Action, in Order | Yes | Yes |
-| [Hash of the Starting Maze](design/initializers.md#the-maze-as-text) | Yes | Not Needed, Because the File Holds the Maze |
-| Final Score | Yes | Yes |
-| Version of the Rules | Yes | Yes |
-
-The text of a level file is saved in the record itself, so editing the file later does not break old replays.
+The recorder is part of the server. It observes a game and writes a [saved game](design/game-files.md#saved-games), which is the game file it was made from, plus every action the player took. For a random maze, it does not hold the maze itself, only the settings and the seed that make it again.
 
 A replay is a real game. The same initializer makes the same maze again, and the replay player takes the place of the client and makes the recorded actions. The base game has no randomness, so everything else, such as the senses and the score, comes out the same as before. The GUI draws a replay like any other game.
 
-Two changes can make an old record impossible to replay:
-
-- **The Random Initializer Changes:** the same seed can then give a different maze, and the hash no longer matches.
-- **The Rules Change:** the same actions can then play out differently, and the version of the rules or the final score no longer matches.
-
-In either case, the person is told that the game can no longer be replayed.
+A saved game also holds a [hash](design/game-files.md#the-hash) of the starting maze. If the random initializer changes and the same seed gives a different maze, the hash no longer matches, and the person is told that the game can no longer be replayed.
 
 **Proposal:** only a finished game can be replayed, because a replay shows the true maze.
 
@@ -102,7 +89,7 @@ The GUI is its own package. It draws mazes and reports clicks, and it does nothi
 
 The level editor is a program for making [hand-designed levels](design/initializers.md#the-hand-designed-initializer) on screen. It draws the maze with the same GUI package that the server uses.
 
-It saves the same level file that a person can write in a text editor, so a level can be made either way. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
+It saves the same [game file](design/game-files.md) that a person can write in a text editor, so a level can be made either way. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
 
 ### Messages
 

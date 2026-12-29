@@ -198,7 +198,7 @@ If the player is in the starting cell, the game ends, and the [game mode](#game-
 
 The game info describes how the game was set up. The [initializer](initializers.md#game-info) creates it along with the maze, because a finished maze holds only what is really there and cannot say what the chances were.
 
-The game uses the point values to keep score and the game mode to decide whether the player won. It never uses the chances and counts. It only passes them on in the [start](#start) broadcast.
+The game uses the point values to keep score and the game mode to decide whether the player won. It never uses the chances and counts. It only passes them on in the [start](#start) broadcast. A [game file](game-files.md#hidden) can hide any of them, and the broadcast then holds `"?"` instead.
 
 ## Broadcasts
 
@@ -269,7 +269,7 @@ These are the messages. They are for the player, so they use the manual's words:
 | Start | Sends It to the Player | Draws the Maze | Starts the Record |
 | Senses | Sends Them to the Player | Ignores Them | Ignores Them |
 | Move Result | Sends It to the Player | Redraws the Maze | Records the Action |
-| Game Over | Sends It to the Player | Shows the End | Saves the Final Score and Closes the Record |
+| Game Over | Sends It to the Player | Shows the End | Closes the Record |
 
 Every observer gets the same broadcasts, and the server passes them on to the player. A broadcast therefore holds only what the player is allowed to know.
 
