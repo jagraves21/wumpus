@@ -27,7 +27,7 @@ This document uses the same [programming terms](base-game.md#overview) as the ba
 | `arrows` | The Number of Arrows the Player Starts With | Yes |
 | `start` | The Starting Cell and Direction | Yes |
 | `hidden` | The Amounts the Player Is Not Told | No |
-| `points` | The Points for Each Action and Event | No |
+| `points` | The Points for Each Action and Event | Yes |
 | `maze` | How to Make the Maze | Yes |
 | `actions` | Every Action the Player Took | Only in a Saved Game |
 
@@ -51,7 +51,7 @@ The list can hold `"blocked"`, `"pits"`, `"treasures"`, and `"wumpuses"`. If it 
 
 ### Points
 
-| Name | Action or Event | Default |
+| Name | Action or Event | Amount in the Manual |
 | --- | --- | --- |
 | `grab` | Grab | 0 |
 | `shoot` | Shoot | −10 |
@@ -66,7 +66,7 @@ The list can hold `"blocked"`, `"pits"`, `"treasures"`, and `"wumpuses"`. If it 
 | `killedByWumpus` | Player Is Killed by a Wumpus or a Turned Supmuw | −1000 |
 | `fallIntoPit` | Player Falls into a Pit | −1000 |
 
-Each amount is a whole number. Any that are left out use the default. A saved game always lists all twelve, so that an old replay still has the same score if the defaults ever change.
+All twelve are required, and each amount is a whole number. Nothing is assumed for one that is missing, so the file is refused. This way, a file always gives the same score, even if the amounts in the manual change.
 
 ## The Maze
 
@@ -182,7 +182,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
 - The Hash Does Not Match
 
-**Proposal:** a field with an unknown name is also a mistake, so that a typing error such as `"arows"` or `"trunLeft"` is caught.
+**Proposal:** a field with an unknown name is also a mistake, so that a typing error such as `"hiden"` is caught.
 
 ## Full Examples
 
@@ -195,7 +195,20 @@ A file with a mistake is refused, with a message that says what is wrong and whe
   "arrows": 2,
   "start": { "column": 0, "row": 0, "facing": "north" },
   "hidden": ["pits"],
-  "points": { "shoot": -20 },
+  "points": {
+    "grab": 0,
+    "shoot": -20,
+    "turnLeft": 0,
+    "turnRight": 0,
+    "move": -1,
+    "leave": 0,
+    "treasure": 1000,
+    "food": 100,
+    "killWumpus": 500,
+    "killSupmuw": -500,
+    "killedByWumpus": -1000,
+    "fallIntoPit": -1000
+  },
   "maze": {
     "type": "designed",
     "width": 4,
@@ -222,6 +235,20 @@ This file was written by hand, so it has no hash.
   "arrows": 3,
   "start": { "column": 0, "row": 0, "facing": "north" },
   "hidden": ["pits"],
+  "points": {
+    "grab": 0,
+    "shoot": -10,
+    "turnLeft": 0,
+    "turnRight": 0,
+    "move": -1,
+    "leave": 0,
+    "treasure": 1000,
+    "food": 100,
+    "killWumpus": 500,
+    "killSupmuw": -500,
+    "killedByWumpus": -1000,
+    "fallIntoPit": -1000
+  },
   "maze": {
     "type": "random",
     "width": 8,

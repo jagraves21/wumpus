@@ -171,7 +171,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Settings that can never work are refused right away with a reason. |
 | 2026-12-27 | Superseded (every game file says which way the player faces): by default, the player faces north at the start. |
 | 2026-12-27 | The smallest maze is 4 by 4, and the largest is 20 by 20. |
-| 2026-12-27 | Superseded in part (the file is now JSON): a hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
+| 2026-12-27 | Superseded in part (the file is now JSON, and the points and the start are required): a hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
 | 2026-12-27 | A hand-designed level does not have to be winnable, and it does not have to have a Wumpus or a treasure, so the player might win just by leaving. The designer gets a warning in these cases. Every other rule still applies, such as a pit and a treasure never sharing a cell. |
 | 2026-12-27 | Superseded in part (a game file can hide any count from the player): for a hand-designed level, the player is told the exact number of each thing except Supmuws. |
 | 2026-12-27 | Superseded in part (every kind of game file can have a hash, and a saved designed game holds the rows of the maze): a saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
@@ -189,7 +189,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | An amount is a single number. 0 means none, more than 0 and less than 1 is a chance, and a whole number of 1 or larger is a count. Anything else is an error. |
 | 2026-12-28 | A game file can list amounts that are hidden from the player, for harder games. The start broadcast then sends `?` for them. |
 | 2026-12-28 | For a designed maze, the initializer counts what is in it for the start broadcast. The counts are not in the file. |
-| 2026-12-28 | A saved game is a game file plus a list of the player's actions. It always lists all the points. |
+| 2026-12-28 | A saved game is a game file plus a list of the player's actions. |
+| 2026-12-28 | Every game file lists all of the points. None can be missing, and no default is ever assumed. |
 | 2026-12-28 | Any game file can have a hash of the maze. The level editor and the recorder add it, and it is optional in a file written by hand. A file whose hash does not match is refused. |
 
 ## Open

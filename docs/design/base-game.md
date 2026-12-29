@@ -279,7 +279,7 @@ How each broadcast is sent to the player is decided in the [messages](messages.m
 
 ### Example
 
-The player starts at column 0, row 0, facing north. The only pit is at column 1, row 1. The amounts are the defaults.
+The player starts at column 0, row 0, facing north. The only pit is at column 1, row 1. The points are the usual amounts.
 
 | Step | What the Game Does | What It Broadcasts |
 | --- | --- | --- |
@@ -290,7 +290,7 @@ The player starts at column 0, row 0, facing north. The only pit is at column 1,
 
 ## Scoring
 
-The score is the total of the points for every action and every event. Each game can set its own amounts. These are the defaults, and they match the [manual](../manual.md#glory).
+The score is the total of the points for every action and every event. Every [game file](game-files.md#points) lists its own amounts, and the game never assumes one that is missing. These are the usual amounts, and they match the [manual](../manual.md#glory).
 
 | Action | Points |
 | --- | --- |
@@ -310,7 +310,7 @@ The score is the total of the points for every action and every event. Each game
 | Player Is Killed by a Wumpus or a Turned Supmuw | −1000 |
 | Player Falls into a Pit | −1000 |
 
-- **Actions and Events Add Up:** an event counts on top of the cost of the action that caused it. By default, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
+- **Actions and Events Add Up:** an event counts on top of the cost of the action that caused it. With the usual amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 - **One Cost for Each Action:** the cost of an action does not depend on what happens. Shooting a wall costs the same as shooting a Wumpus.
 - **Killing a Supmuw:** the penalty is the same in both states. The player never earns the points for killing a Wumpus this way.
 - **Showing the Score:** the game broadcasts the score so far with every move result, and the server sends it to the client. The client decides whether to show the score.
