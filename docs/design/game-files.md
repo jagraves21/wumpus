@@ -91,12 +91,14 @@ A designed maze also has `rows`, which is a picture of the maze. It has one line
 
 ```json
 "rows": [
-  ".   .   T   .",
-  ".   #   .   WT",
-  ".   P   S   .",
-  ".   .   .   ."
+  "..T.",
+  ".#.t",
+  ".PS.",
+  "...."
 ]
 ```
+
+Each cell is a single character, with nothing between them:
 
 | Symbol | What Is in the Cell |
 | --- | --- |
@@ -106,10 +108,19 @@ A designed maze also has `rows`, which is a picture of the maze. It has one line
 | `S` | A Supmuw |
 | `P` | A Pit |
 | `T` | A Treasure |
+| `s` | A Wumpus and a Supmuw |
+| `p` | A Wumpus and a Pit |
+| `t` | A Wumpus and a Treasure |
+| `H` | A Supmuw and a Pit |
+| `G` | A Supmuw and a Treasure |
+| `h` | A Wumpus, a Supmuw, and a Pit |
+| `g` | A Wumpus, a Supmuw, and a Treasure |
 
-Cells are separated by one or more spaces. Letters are combined when things share a cell, so `WT` is a Wumpus guarding a treasure. The starting cell is a plain `.`, because `start` says where it is.
+These are all the combinations that the [rules for sharing a cell](base-game.md#sharing-a-cell) allow. A lowercase letter always means the same as its uppercase letter, plus a Wumpus.
 
-The number of rows must match `height`, and the number of cells in each row must match `width`.
+The starting cell is a plain `.`, because `start` says where it is.
+
+The number of rows must match `height`, and the number of characters in each row must match `width`.
 
 ### Random Mazes
 
@@ -149,11 +160,9 @@ The hash is a check that a file still gives the same maze. Every game file must 
 
 A person cannot work out a hash by hand, so a program fills it in. The recorder does this for saved games. For the others, a person uses the level editor or the hash tool, which is a small program that reads a game file, makes the maze, and writes the hash into the file.
 
-It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hexadecimal digits. The text has the same symbols as `rows`, and the same maze must always give the same text:
+It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hexadecimal digits. The text is the same as `rows`, with these rules:
 
 - North is at the top.
-- There is exactly one space between cells, and none at the start or end of a row.
-- Letters that share a cell are always in the order `W`, `S`, `P`, and `T`.
 - Every row, including the last, ends with a single newline character (`\n`).
 - The text is encoded as UTF-8.
 
@@ -220,12 +229,12 @@ A file with a mistake is refused, with a message that says what is wrong and whe
     "width": 4,
     "height": 4,
     "rows": [
-      ".   .   T   .",
-      ".   #   .   WT",
-      ".   P   S   .",
-      ".   .   .   ."
+      "..T.",
+      ".#.t",
+      ".PS.",
+      "...."
     ],
-    "hash": "134d72c3cb5f27cf55403cf696b2a9e92c92c21387b34633f1a03aba99442d55"
+    "hash": "7a7624f8bc16c9f93227b83e19ce3f2db2b2dc89ae7f29ffcfbf8e587b39858b"
   }
 }
 ```
