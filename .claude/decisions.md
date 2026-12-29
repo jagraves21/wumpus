@@ -197,6 +197,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | In a designed maze, each cell is a single character, with no spaces between them. Every allowed combination of things has its own character. An uppercase letter means that there is a Wumpus in the cell, and a lowercase letter means that there is not. |
 | 2026-12-28 | Only a program writes the file for a random game, because a person cannot easily make the maze from the seed to get its hash. |
 | 2026-12-28 | A field with an unknown name in a game file is an error, so that typing errors are caught. |
+| 2026-12-28 | The documents do not mention changes to the rules. If there are ever variants with different rules, that is decided when it comes up. |
 
 ## Open
 

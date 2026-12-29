@@ -174,8 +174,6 @@ If the hash is missing or does not match, the file is refused with a message tha
 - **Random:** somebody has changed the settings, or the initializer has changed since the file was written, so the file now gives a different maze. If the initializer has changed, a saved game can no longer be replayed.
 - **Designed:** somebody has changed the rows. They can use the level editor or the hash tool to accept the change.
 
-The hash does not notice a change to the rules of the game. The [final score](#saved-games) of a saved game is a check for that.
-
 ## Saved Games
 
 A saved game is a complete game file with two more fields, `actions` and `finalScore`. If a file has one of them, the other is required too.
@@ -194,7 +192,7 @@ The actions are `"grab"`, `"shoot"`, `"turnLeft"`, `"turnRight"`, `"move"`, and 
 "finalScore": -1002
 ```
 
-If the replay ends with a different score, the person is told that the game did not play out as it did the first time, which usually means that a rule has changed. A rule can also change without changing the score, so this catches most changes, but not all of them.
+If the replay ends with a different score, the person is told that the game did not play out as it did the first time.
 
 Without `actions` and `finalScore`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
 

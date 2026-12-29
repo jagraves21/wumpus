@@ -50,7 +50,7 @@ The recorder is part of the server. It observes a game and writes a [saved game]
 
 A replay is a real game. The same initializer makes the same maze again, and the replay player takes the place of the client and makes the recorded actions. The base game has no randomness, so everything else, such as the senses and the score, comes out the same as before. The GUI draws a replay like any other game.
 
-A saved game also holds a [hash](design/game-files.md#the-hash) of the starting maze. If the random initializer changes and the same seed gives a different maze, the hash no longer matches, and the person is told that the game can no longer be replayed. At the end of a replay, the score is compared with the saved final score, which shows most changes to the rules.
+A saved game also holds a [hash](design/game-files.md#the-hash) of the starting maze. If the random initializer changes and the same seed gives a different maze, the hash no longer matches, and the person is told that the game can no longer be replayed. At the end of a replay, the score is compared with the saved final score as a sanity check.
 
 **Proposal:** only a finished game can be replayed, because a replay shows the true maze.
 
