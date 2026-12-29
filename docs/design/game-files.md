@@ -199,7 +199,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
 - The Hash Is Missing or Does Not Match
 
-**Proposal:** a field with an unknown name is also a mistake, so that a typing error such as `"hiden"` is caught.
+A field with an unknown name is also a mistake, so that a typing error such as `"hiden"` is caught.
 
 ## Full Examples
 

@@ -196,6 +196,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | The chance or count of Supmuws is sent to the player like any other amount. Most games will probably put it in `hidden`, so that the player gets a `?`, which fits the Supmuw's secret nature. |
 | 2026-12-28 | In a designed maze, each cell is a single character, with no spaces between them. Every allowed combination of things has its own character. An uppercase letter means that there is a Wumpus in the cell, and a lowercase letter means that there is not. |
 | 2026-12-28 | Only a program writes the file for a random game, because a person cannot easily make the maze from the seed to get its hash. |
+| 2026-12-28 | A field with an unknown name in a game file is an error, so that typing errors are caught. |
 
 ## Open
 
@@ -227,7 +228,6 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
 | In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
 | What seeds are allowed? | Whole numbers from 0 to 281,474,976,710,655, because Java's `Random` uses only 48 bits. |
-| Is a field with an unknown name in a game file an error? | Yes, so that typing errors are caught. |
 
 ## Later
 
