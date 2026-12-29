@@ -89,7 +89,7 @@ The GUI is its own package. It draws mazes and reports clicks, and it does nothi
 
 The level editor is a program for making [hand-designed levels](design/initializers.md#the-hand-designed-initializer) on screen. It draws the maze with the same GUI package that the server uses.
 
-It saves the same [game file](design/game-files.md) that a person can write in a text editor, so a level can be made either way. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
+It saves the same [game file](design/game-files.md) that a person can write in a text editor, so a level can be made either way. It fills in the hash itself, which a person writing by hand needs a small tool for. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
 
 ### Messages
 

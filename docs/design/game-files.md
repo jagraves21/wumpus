@@ -8,8 +8,8 @@ A game file holds everything needed to set up one game. There are three kinds, a
 
 | Kind | What Makes It Different | Who Writes It |
 | --- | --- | --- |
-| Designed Game | It holds the rows of the maze. | A Person in a Text Editor, or the [Level Editor](level-editor.md) |
-| Random Game | It holds a seed and an amount for each kind of thing. | A Person or a Program |
+| Designed Game | It holds the rows of the maze. | The [Level Editor](level-editor.md), or a Person in a Text Editor with the Hash Tool |
+| Random Game | It holds a seed and an amount for each kind of thing. | A Person or a Program, with the Hash Tool |
 | Saved Game | It is either of the other two, plus the player's actions. | The [Recorder](../design.md#saved-games-and-replays) |
 
 The [initializers](initializers.md) read a game file and make the maze from it. A replay reads a saved game, makes the same maze, and repeats the actions.
@@ -81,7 +81,7 @@ Every maze has these fields:
 | `type` | `"designed"` or `"random"` | Yes |
 | `width` | The Number of Columns, from 4 to 20 | Yes |
 | `height` | The Number of Rows, from 4 to 20 | Yes |
-| `hash` | The [Hash](#the-hash) of the Maze, or `""` If It Is Not Known | Yes |
+| `hash` | The [Hash](#the-hash) of the Maze | Yes |
 
 The type decides which initializer makes the maze, and which other fields there are.
 
@@ -145,7 +145,9 @@ A chance is written with every digit it needs and is never rounded, so it is exa
 
 ## The Hash
 
-The hash is a check that a file still gives the same maze. The level editor and the recorder always fill it in. A person who writes a file by hand cannot work it out, so they can write `""` instead, and the maze is then not checked.
+The hash is a check that a file still gives the same maze. Every game file must have one, and it can never be empty.
+
+A person cannot work out a hash by hand, so a program fills it in. The recorder does this for saved games. For the others, a person uses the level editor or the hash tool, which is a small program that reads a game file, makes the maze, and writes the hash into the file.
 
 It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hexadecimal digits. The text has the same symbols as `rows`, and the same maze must always give the same text:
 
@@ -155,10 +157,10 @@ It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hex
 - Every row, including the last, ends with a single newline character (`\n`).
 - The text is encoded as UTF-8.
 
-If the hash is not `""` and it does not match, the file is refused with a message that says why:
+If the hash is missing or does not match, the file is refused with a message that says why:
 
-- **Random:** the initializer has changed since the file was written, and the seed now gives a different maze. A saved game can then no longer be replayed.
-- **Designed:** somebody has changed the rows. They can change the hash to `""` to accept the change.
+- **Random:** somebody has changed the settings, or the initializer has changed since the file was written, so the file now gives a different maze. If the initializer has changed, a saved game can no longer be replayed.
+- **Designed:** somebody has changed the rows. They can use the level editor or the hash tool to accept the change.
 
 The hash does not notice a change to the rules of the game. If a rule changes and the maze does not, an old replay can play out differently without a warning.
 
@@ -184,7 +186,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The Rows Do Not Match the Width and Height
 - The Starting Cell Is Outside the Maze or Is Not Empty
 - The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
-- The Hash Does Not Match
+- The Hash Is Missing or Does Not Match
 
 **Proposal:** a field with an unknown name is also a mistake, so that a typing error such as `"hiden"` is caught.
 
@@ -230,7 +232,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 
 ### A Random Game
 
-This file was written by hand, so its hash is empty.
+The hash is made up for this example, because it depends on the initializer's code.
 
 ```json
 {
@@ -263,14 +265,14 @@ This file was written by hand, so its hash is empty.
     "treasures": 5,
     "wumpuses": 2,
     "supmuws": 1,
-    "hash": ""
+    "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46"
   }
 }
 ```
 
 ### A Saved Game
 
-This is a game played from the random file above. The hash is made up for the example.
+This is a game played from the random file above, so it has the same made-up hash.
 
 ```json
 {

@@ -92,7 +92,7 @@ The player can always walk back to the starting cell the way they came, so the c
 
 ## The Hand-Designed Initializer
 
-The maze is drawn in the [game file](game-files.md#designed-mazes), which a person can write in a text editor or make in the [level editor](level-editor.md). The file also holds the rest of the game: the game mode, the arrows, the starting cell and direction, and the points.
+The maze is drawn in the [game file](game-files.md#designed-mazes), which a person can make in the [level editor](level-editor.md), or write in a text editor and finish with the [hash tool](game-files.md#the-hash). The file also holds the rest of the game: the game mode, the arrows, the starting cell and direction, and the points.
 
 The initializer reads the rows, checks them, and counts what is in the maze for the [game info](#game-info).
 
