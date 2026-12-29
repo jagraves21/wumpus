@@ -9,7 +9,7 @@ A game file holds everything needed to set up one game. There are three kinds, a
 | Kind | What Makes It Different | Who Writes It |
 | --- | --- | --- |
 | Designed Game | It holds the rows of the maze. | The [Level Editor](level-editor.md), or a Person in a Text Editor with the Hash Tool |
-| Random Game | It holds a seed and an amount for each kind of thing. | A Person or a Program, with the Hash Tool |
+| Random Game | It holds a seed and an amount for each kind of thing. | Only a Program |
 | Saved Game | It is either of the other two, plus the player's actions. | The [Recorder](../design.md#saved-games-and-replays) |
 
 The [initializers](initializers.md) read a game file and make the maze from it. A replay reads a saved game, makes the same maze, and repeats the actions.
@@ -158,7 +158,9 @@ A chance is written with every digit it needs and is never rounded, so it is exa
 
 The hash is a check that a file still gives the same maze. Every game file must have one, and it can never be empty.
 
-A person cannot work out a hash by hand, so a program fills it in. The recorder does this for saved games. For the others, a person uses the level editor or the hash tool, which is a small program that reads a game file, makes the maze, and writes the hash into the file.
+- **Designed Games:** the level editor fills in the hash. A person who writes the file in a text editor uses the hash tool, which is a small program that reads the rows and writes their hash into the file.
+- **Random Games:** only a program writes these files, because the maze must be made from the seed before it can be hashed, and a person cannot easily do that.
+- **Saved Games:** the recorder fills in the hash.
 
 It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hexadecimal digits. The text is the same as `rows`, with these rules:
 

@@ -191,10 +191,11 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | For a designed maze, the initializer counts what is in it for the start broadcast. The counts are not in the file. |
 | 2026-12-28 | A saved game is a game file plus a list of the player's actions. |
 | 2026-12-28 | Every game file lists all of the points. None can be missing, and no default is ever assumed. |
-| 2026-12-28 | Every game file has a hash of the maze. It can never be empty, so a person who writes a file by hand must use the level editor or a small tool to fill it in. The recorder fills it in for saved games. A file whose hash is missing or does not match is refused. |
+| 2026-12-28 | Every game file has a hash of the maze. It can never be empty, so a person who writes a designed game by hand must use the level editor or a small tool to fill it in. The recorder fills it in for saved games. A file whose hash is missing or does not match is refused. |
 | 2026-12-28 | Every field in a game file is required except `actions`, which only a saved game has. If nothing is hidden, `hidden` is an empty list. |
 | 2026-12-28 | The chance or count of Supmuws is sent to the player like any other amount. Most games will probably put it in `hidden`, so that the player gets a `?`, which fits the Supmuw's secret nature. |
 | 2026-12-28 | In a designed maze, each cell is a single character, with no spaces between them. Every allowed combination of things has its own character. An uppercase letter means that there is a Wumpus in the cell, and a lowercase letter means that there is not. |
+| 2026-12-28 | Only a program writes the file for a random game, because a person cannot easily make the maze from the seed to get its hash. |
 
 ## Open
 
