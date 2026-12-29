@@ -107,29 +107,35 @@ The level file holds the whole game: the game mode, the arrows, the points, and 
 
 ### The Level File
 
-A level is a plain text file. A person can write it in any text editor, or make it in the [level editor](level-editor.md). The settings come first, then a blank line, and then a picture of the maze with north at the top.
+A level is a JSON file. A person can write it in any text editor, or make it in the [level editor](level-editor.md). The maze is a picture with one line of text for each row, and north is at the top.
 
-```text
-Name: The First Cave
-Mode: Claim the Treasure!
-Arrows: 2
-
-.   .   T   .   .
-.   #   .   WT  .
-.   .   S   .   P
-.   P   .   .   .
-@   .   .   .   .
+```json
+{
+  "name": "The First Cave",
+  "mode": "Claim the Treasure!",
+  "arrows": 2,
+  "facing": "north",
+  "points": { "shoot": -20 },
+  "maze": [
+    ".   .   T   .   .",
+    ".   #   .   WT  .",
+    ".   .   S   .   P",
+    ".   P   .   .   .",
+    "@   .   .   .   ."
+  ]
+}
 ```
 
-| Setting | Required | If It Is Left Out |
-| --- | --- | --- |
-| Mode | Yes | The level is refused. |
-| Arrows | Yes | The level is refused. |
-| Name | No | The level has no name. |
-| Facing | No | The player faces north. |
-| Points | No | The default points are used. |
+| Setting | What It Holds | Required | If It Is Left Out |
+| --- | --- | --- | --- |
+| `mode` | The Game Mode | Yes | The level is refused. |
+| `arrows` | The Number of Arrows | Yes | The level is refused. |
+| `maze` | The Rows of the Maze | Yes | The level is refused. |
+| `name` | The Name of the Level | No | The level has no name. |
+| `facing` | The Starting Direction | No | The player faces north. |
+| `points` | The Points That Differ from the Defaults | No | The default points are used. |
 
-**Proposal:** each amount of points has its own line, such as `Points for Shoot: -20`. Any that are left out use the defaults.
+**Proposal:** `points` uses these names: `grab`, `shoot`, `turnLeft`, `turnRight`, `move`, and `leave` for the actions, and `treasure`, `food`, `killWumpus`, `killSupmuw`, `killedByWumpus`, and `fallIntoPit` for the events. Any that are left out use the defaults.
 
 | Symbol | What Is in the Cell |
 | --- | --- |
@@ -180,7 +186,7 @@ The game info never holds the seed, or a chance or a count for Supmuws. The poin
 
 ## The Maze as Text
 
-A maze can be written out as text, in the same format as the picture in a level file. A saved game holds a SHA-256 hash of this text for a random maze, to check that a replay has built the same one.
+A maze can be written out as text, in the same format as the rows of `maze` in a level file. A saved game holds a SHA-256 hash of this text for a random maze, to check that a replay has built the same one.
 
 The same maze must always give the same text, so there is exactly one space between cells, letters that share a cell are always in the order `W`, `S`, `P`, and `T`, and every row ends with a single newline character. The text is encoded as UTF-8.
 

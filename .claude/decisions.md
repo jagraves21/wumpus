@@ -171,7 +171,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Settings that can never work are refused right away with a reason. |
 | 2026-12-27 | By default, the player faces north at the start. |
 | 2026-12-27 | The smallest maze is 4 by 4, and the largest is 20 by 20. |
-| 2026-12-27 | A hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
+| 2026-12-27 | Superseded in part (the file is now JSON): a hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
 | 2026-12-27 | A hand-designed level does not have to be winnable, and it does not have to have a Wumpus or a treasure, so the player might win just by leaving. The designer gets a warning in these cases. Every other rule still applies, such as a pit and a treasure never sharing a cell. |
 | 2026-12-27 | For a hand-designed level, the player is told the exact number of each thing except Supmuws. |
 | 2026-12-27 | A saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
@@ -182,6 +182,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | The game targets Java 16, which is the version the owner uses. |
 | 2026-12-28 | A chance is a `double` from 0 to 1, including both ends, and a thing is placed if `random.nextDouble() < chance`. `Math.random()` is not used, because it cannot be given a seed. |
 | 2026-12-28 | A chance is saved in full and never rounded, so that it is exactly the same number when it is read back. |
+| 2026-12-28 | The file format for hand-designed levels is JSON. |
 
 ## Open
 
@@ -212,7 +213,7 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
 | In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
-| How are points written in a level file? | Each amount has its own line, such as `Points for Shoot: -20`. |
+| What are the names of the points in a level file? | They are the ones listed in the [initializers document](../docs/design/initializers.md#the-level-file). |
 
 ## Later
 
@@ -225,6 +226,7 @@ These wait until the rules are settled.
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
+| How is JSON read and written, and where are the library jars kept? | Use Jackson 2, because Java 16 has no JSON reader and Jackson 3 needs Java 17. The owner wants the jars kept in the repository, so that the internet is not needed. The details will be revisited later. |
 | Which GUI library and build tool are used? | Nothing is proposed yet. |
 | How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |
