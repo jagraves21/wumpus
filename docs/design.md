@@ -4,7 +4,7 @@
 
 This document is for developers. The rules of the game are in the [game manual](manual.md).
 
-The game is written in Java, but clients can be written in other languages. Each component below is planned in detail, in its own file in the [design folder](design/), before any code is written.
+The game is written in Java 16, so it cannot use features from later versions. Clients can be written in other languages. Each component below is planned in detail, in its own file in the [design folder](design/), before any code is written.
 
 ## Components
 

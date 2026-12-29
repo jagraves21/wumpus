@@ -179,6 +179,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | The manual stays as it is. It still says that there is always a way to complete the quest, even though a hand-designed level can be impossible to win. |
 | 2026-12-28 | There is a level editor with a GUI. It is its own part of the project, reuses the GUI package that the server uses, and saves the same level file that a person can write by hand. It uses the initializer's checks to warn the designer. |
 | 2026-12-28 | The GUI is its own package. It draws mazes and reports clicks, and it does nothing else. |
+| 2026-12-28 | The game targets Java 16, which is the version the owner uses. |
+| 2026-12-28 | A chance is a `double` from 0 to 1, including both ends, and a thing is placed if `random.nextDouble() < chance`. `Math.random()` is not used, because it cannot be given a seed. |
+| 2026-12-28 | A chance is saved in full and never rounded, so that it is exactly the same number when it is read back. |
 
 ## Open
 
@@ -208,7 +211,7 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
-| How exactly does the random initializer roll? | A chance is a whole percent from 0 to 100. Cells are visited one row at a time, from south to north, and from west to east within a row. |
+| In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
 | How are points written in a level file? | Each amount has its own line, such as `Points for Shoot: -20`. |
 
 ## Later
@@ -222,6 +225,6 @@ These wait until the rules are settled.
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
-| Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
+| Which GUI library and build tool are used? | Nothing is proposed yet. |
 | How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |

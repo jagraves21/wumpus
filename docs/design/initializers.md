@@ -43,7 +43,9 @@ These apply to both initializers. A maze that breaks one is never handed to the 
 | Blocked Cells, Pits, Treasures, Wumpuses, and Supmuws | A Chance or a Count for Each | Yes |
 | Points | An Amount for Each Action and Event | No, the Defaults Are Used |
 
-Each kind of thing has one amount, which is either a chance or a count, and never both. Different kinds can use different ones. For example, a maze can have a 20% chance of a pit in each cell and exactly 5 Wumpuses.
+Each kind of thing has one amount, which is either a chance or a count, and never both. Different kinds can use different ones. For example, a maze can have a 0.2 chance of a pit in each cell and exactly 5 Wumpuses.
+
+A chance is a `double` from 0 to 1. A chance of 0 never happens, and a chance of 1 always happens.
 
 The player starts in the southwest corner, facing north.
 
@@ -63,9 +65,9 @@ Settings that can never work are refused right away, with a reason. Examples are
 4. If it is not, or if there was no room for everything, throw it away and go back to step 2 with the same generator.
 5. After 1,000 failed mazes, stop with an error that says the settings do not work.
 
-A cell is allowed to hold a thing if that would not break a [rule](#rules-for-every-maze). When a kind of thing has a chance, each allowed cell gets its own roll. When it has a count, that many allowed cells are picked at random.
+A cell is allowed to hold a thing if that would not break a [rule](#rules-for-every-maze). When a kind of thing has a chance, each allowed cell gets its own roll, and the thing is placed if `random.nextDouble() < chance`. When it has a count, that many allowed cells are picked at random.
 
-**Proposal:** a chance is a whole percent from 0 to 100. Cells are visited one row at a time, from south to north, and from west to east within a row.
+**Proposal:** cells are visited one row at a time, from south to north, and from west to east within a row.
 
 ### The Same Seed Gives the Same Maze
 
@@ -73,6 +75,7 @@ The same settings and seed must give the same maze on any computer and in any ve
 
 - Every random choice comes from the one generator, including the choices for mazes that are thrown away.
 - The generator is `java.util.Random`, because its documentation specifies the exact algorithm.
+- A chance is saved with every digit it needs and is never rounded, so it is exactly the same number when it is read back. `Double.toString` and `Double.parseDouble` do this. A client can round a chance to show it to a person, such as 0.2 as 20%.
 - The order in which cells are visited is always the same. It never depends on something with no fixed order, such as a `HashSet`.
 
 Any change to how a maze is filled or checked can change which maze a seed gives, and old replays of random mazes then stop working.
@@ -163,10 +166,10 @@ The game info is what the player is told about the setup. The initializer create
 | Maze Size | 8 Wide, 6 High |
 | Starting Cell and Direction | Column 0, Row 0, Facing North |
 | Arrows | 3 |
-| Pits | 20% Chance in Each Cell |
+| Pits | 0.2 Chance in Each Cell |
 | Treasures | Exactly 5 |
 | Wumpuses | Exactly 2 |
-| Blocked Cells | 10% Chance in Each Cell |
+| Blocked Cells | 0.1 Chance in Each Cell |
 | Points | Every Action and Event, with Its Amount |
 
 Each amount is marked as either a chance or a count, whichever the initializer was given. For a hand-designed level, every amount is a count. This is mostly for AI players, which can use it in their calculations, but human players may want to see it too.
