@@ -119,7 +119,8 @@ The game info is what the player is told about the setup. The initializer create
 | Arrows | 3 |
 | Pits | `0.2`, Which Is a Chance for Each Cell |
 | Treasures | `5`, Which Is a Count |
-| Wumpuses | `"?"`, Because the Game File Hides It |
+| Wumpuses | `2`, Which Is a Count |
+| Supmuws | `"?"`, Because the Game File Hides It |
 | Blocked Cells | `0.1`, Which Is a Chance for Each Cell |
 | Points | Every Action and Event, with Its Amount |
 
@@ -127,7 +128,9 @@ Each amount is a single number, which is a chance or a count by the [same rule](
 
 A game file can [hide](game-files.md#hidden) any of these amounts. The player is then told `"?"` instead.
 
-The game info never holds the seed or anything about how many Supmuws there are. The points still include the ones for food and for killing a Supmuw, as the manual does.
+Most games will probably hide the Supmuws, to keep them a secret. The points still include the ones for food and for killing a Supmuw, as the manual does.
+
+The game info never holds the seed.
 
 **Proposal:** the player is told that a chance is the chance before unwinnable mazes are thrown away, because throwing mazes away shifts the real odds slightly.
 

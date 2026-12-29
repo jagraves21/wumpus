@@ -22,14 +22,16 @@ This document uses the same [programming terms](base-game.md#overview) as the ba
 
 | Field | What It Holds | Required |
 | --- | --- | --- |
-| `name` | The Name of the Game | No |
+| `name` | The Name of the Game | Yes |
 | `mode` | `"Slay the Beasts!"` or `"Claim the Treasure!"` | Yes |
 | `arrows` | The Number of Arrows the Player Starts With | Yes |
 | `start` | The Starting Cell and Direction | Yes |
-| `hidden` | The Amounts the Player Is Not Told | No |
+| `hidden` | The Amounts the Player Is Not Told | Yes |
 | `points` | The Points for Each Action and Event | Yes |
 | `maze` | How to Make the Maze | Yes |
 | `actions` | Every Action the Player Took | Only in a Saved Game |
+
+Nothing is ever assumed for a missing field. If a required field is missing, the file is refused.
 
 ### Start
 
@@ -42,12 +44,14 @@ All three parts are required. The starting cell can be any cell in the maze. Col
 ### Hidden
 
 ```json
-"hidden": ["pits", "wumpuses"]
+"hidden": ["pits", "supmuws"]
 ```
 
 The start broadcast normally tells the player the chance or count of each kind of thing. For anything listed here, it sends `"?"` instead, which makes for a harder game. The player knows that there may be some, but not how many or how likely they are.
 
-The list can hold `"blocked"`, `"pits"`, `"treasures"`, and `"wumpuses"`. If it is left out, nothing is hidden. Supmuws are never in this list, because the player is never told anything about their number, not even a `"?"`.
+The list can hold `"blocked"`, `"pits"`, `"treasures"`, `"wumpuses"`, and `"supmuws"`. If nothing is hidden, it is an empty list, `[]`.
+
+Most games will probably hide the Supmuws, because the [manual](../manual.md#the-supmuw) keeps them mostly a secret. The player then sees a `"?"` for them.
 
 ### Points
 
@@ -66,7 +70,7 @@ The list can hold `"blocked"`, `"pits"`, `"treasures"`, and `"wumpuses"`. If it 
 | `killedByWumpus` | Player Is Killed by a Wumpus or a Turned Supmuw | −1000 |
 | `fallIntoPit` | Player Falls into a Pit | −1000 |
 
-All twelve are required, and each amount is a whole number. Nothing is assumed for one that is missing, so the file is refused. This way, a file always gives the same score, even if the amounts in the manual change.
+All twelve are required, and each amount is a whole number. This way, a file always gives the same score, even if the amounts in the manual change.
 
 ## The Maze
 
@@ -77,7 +81,7 @@ Every maze has these fields:
 | `type` | `"designed"` or `"random"` | Yes |
 | `width` | The Number of Columns, from 4 to 20 | Yes |
 | `height` | The Number of Rows, from 4 to 20 | Yes |
-| `hash` | The [Hash](#the-hash) of the Maze | No |
+| `hash` | The [Hash](#the-hash) of the Maze, or `""` If It Is Not Known | Yes |
 
 The type decides which initializer makes the maze, and which other fields there are.
 
@@ -141,7 +145,7 @@ A chance is written with every digit it needs and is never rounded, so it is exa
 
 ## The Hash
 
-The hash is a check that a file still gives the same maze. The level editor and the recorder always add it. It is optional, because a person who writes a file by hand cannot work it out.
+The hash is a check that a file still gives the same maze. The level editor and the recorder always fill it in. A person who writes a file by hand cannot work it out, so they can write `""` instead, and the maze is then not checked.
 
 It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hexadecimal digits. The text has the same symbols as `rows`, and the same maze must always give the same text:
 
@@ -151,10 +155,10 @@ It is the SHA-256 hash of the finished maze written as text, as 64 lowercase hex
 - Every row, including the last, ends with a single newline character (`\n`).
 - The text is encoded as UTF-8.
 
-If a file has a hash and it does not match, the file is refused with a message that says why:
+If the hash is not `""` and it does not match, the file is refused with a message that says why:
 
 - **Random:** the initializer has changed since the file was written, and the seed now gives a different maze. A saved game can then no longer be replayed.
-- **Designed:** somebody has changed the rows. They can delete the hash to accept the change.
+- **Designed:** somebody has changed the rows. They can change the hash to `""` to accept the change.
 
 The hash does not notice a change to the rules of the game. If a rule changes and the maze does not, an old replay can play out differently without a warning.
 
@@ -194,7 +198,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
   "mode": "Claim the Treasure!",
   "arrows": 2,
   "start": { "column": 0, "row": 0, "facing": "north" },
-  "hidden": ["pits"],
+  "hidden": ["pits", "supmuws"],
   "points": {
     "grab": 0,
     "shoot": -20,
@@ -226,7 +230,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 
 ### A Random Game
 
-This file was written by hand, so it has no hash.
+This file was written by hand, so its hash is empty.
 
 ```json
 {
@@ -234,7 +238,7 @@ This file was written by hand, so it has no hash.
   "mode": "Slay the Beasts!",
   "arrows": 3,
   "start": { "column": 0, "row": 0, "facing": "north" },
-  "hidden": ["pits"],
+  "hidden": ["pits", "supmuws"],
   "points": {
     "grab": 0,
     "shoot": -10,
@@ -258,7 +262,8 @@ This file was written by hand, so it has no hash.
     "pits": 0.2,
     "treasures": 5,
     "wumpuses": 2,
-    "supmuws": 1
+    "supmuws": 1,
+    "hash": ""
   }
 }
 ```
@@ -273,7 +278,7 @@ This is a game played from the random file above. The hash is made up for the ex
   "mode": "Slay the Beasts!",
   "arrows": 3,
   "start": { "column": 0, "row": 0, "facing": "north" },
-  "hidden": ["pits"],
+  "hidden": ["pits", "supmuws"],
   "points": {
     "grab": 0,
     "shoot": -10,

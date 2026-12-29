@@ -40,7 +40,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Superseded in part (any game can start in any chamber): the starting room is always empty and always in the bottom left of the maze. |
 | 2026-12-27 | Superseded in part (a hand-designed level does not have to be winnable): when a game has a fixed objective, such as killing the Wumpuses or finding the treasures, the maze must be winnable. Treasure cannot be walled off where it can't be reached. |
 | 2026-12-27 | Winnable does not mean solvable without risk: it may be impossible to work out safely where the treasure is. |
-| 2026-12-27 | Superseded in part (the player is told nothing about how many Supmuws there are): the player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
+| 2026-12-27 | Superseded in part (a game file can hide any chance or count from the player): the player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
 | 2026-12-27 | The player always knows their starting position and where it is in the maze. This holds even if a later decision allows starts other than the bottom left. |
 | 2026-12-27 | The maze can be any rectangle. It does not have to be square. |
 | 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
@@ -155,7 +155,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The result of an action holds the action, whether it succeeded (true or false), a text message, and the score so far. |
 | 2026-12-27 | The observers are the server, which sends every broadcast to the player, the GUI, which draws the maze, and the recorder. The GUI and the recorder get a read-only view of the true maze, and the player's side never does. |
 | 2026-12-27 | Superseded in part (a game file can hide any chance or count from the player): the initializer produces the maze and the game info. The game info tells the player the game mode, the maze size, the starting cell and direction, the number of arrows, all the point values, and the chance or count of each kind of thing, whichever was used. It is mostly for AI players. |
-| 2026-12-27 | The player is never told a chance or a count for Supmuws. |
+| 2026-12-27 | Superseded (it is sent like any other amount, and most games will probably hide it): the player is never told a chance or a count for Supmuws. |
 | 2026-12-27 | A replay is a real game. The replay player makes the recorded actions in the same maze, which works because nothing is random after the maze is made. |
 | 2026-12-27 | Superseded in part (the recorder saves what is needed to make the maze again, not the maze or the game info): the recorder and the replay player are separate. The recorder is in the server, and it saves the starting maze, the game info, the actions, the final score, and the version of the rules. |
 | 2026-12-27 | The player is told when a friendly Supmuw gives them food and when a hostile Supmuw kills them, but not why it was friendly or hostile. They have to work that out for themselves. |
@@ -173,7 +173,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The smallest maze is 4 by 4, and the largest is 20 by 20. |
 | 2026-12-27 | Superseded in part (the file is now JSON, and the points and the start are required): a hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
 | 2026-12-27 | A hand-designed level does not have to be winnable, and it does not have to have a Wumpus or a treasure, so the player might win just by leaving. The designer gets a warning in these cases. Every other rule still applies, such as a pit and a treasure never sharing a cell. |
-| 2026-12-27 | Superseded in part (a game file can hide any count from the player): for a hand-designed level, the player is told the exact number of each thing except Supmuws. |
+| 2026-12-27 | Superseded in part (a game file can hide any count from the player, and Supmuws are no longer an exception): for a hand-designed level, the player is told the exact number of each thing except Supmuws. |
 | 2026-12-27 | Superseded in part (every kind of game file can have a hash, and a saved designed game holds the rows of the maze): a saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
 | 2026-12-27 | Superseded (both were left out): a saved game also holds the final score and the version of the rules, to show when a rule has changed. |
 | 2026-12-28 | The manual stays as it is. It still says that there is always a way to complete the quest, even though a hand-designed level can be impossible to win. |
@@ -191,7 +191,9 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | For a designed maze, the initializer counts what is in it for the start broadcast. The counts are not in the file. |
 | 2026-12-28 | A saved game is a game file plus a list of the player's actions. |
 | 2026-12-28 | Every game file lists all of the points. None can be missing, and no default is ever assumed. |
-| 2026-12-28 | Any game file can have a hash of the maze. The level editor and the recorder add it, and it is optional in a file written by hand. A file whose hash does not match is refused. |
+| 2026-12-28 | Every game file has a hash of the maze. The level editor and the recorder fill it in, and it is empty in a file written by hand. A file whose hash does not match is refused. |
+| 2026-12-28 | Every field in a game file is required. If nothing is hidden, `hidden` is an empty list. |
+| 2026-12-28 | The chance or count of Supmuws is sent to the player like any other amount. Most games will probably put it in `hidden`, so that the player gets a `?`, which fits the Supmuw's secret nature. |
 
 ## Open
 

@@ -225,7 +225,7 @@ The game never waits for the player. It does nothing until it receives the next 
 
 #### Start
 
-The start broadcast tells the player everything they know before the first action. It has nothing about Supmuws except their point values: the player is never told a chance or a count for them.
+The start broadcast tells the player everything they know before the first action. An amount that the game file hides is sent as `"?"`. Most games will probably hide the Supmuws, to keep them a secret.
 
 #### Move Result
 
