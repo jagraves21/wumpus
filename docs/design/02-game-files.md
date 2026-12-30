@@ -1,7 +1,5 @@
 # Game Files
 
-> **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed.
-
 ## Overview
 
 A game file holds everything needed to set up one game. There are three kinds, and they share one JSON format:
