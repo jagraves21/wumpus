@@ -4,7 +4,7 @@
 
 ## Overview
 
-An initializer sets up a new game. It takes a [game file](game-files.md) and produces two things, which it hands to the [base game](base-game.md):
+An initializer sets up a new game. It takes a [game file](02-game-files.md) and produces two things, which it hands to the [base game](01-base-game.md):
 
 - The Maze, Ready to Play
 - The [Game Info](#game-info), Which Tells the Player How the Maze Was Made
@@ -18,7 +18,7 @@ There are two initializers:
 
 Both always produce the same maze from the same file. [Replays](../design.md#saved-games-and-replays) depend on this, because a saved random game holds the settings and the seed, but not the maze.
 
-This document uses the same [programming terms](base-game.md#overview) as the base game document, such as cell for chamber.
+This document uses the same [programming terms](01-base-game.md#overview) as the base game document, such as cell for chamber.
 
 ## Rules for Every Maze
 
@@ -34,7 +34,7 @@ These apply to both initializers. A maze that breaks one is never handed to the 
 
 ### Settings
 
-The settings are in the [game file](game-files.md#random-mazes). They are the game mode, the arrows, the starting cell and direction, the points, the width and height, the seed, and an amount for each kind of thing: blocked cells, pits, treasures, Wumpuses, and Supmuws.
+The settings are in the [game file](02-game-files.md#random-mazes). They are the game mode, the arrows, the starting cell and direction, the points, the width and height, the seed, and an amount for each kind of thing: blocked cells, pits, treasures, Wumpuses, and Supmuws.
 
 Each amount is either a chance or a count, and never both. Different kinds can use different ones. For example, a maze can have a 0.2 chance of a pit in each cell and exactly 5 Wumpuses.
 
@@ -64,7 +64,7 @@ The same settings and seed must give the same maze on any computer and in any ve
 
 - Every random choice comes from the one generator, including the choices for mazes that are thrown away.
 - The generator is `java.util.Random`, because its documentation specifies the exact algorithm.
-- A chance is [never rounded](game-files.md#amounts) when it is saved. A client can round it to show it to a person, such as 0.2 as 20%.
+- A chance is [never rounded](02-game-files.md#amounts) when it is saved. A client can round it to show it to a person, such as 0.2 as 20%.
 - The order in which cells are visited is always the same. It never depends on something with no fixed order, such as a `HashSet`.
 
 Any change to how a maze is filled or checked can change which maze a seed gives, and old replays of random mazes then stop working.
@@ -92,7 +92,7 @@ The player can always walk back to the starting cell the way they came, so the c
 
 ## The Hand-Designed Initializer
 
-The maze is drawn in the [game file](game-files.md#designed-mazes), which a person can make in the [level editor](level-editor.md), or write in a text editor and finish with the [hash tool](game-files.md#the-hash). The file also holds the rest of the game: the game mode, the arrows, the starting cell and direction, and the points.
+The maze is drawn in the [game file](02-game-files.md#designed-mazes), which a person can make in the [level editor](08-level-editor.md), or write in a text editor and finish with the [hash tool](02-game-files.md#the-hash). The file also holds the rest of the game: the game mode, the arrows, the starting cell and direction, and the points.
 
 The initializer reads the rows, checks them, and counts what is in the maze for the [game info](#game-info).
 
@@ -124,9 +124,9 @@ The game info is what the player is told about the setup. The initializer create
 | Blocked Cells | `0.1`, Which Is a Chance for Each Cell |
 | Points | Every Action and Event, with Its Amount |
 
-Each amount is a single number, which is a chance or a count by the [same rule](game-files.md#amounts) as in a game file. For a hand-designed level, the initializer counts what is in the maze, so every amount is a count. This is mostly for AI players, which can use it in their calculations, but human players may want to see it too.
+Each amount is a single number, which is a chance or a count by the [same rule](02-game-files.md#amounts) as in a game file. For a hand-designed level, the initializer counts what is in the maze, so every amount is a count. This is mostly for AI players, which can use it in their calculations, but human players may want to see it too.
 
-A game file can [hide](game-files.md#hidden) any of these amounts. The player is then told `"?"` instead.
+A game file can [hide](02-game-files.md#hidden) any of these amounts. The player is then told `"?"` instead.
 
 Most games will probably hide the Supmuws, to keep them a secret. The points still include the ones for food and for killing a Supmuw, as the manual does.
 

@@ -8,15 +8,15 @@ A game file holds everything needed to set up one game. There are three kinds, a
 
 | Kind | What Makes It Different | Who Writes It |
 | --- | --- | --- |
-| Designed Game | It holds the rows of the maze. | The [Level Editor](level-editor.md), or a Person in a Text Editor with the Hash Tool |
+| Designed Game | It holds the rows of the maze. | The [Level Editor](08-level-editor.md), or a Person in a Text Editor with the Hash Tool |
 | Random Game | It holds a seed and an amount for each kind of thing. | Only a Program |
 | Saved Game | It is either of the other two, plus the player's actions and final score. | The [Recorder](../design.md#saved-games-and-replays) |
 
-The [initializers](initializers.md) read a game file and make the maze from it. A replay reads a saved game, makes the same maze, and repeats the actions.
+The [initializers](03-initializers.md) read a game file and make the maze from it. A replay reads a saved game, makes the same maze, and repeats the actions.
 
 A game file gives away the whole maze, so it stays on the server's side and is never sent to the player.
 
-This document uses the same [programming terms](base-game.md#overview) as the base game document, such as cell for chamber.
+This document uses the same [programming terms](01-base-game.md#overview) as the base game document, such as cell for chamber.
 
 ## Fields
 
@@ -39,7 +39,7 @@ Nothing is ever assumed for a missing field. If a required field is missing, the
 "start": { "column": 0, "row": 0, "facing": "north" }
 ```
 
-All three parts are required. The starting cell can be any cell in the maze. Column 0, row 0 is the southwest corner, as in the [base game](base-game.md#the-maze). `facing` is `"north"`, `"south"`, `"east"`, or `"west"`.
+All three parts are required. The starting cell can be any cell in the maze. Column 0, row 0 is the southwest corner, as in the [base game](01-base-game.md#the-maze). `facing` is `"north"`, `"south"`, `"east"`, or `"west"`.
 
 ### Hidden
 
@@ -121,7 +121,7 @@ Each cell is a single character, with nothing between them:
 | `H` | A Wumpus, a Supmuw, and a Pit |
 | `G` | A Wumpus, a Supmuw, and a Treasure |
 
-An uppercase letter means that there is a Wumpus in the cell, and a lowercase letter means that there is not. These are all the combinations that the [rules for sharing a cell](base-game.md#sharing-a-cell) allow, and any other character is an error.
+An uppercase letter means that there is a Wumpus in the cell, and a lowercase letter means that there is not. These are all the combinations that the [rules for sharing a cell](01-base-game.md#sharing-a-cell) allow, and any other character is an error.
 
 The starting cell is a plain `.`, because `start` says where it is.
 
@@ -221,7 +221,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The Maze Has Both `designed` and `random`, or Neither
 - The Rows Do Not Match the Width and Height
 - The Starting Cell Is Outside the Maze or Is Not Empty
-- The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
+- The Maze Breaks One of the [Rules for Every Maze](03-initializers.md#rules-for-every-maze)
 - The Hash Is Missing or Does Not Match
 
 A field with an unknown name is also a mistake, so that a typing error such as `"hiden"` is caught.

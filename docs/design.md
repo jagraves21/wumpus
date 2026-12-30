@@ -10,25 +10,25 @@ The game is written in Java 16, so it cannot use features from later versions. C
 
 | Component | What It Does |
 | --- | --- |
-| [Base Game](design/base-game.md) | It holds the maze, applies each player action, and keeps the score. |
-| [Initializers](design/initializers.md) | They set up a new game from percent chances, from counts, or from a level designed by hand. |
-| [Server](design/server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and records it. |
-| [Clients](design/clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients. |
-| [GUI](design/gui.md) | It holds the drawing components that the server, the Java clients, and the level editor share. |
-| [Level Editor](design/level-editor.md) | It lets a designer build, check, and save a level. |
-| [Messages](design/messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
+| [Base Game](design/01-base-game.md) | It holds the maze, applies each player action, and keeps the score. |
+| [Initializers](design/03-initializers.md) | They set up a new game from percent chances, from counts, or from a level designed by hand. |
+| [Server](design/05-server.md) | It accepts connections, gives each player a game of the type they ask for, runs that game, and records it. |
+| [Clients](design/06-clients.md) | They are what the player sees as the game, in easy, medium, hard, and nightmare versions. There are also AI clients. |
+| [GUI](design/07-gui.md) | It holds the drawing components that the server, the Java clients, and the level editor share. |
+| [Level Editor](design/08-level-editor.md) | It lets a designer build, check, and save a level. |
+| [Messages](design/04-messages.md) (**Proposal**) | They define what the clients and the server say to each other. |
 
-The [game file](design/game-files.md) format is used by several components, so it has its own document. It describes how designed, random, and saved games are stored.
+The [game file](design/02-game-files.md) format is used by several components, so it has its own document. It describes how designed, random, and saved games are stored.
 
 ### Base Game
 
 The base game is the only place that knows the rules. It accepts the actions in the manual: turn left, turn right, move, shoot, grab, and leave.
 
-It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. It [broadcasts what happens](design/base-game.md#broadcasts) to its observers: the server, the GUI, and the recorder.
+It knows nothing about networks, screens, or difficulty levels, so it can be tested on its own. It [broadcasts what happens](design/01-base-game.md#broadcasts) to its observers: the server, the GUI, and the recorder.
 
 ### Initializers
 
-Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/initializers.md#game-info) that tells the player how it was set up. There are two initializers. The random one is given a chance or a count for each kind of thing, and a seed. The hand-designed one reads a maze that a person drew. Both get their settings from a [game file](design/game-files.md).
+Each initializer does the same job in a different way: it produces a maze that is ready to play, and the [game info](design/03-initializers.md#game-info) that tells the player how it was set up. There are two initializers. The random one is given a chance or a count for each kind of thing, and a seed. The hand-designed one reads a maze that a person drew. Both get their settings from a [game file](design/02-game-files.md).
 
 The same settings always give the same maze. A random maze must be winnable, but a hand-designed one does not have to be.
 
@@ -46,11 +46,11 @@ The server does not accept "move north". The player must be turned to face north
 
 #### Saved Games and Replays
 
-The recorder is part of the server. It observes a game and writes a [saved game](design/game-files.md#saved-games), which is the game file it was made from, plus every action the player took and the final score. For a random maze, it does not hold the maze itself, only the settings and the seed that make it again.
+The recorder is part of the server. It observes a game and writes a [saved game](design/02-game-files.md#saved-games), which is the game file it was made from, plus every action the player took and the final score. For a random maze, it does not hold the maze itself, only the settings and the seed that make it again.
 
 A replay is a real game. The same initializer makes the same maze again, and the replay player takes the place of the client and makes the recorded actions. The base game has no randomness, so everything else, such as the senses and the score, comes out the same as before. The GUI draws a replay like any other game.
 
-A saved game also holds a [hash](design/game-files.md#the-hash) of the starting maze. If the random initializer changes and the same seed gives a different maze, the hash no longer matches, and the person is told that the game can no longer be replayed. At the end of a replay, the score is compared with the saved final score as a sanity check.
+A saved game also holds a [hash](design/02-game-files.md#the-hash) of the starting maze. If the random initializer changes and the same seed gives a different maze, the hash no longer matches, and the person is told that the game can no longer be replayed. At the end of a replay, the score is compared with the saved final score as a sanity check.
 
 **Proposal:** only a finished game can be replayed, because a replay shows the true maze.
 
@@ -87,9 +87,9 @@ The GUI is its own package. It draws mazes and reports clicks, and it does nothi
 
 ### Level Editor
 
-The level editor is a program for making [hand-designed levels](design/initializers.md#the-hand-designed-initializer) on screen. It draws the maze with the same GUI package that the server uses.
+The level editor is a program for making [hand-designed levels](design/03-initializers.md#the-hand-designed-initializer) on screen. It draws the maze with the same GUI package that the server uses.
 
-It saves the same [game file](design/game-files.md) that a person can write in a text editor, so a level can be made either way. It fills in the hash itself, which a person writing by hand needs a small tool for. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
+It saves the same [game file](design/02-game-files.md) that a person can write in a text editor, so a level can be made either way. It fills in the hash itself, which a person writing by hand needs a small tool for. It uses the initializer's own checks, so the designer sees a warning, such as that the level cannot be won, while still working on it.
 
 ### Messages
 
