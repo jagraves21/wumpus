@@ -23,7 +23,7 @@ This document uses the same [programming terms](01-base-game.md#overview) as the
 | Field | What It Holds | Required |
 | --- | --- | --- |
 | `name` | The Name of the Game | Yes |
-| `mode` | `"Slay the Beasts!"` or `"Claim the Treasure!"` | Yes |
+| `mode` | `"Slay the Beasts!"`, `"Claim the Treasure!"`, or `"Legendary Hunter!"` | Yes |
 | `arrows` | The Number of Arrows the Player Starts With | Yes |
 | `start` | The Starting Cell and Direction | Yes |
 | `hidden` | The Amounts the Player Is Not Told | Yes |
