@@ -132,8 +132,6 @@ Most games will probably hide the Supmuws, to keep them a secret. The points sti
 
 The game info never holds the seed.
 
-**Proposal:** the player is told that a chance is the chance before unwinnable mazes are thrown away, because throwing mazes away shifts the real odds slightly.
-
 ## Still to Settle
 
 - What are the settings for an ordinary game, when the player does not choose their own?

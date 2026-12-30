@@ -198,6 +198,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | Only a program writes the file for a random game, because a person cannot easily make the maze from the seed to get its hash. |
 | 2026-12-28 | A field with an unknown name in a game file is an error, so that typing errors are caught. |
 | 2026-12-28 | The documents do not mention changes to the rules. If there are ever variants with different rules, that is decided when it comes up. |
+| 2026-12-30 | A seed is any whole number that fits in a Java `long`, which is what `java.util.Random` takes. |
+| 2026-12-30 | The player is not told that throwing away unwinnable mazes shifts the chances slightly. |
 
 ## Open
 
@@ -228,7 +230,6 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
 | In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
-| What seeds are allowed? | Whole numbers from 0 to 281,474,976,710,655, because Java's `Random` uses only 48 bits. |
 
 ## Later
 
@@ -236,7 +237,6 @@ These wait until the rules are settled.
 
 | Question | Current Proposal |
 |---|---|
-| Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
 | Which map version is built first? | Nothing is proposed yet. |
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |

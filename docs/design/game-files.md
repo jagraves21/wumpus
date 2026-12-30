@@ -136,7 +136,7 @@ A random maze also has these fields, and all of them are required:
 | `wumpuses` | The Amount of Wumpuses |
 | `supmuws` | The Amount of Supmuws |
 
-**Proposal:** the seed is a whole number from 0 to 281,474,976,710,655. Java's `Random` uses only 48 bits of its seed, so larger numbers would add no new mazes, and some JSON readers in other languages cannot hold them exactly.
+The seed is any whole number that fits in a Java `long`, which is the type that `java.util.Random` takes.
 
 ### Amounts
 
