@@ -34,10 +34,10 @@ Nothing is ever assumed for a missing field. If a required field is missing, the
 ### Start
 
 ```json
-"start": { "column": 0, "row": 0, "facing": "north" }
+"start": { "row": 3, "column": 0, "facing": "north" }
 ```
 
-All three parts are required. The starting cell can be any cell in the maze. Column 0, row 0 is the southwest corner, as in the [base game](01-base-game.md#the-maze). `facing` is `"north"`, `"south"`, `"east"`, or `"west"`.
+All three parts are required. The starting cell can be any cell in the maze. Row 0, column 0 is the northwest corner, as in the [base game](01-base-game.md#the-maze). `facing` is `"north"`, `"south"`, `"east"`, or `"west"`.
 
 ### Hidden
 
@@ -88,7 +88,7 @@ A maze has either `designed` or `random`, which decides which initializer makes 
 
 ### Designed Mazes
 
-`designed` has one field, `rows`, which is a picture of the maze. It is a list with one string for each row, with north at the top, so the last line is row 0.
+`designed` has one field, `rows`, which is a picture of the maze. It is a list with one string for each row, with north at the top, so the first line is row 0. The first character in each line is column 0.
 
 ```json
 "designed": {
@@ -235,7 +235,7 @@ A field with an unknown name is also a mistake, so that a typing error such as `
   "name": "The First Cave",
   "mode": "Claim the Treasure!",
   "arrows": 2,
-  "start": { "column": 0, "row": 0, "facing": "north" },
+  "start": { "row": 3, "column": 0, "facing": "north" },
   "hidden": ["pits", "supmuws"],
   "points": {
     "grab": 0,
@@ -276,7 +276,7 @@ The hash is made up for this example, because it depends on the initializer's co
   "name": "The Dark Cave",
   "mode": "Slay the Beasts!",
   "arrows": 3,
-  "start": { "column": 0, "row": 0, "facing": "north" },
+  "start": { "row": 5, "column": 0, "facing": "north" },
   "hidden": ["pits", "supmuws"],
   "points": {
     "grab": 0,
@@ -317,7 +317,7 @@ This is a game played from the random file above, so it has the same made-up has
   "name": "The Dark Cave",
   "mode": "Slay the Beasts!",
   "arrows": 3,
-  "start": { "column": 0, "row": 0, "facing": "north" },
+  "start": { "row": 5, "column": 0, "facing": "north" },
   "hidden": ["pits", "supmuws"],
   "points": {
     "grab": 0,
