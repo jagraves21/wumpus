@@ -183,7 +183,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-28 | Superseded in part (0 means none and 1 is a count of one, so a chance is more than 0 and less than 1): a chance is a `double` from 0 to 1, including both ends, and a thing is placed if `random.nextDouble() < chance`. `Math.random()` is not used, because it cannot be given a seed. |
 | 2026-12-28 | A chance is saved in full and never rounded, so that it is exactly the same number when it is read back. |
 | 2026-12-28 | The file format for hand-designed levels is JSON. |
-| 2026-12-28 | Designed games, random games, and saved games share one JSON format, which has its own document, `docs/design/game-files.md`. |
+| 2026-12-28 | Designed games, random games, and saved games share one JSON format, which has its own document, `docs/design/02-game-files.md`. |
 | 2026-12-28 | A game file holds the name, the mode, the arrows, the start (column, row, and facing), what is hidden, the points, and the maze. The maze always holds its width, height, and hash. It also has exactly one of two parts: `designed`, which has the rows, or `random`, which has the seed and an amount for each kind of thing. |
 | 2026-12-28 | A random game can start in any chamber, not only the southwest corner. The start is not marked in the rows of a designed maze. |
 | 2026-12-28 | An amount is a single number. 0 means none, more than 0 and less than 1 is a chance, and a whole number of 1 or larger is a count. Anything else is an error. |
@@ -202,6 +202,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-30 | The player is not told that throwing away unwinnable mazes shifts the chances slightly. |
 | 2026-12-30 | In a saved game, the actions and the final score are together in their own part, `playthrough`. It is optional in a game file, and both fields in it are required. |
 | 2026-12-30 | The rows of a designed maze are a list of strings, not one long string. A program that writes a game file puts each row on its own line. |
+| 2026-12-30 | The files in `docs/design/` have a number at the start of their names, such as `01-base-game.md`, to show the order in which to read them. |
 
 ## Open
 

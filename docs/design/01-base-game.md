@@ -17,10 +17,10 @@ All of the rules are in the game. The maze does not know about actions, points, 
 
 The base game knows nothing about these:
 
-- How the Maze Was Made and Where the Player Starts, Which Belongs to the [Initializers](initializers.md)
-- Connections, Saved Games, and Replays, Which Belong to the [Server](server.md)
-- Difficulty Levels, Maps, and Marks, Which Belong to the [Clients](clients.md)
-- Drawing, Which Belongs to the [GUI](gui.md)
+- How the Maze Was Made and Where the Player Starts, Which Belongs to the [Initializers](03-initializers.md)
+- Connections, Saved Games, and Replays, Which Belong to the [Server](05-server.md)
+- Difficulty Levels, Maps, and Marks, Which Belong to the [Clients](06-clients.md)
+- Drawing, Which Belongs to the [GUI](07-gui.md)
 
 There is no randomness in the base game. The same maze and the same actions always give the same results.
 
@@ -40,7 +40,7 @@ The maze is a rectangular grid of cells. Its width and height are set when the g
 - **Coordinates:** a cell is identified by its column and row, both counted from 0. Column 0, row 0 is the southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. In a maze 5 cells wide and 4 high, the northeast corner is column 4, row 3.
 - **Neighbors:** a cell's neighbors are the cells directly north, south, east, and west of it. Diagonal cells are never neighbors.
 - **Edges:** the edges of the grid are solid. The maze does not wrap around.
-- **Starting Cell:** the [initializer](initializers.md) chooses the starting cell, which is always empty. The base game accepts any starting cell and never assumes a particular one.
+- **Starting Cell:** the [initializer](03-initializers.md) chooses the starting cell, which is always empty. The base game accepts any starting cell and never assumes a particular one.
 
 The maze hides how it stores the cells, and everything else asks for a cell by its column and row. A 2D array is a good fit, and a 1D array mapped to columns and rows would also work.
 
@@ -196,9 +196,9 @@ If the player is in the starting cell, the game ends, and the [game mode](#game-
 
 ## Game Info
 
-The game info describes how the game was set up. The [initializer](initializers.md#game-info) creates it along with the maze, because a finished maze holds only what is really there and cannot say what the chances were.
+The game info describes how the game was set up. The [initializer](03-initializers.md#game-info) creates it along with the maze, because a finished maze holds only what is really there and cannot say what the chances were.
 
-The game uses the point values to keep score and the game mode to decide whether the player won. It never uses the chances and counts. It only passes them on in the [start](#start) broadcast. A [game file](game-files.md#hidden) can hide any of them, and the broadcast then holds `"?"` instead.
+The game uses the point values to keep score and the game mode to decide whether the player won. It never uses the chances and counts. It only passes them on in the [start](#start) broadcast. A [game file](02-game-files.md#hidden) can hide any of them, and the broadcast then holds `"?"` instead.
 
 ## Broadcasts
 
@@ -275,7 +275,7 @@ Every observer gets the same broadcasts, and the server passes them on to the pl
 
 The GUI and the recorder also need the true maze, so they are given a read-only view of it. The part of the server that talks to the player never gets that view, so it cannot leak anything.
 
-How each broadcast is sent to the player is decided in the [messages](messages.md) design.
+How each broadcast is sent to the player is decided in the [messages](04-messages.md) design.
 
 ### Example
 
@@ -290,7 +290,7 @@ The player starts at column 0, row 0, facing north. The only pit is at column 1,
 
 ## Scoring
 
-The score is the total of the points for every action and every event. Every [game file](game-files.md#points) lists its own amounts, and the game never assumes one that is missing. These are the usual amounts, and they match the [manual](../manual.md#glory).
+The score is the total of the points for every action and every event. Every [game file](02-game-files.md#points) lists its own amounts, and the game never assumes one that is missing. These are the usual amounts, and they match the [manual](../manual.md#glory).
 
 | Action | Points |
 | --- | --- |
