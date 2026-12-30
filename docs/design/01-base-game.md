@@ -37,12 +37,12 @@ This document uses programming terms where the manual uses words from the story:
 
 The maze is a rectangular grid of cells. Its width and height are set when the game is created, and they can be different.
 
-- **Coordinates:** a cell is identified by its column and row, both counted from 0. Column 0, row 0 is the southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. In a maze 5 cells wide and 4 high, the northeast corner is column 4, row 3.
+- **Coordinates:** a cell is identified by its row and column, in that order, both counted from 0. Row 0, column 0 is the northwest corner, wherever the player starts. Rows count up to the south, and columns count up to the east, so the southeast corner is row `height - 1`, column `width - 1`. In a maze 5 cells wide and 4 high, that is row 3, column 4. Moving north makes the row smaller.
 - **Neighbors:** a cell's neighbors are the cells directly north, south, east, and west of it. Diagonal cells are never neighbors.
 - **Edges:** the edges of the grid are solid. The maze does not wrap around.
 - **Starting Cell:** the [initializer](03-initializers.md) chooses the starting cell, which is always empty. The base game accepts any starting cell and never assumes a particular one.
 
-The maze hides how it stores the cells, and everything else asks for a cell by its column and row. A 2D array is a good fit, and a 1D array mapped to columns and rows would also work.
+The maze hides how it stores the cells, and everything else asks for a cell by its row and column. A 2D array is a good fit, and a 1D array mapped to rows and columns would also work.
 
 ## What Can Be in a Cell
 
@@ -279,14 +279,14 @@ How each broadcast is sent to the player is decided in the [messages](04-message
 
 ### Example
 
-The player starts at column 0, row 0, facing north. The only pit is at column 1, row 1. In this game, a move is −1 point, a turn is 0 points, and falling into a pit is −1000 points.
+The maze is 6 cells high. The player starts in the southwest corner, at row 5, column 0, facing north. The only pit is at row 4, column 1. In this game, a move is −1 point, a turn is 0 points, and falling into a pit is −1000 points.
 
 | Step | What the Game Does | What It Broadcasts |
 | --- | --- | --- |
 | Start | It works out the first senses. | It broadcasts the start, and then the senses, which are all false. |
-| Move | It moves the player to column 0, row 1. | It broadcasts "You proceed into the next chamber." with a score of −1, and then the senses, with a breeze. |
+| Move | It moves the player to row 4, column 0. | It broadcasts "You proceed into the next chamber." with a score of −1, and then the senses, with a breeze. |
 | Turn Right | It turns the player to face east. | It broadcasts "You turn to your right." with a score of −1, and then the senses, with a breeze. |
-| Move | It moves the player to column 1, row 1, where they fall into the pit. | It broadcasts "You proceed into the next chamber and fall into a bottomless pit." with a score of −1002, and then game over. |
+| Move | It moves the player to row 4, column 1, where they fall into the pit. | It broadcasts "You proceed into the next chamber and fall into a bottomless pit." with a score of −1002, and then game over. |
 
 ## Scoring
 

@@ -118,7 +118,7 @@ The game info is what the player is told about the setup. The initializer create
 | --- | --- |
 | Game Mode | Claim the Treasure! |
 | Maze Size | 8 Wide, 6 High |
-| Starting Cell and Direction | Column 0, Row 0, Facing North |
+| Starting Cell and Direction | Row 5, Column 0, Facing North |
 | Arrows | 3 |
 | Pits | `0.2`, Which Is a Chance for Each Cell |
 | Treasures | `5`, Which Is a Count |

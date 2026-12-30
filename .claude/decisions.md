@@ -141,7 +141,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Once the hunt is over, the base game refuses every action. |
 | 2026-12-27 | Arrows are limited. |
 | 2026-12-27 | The player must leave alive to win. |
-| 2026-12-27 | Column 0, row 0 is the southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
+| 2026-12-27 | Superseded (row 0, column 0 is now the northwest corner): column 0, row 0 is the southwest corner, wherever the player starts. Columns count up to the east, and rows count up to the north. |
 | 2026-12-27 | Each sense has a name as well as its place in the order. Senses are worked out from the maze each time and never stored. |
 | 2026-12-27 | There is no chance in the base game. The same maze and the same actions always give the same results. |
 | 2026-12-27 | The base game knows nothing about networks, screens, or difficulty levels, and it hides how it stores the maze. |
@@ -205,6 +205,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-30 | The files in `docs/design/` have a number at the start of their names, such as `01-base-game.md`, to show the order in which to read them. |
 | 2026-12-30 | The default points are set in one file, `src/main/resources/defaults/points.json`, which is where Java programs keep the files they read. The design documents link to it instead of repeating the amounts. Programs copy the points into each new game file, and a game file must still list all of them. The manual keeps its own copy for the player. |
 | 2026-12-30 | There is a third quest, "Become the Legendary Hunter!", which combines the other two. The player wins by leaving with every treasure after every real Wumpus is dead. The rules for both of the other quests apply to it, so a random maze must have at least one Wumpus and one treasure, and the player must be able to kill every Wumpus and reach every treasure. The manual lists it with the other quests. |
+| 2026-12-30 | Row 0, column 0 is the northwest corner, wherever the player starts, and the southeast corner is row h − 1, column w − 1, where h is the height and w is the width. Rows count up to the south, and columns count up to the east. A position is given as the row and then the column. |
 
 ## Open
 
