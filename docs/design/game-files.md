@@ -29,7 +29,7 @@ This document uses the same [programming terms](base-game.md#overview) as the ba
 | `hidden` | The Amounts the Player Is Not Told | Yes |
 | `points` | The Points for Each Action and Event | Yes |
 | `maze` | How to Make the Maze | Yes |
-| `record` | What Happened When the Game Was Played | Only in a Saved Game |
+| `playthrough` | What Happened When the Game Was Played | No, It Makes the File a Saved Game |
 
 Nothing is ever assumed for a missing field. If a required field is missing, the file is refused.
 
@@ -175,10 +175,10 @@ If the hash is missing or does not match, the file is refused with a message tha
 
 ## Saved Games
 
-A saved game is a complete game file with one more field, `record`:
+A saved game is a complete game file with one more field, `playthrough`:
 
 ```json
-"record": {
+"playthrough": {
   "actions": ["move", "turnRight", "move"],
   "finalScore": -1002
 }
@@ -193,7 +193,7 @@ The actions are `"grab"`, `"shoot"`, `"turnLeft"`, `"turnRight"`, `"move"`, and 
 
 The final score is a sanity check at the end of a replay. If the replay ends with a different score, the person is told that the game did not play out as it did the first time.
 
-Without `record`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
+Without `playthrough`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
 
 ## Errors
 
@@ -326,7 +326,7 @@ This is a game played from the random file above, so it has the same made-up has
     "supmuws": 1,
     "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46"
   },
-  "record": {
+  "playthrough": {
     "actions": ["move", "turnRight", "move"],
     "finalScore": -1002
   }
