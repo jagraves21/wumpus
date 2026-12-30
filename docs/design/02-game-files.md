@@ -55,22 +55,24 @@ Most games will probably hide the Supmuws, because the [manual](../manual.md#the
 
 ### Points
 
-| Name | Action or Event | Amount in the Manual |
-| --- | --- | --- |
-| `grab` | Grab | 0 |
-| `shoot` | Shoot | −10 |
-| `turnLeft` | Turn Left | 0 |
-| `turnRight` | Turn Right | 0 |
-| `move` | Move | −1 |
-| `leave` | Leave | 0 |
-| `treasure` | Player Grabs a Treasure | +1000 |
-| `food` | Player Gets Food from a Supmuw | +100 |
-| `killWumpus` | Player Kills a Wumpus | +500 |
-| `killSupmuw` | Player Kills a Supmuw | −500 |
-| `killedByWumpus` | Player Is Killed by a Wumpus or a Turned Supmuw | −1000 |
-| `fallIntoPit` | Player Falls into a Pit | −1000 |
+| Name | Action or Event |
+| --- | --- |
+| `grab` | Grab |
+| `shoot` | Shoot |
+| `turnLeft` | Turn Left |
+| `turnRight` | Turn Right |
+| `move` | Move |
+| `leave` | Leave |
+| `treasure` | Player Grabs a Treasure |
+| `food` | Player Gets Food from a Supmuw |
+| `killWumpus` | Player Kills a Wumpus |
+| `killSupmuw` | Player Kills a Supmuw |
+| `killedByWumpus` | Player Is Killed by a Wumpus or a Turned Supmuw |
+| `fallIntoPit` | Player Falls into a Pit |
 
-All twelve are required, and each amount is a whole number. This way, a file always gives the same score, even if the amounts in the manual change.
+All twelve are required, and each amount is a whole number. This way, a file always gives the same score, even if the default points change.
+
+The default points are in [`points.json`](../../src/main/resources/defaults/points.json), which is the only place they are set. It looks just like the `points` part of a game file. A program that creates a new game file, such as the level editor, copies them into it. Nothing uses them to fill in points that are missing from a game file. The [manual](../manual.md#glory) shows the same amounts to the player, so it must be updated whenever they change.
 
 ## The Maze
 

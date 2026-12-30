@@ -203,6 +203,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-30 | In a saved game, the actions and the final score are together in their own part, `playthrough`. It is optional in a game file, and both fields in it are required. |
 | 2026-12-30 | The rows of a designed maze are a list of strings, not one long string. A program that writes a game file puts each row on its own line. |
 | 2026-12-30 | The files in `docs/design/` have a number at the start of their names, such as `01-base-game.md`, to show the order in which to read them. |
+| 2026-12-30 | The default points are set in one file, `src/main/resources/defaults/points.json`, which is where Java programs keep the files they read. The design documents link to it instead of repeating the amounts. Programs copy the points into each new game file, and a game file must still list all of them. The manual keeps its own copy for the player. |
 
 ## Open
 
