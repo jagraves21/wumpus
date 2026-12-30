@@ -167,7 +167,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The random initializer is told the game mode and requires a seed. The same settings always give the same maze. The player is never told the seed. |
 | 2026-12-27 | A random maze must have at least one Wumpus, all of which can be killed, in Slay the Beasts!, and at least one treasure, all of which can be reached, in Claim the Treasure! |
 | 2026-12-27 | A random maze must be winnable without killing a Supmuw. The player may have to kill Wumpuses to win in either game mode. |
-| 2026-12-27 | The random initializer fills the maze in this order: blocked cells, pits, treasures, Wumpuses, and Supmuws. A maze that is not winnable is thrown away and another is made from the same generator, up to 1,000 times. |
+| 2026-12-27 | Superseded in part (everything is now placed first, and then anything that breaks a rule is moved): the random initializer fills the maze in this order: blocked cells, pits, treasures, Wumpuses, and Supmuws. A maze that is not winnable is thrown away and another is made from the same generator, up to 1,000 times. |
 | 2026-12-27 | Settings that can never work are refused right away with a reason. |
 | 2026-12-27 | Superseded (every game file says which way the player faces): by default, the player faces north at the start. |
 | 2026-12-27 | The smallest maze is 4 by 4, and the largest is 20 by 20. |
@@ -206,6 +206,10 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-30 | The default points are set in one file, `src/main/resources/defaults/points.json`, which is where Java programs keep the files they read. The design documents link to it instead of repeating the amounts. Programs copy the points into each new game file, and a game file must still list all of them. The manual keeps its own copy for the player. |
 | 2026-12-30 | There is a third quest, "Become the Legendary Hunter!", which combines the other two. The player wins by leaving with every treasure after every real Wumpus is dead. The rules for both of the other quests apply to it, so a random maze must have at least one Wumpus and one treasure, and the player must be able to kill every Wumpus and reach every treasure. The manual lists it with the other quests. |
 | 2026-12-30 | Row 0, column 0 is the northwest corner, wherever the player starts, and the southeast corner is row h − 1, column w − 1, where h is the height and w is the width. Rows count up to the south, and columns count up to the east. A position is given as the row and then the column. |
+| 2026-12-30 | The random initializer needs the width, the height, the seed, the starting cell, the game mode, the number of arrows, and an amount for each of the five kinds of things. It does not need the direction the player faces. |
+| 2026-12-30 | The random initializer places everything first, without looking at conflicts between kinds, and then moves anything that breaks a rule to a random cell where it is allowed. Nothing is deleted, so that the chances and counts stay as close as possible to what was asked for. The exact steps are in `docs/design/03-initializers.md`. |
+| 2026-12-30 | The random initializer visits the cells from row 0, column 0, row by row, and column by column within each row. |
+| 2026-12-30 | The initializers document does not depend on a programming language. |
 
 ## Open
 
@@ -227,7 +231,8 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Is the map that works things out, such as marking safe chambers, still wanted? | Nothing is proposed yet. None of the four clients has it. |
 | Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
-| In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
+| How does the random initializer check that a maze is winnable? | It is the check in `docs/design/03-initializers.md`, which still has no limit on how long it can take. |
+| Who creates the game info, and who makes or checks the hash? | The program that reads the game file does both, because the random initializer is not given the direction or the points. |
 
 ## Later
 
@@ -237,6 +242,7 @@ These wait until the rules are settled.
 |---|---|
 | Which map version is built first? | Nothing is proposed yet. |
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
+| What does the initializers document say about the seed and the random number generator? | The owner will come back to this at the end. The document says nothing about how many bits a seed has until then. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
 | How is JSON read and written, and where are the library jars kept? | Use Jackson 2, because Java 16 has no JSON reader and Jackson 3 needs Java 17. The owner wants the jars kept in the repository, so that the internet is not needed. The details will be revisited later. |
