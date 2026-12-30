@@ -279,7 +279,7 @@ How each broadcast is sent to the player is decided in the [messages](04-message
 
 ### Example
 
-The player starts at column 0, row 0, facing north. The only pit is at column 1, row 1. The points are the usual amounts.
+The player starts at column 0, row 0, facing north. The only pit is at column 1, row 1. The points are the [default points](../../src/main/resources/defaults/points.json).
 
 | Step | What the Game Does | What It Broadcasts |
 | --- | --- | --- |
@@ -290,27 +290,20 @@ The player starts at column 0, row 0, facing north. The only pit is at column 1,
 
 ## Scoring
 
-The score is the total of the points for every action and every event. Every [game file](02-game-files.md#points) lists its own amounts, and the game never assumes one that is missing. These are the usual amounts, and they match the [manual](../manual.md#glory).
+The score is the total of the points for every action and every event. Each of the six [actions](#actions) has its own points, and so does each of these events:
 
-| Action | Points |
-| --- | --- |
-| Grab | 0 |
-| Shoot | −10 |
-| Turn Left | 0 |
-| Turn Right | 0 |
-| Move | −1 |
-| Leave | 0 |
+- Player Grabs a Treasure
+- Player Gets Food from a Supmuw
+- Player Kills a Wumpus
+- Player Kills a Supmuw
+- Player Is Killed by a Wumpus or a Turned Supmuw
+- Player Falls into a Pit
 
-| Event | Points |
-| --- | --- |
-| Player Grabs a Treasure | +1000 |
-| Player Gets Food from a Supmuw | +100 |
-| Player Kills a Wumpus | +500 |
-| Player Kills a Supmuw | −500 |
-| Player Is Killed by a Wumpus or a Turned Supmuw | −1000 |
-| Player Falls into a Pit | −1000 |
+Every [game file](02-game-files.md#points) lists its own amounts, and the game never assumes one that is missing. The usual amounts are the [default points](../../src/main/resources/defaults/points.json).
 
-- **Actions and Events Add Up:** an event counts on top of the cost of the action that caused it. With the usual amounts, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
+These rules decide how the points add up:
+
+- **Actions and Events Add Up:** an event counts on top of the cost of the action that caused it. With the default points, moving into a pit scores −1 for the move and −1000 for the fall. Killing a Wumpus scores −10 for the shot and +500 for the kill.
 - **One Cost for Each Action:** the cost of an action does not depend on what happens. Shooting a wall costs the same as shooting a Wumpus.
 - **Killing a Supmuw:** the penalty is the same in both states. The player never earns the points for killing a Wumpus this way.
 - **Showing the Score:** the game broadcasts the score so far with every move result, and the server sends it to the client. The client decides whether to show the score.

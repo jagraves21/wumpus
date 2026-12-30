@@ -1,0 +1,14 @@
+{
+  "grab": 0,
+  "shoot": -10,
+  "turnLeft": 0,
+  "turnRight": 0,
+  "move": -1,
+  "leave": 0,
+  "treasure": 1000,
+  "food": 100,
+  "killWumpus": 500,
+  "killSupmuw": -500,
+  "killedByWumpus": -1000,
+  "fallIntoPit": -1000
+}

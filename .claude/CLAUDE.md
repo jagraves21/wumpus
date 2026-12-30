@@ -60,6 +60,7 @@ Paths start at the top level of the repository.
 - `docs/manual.md` holds the rules, written for the player.
 - `docs/design.md` holds the architecture, for developers. It is a draft, and the parts not yet agreed are marked as proposals.
 - `docs/design/` holds one file per component, where that component is designed and discussed in detail.
+- `src/main/resources/defaults/points.json` holds the default points. Link to it instead of repeating the amounts. The manual is the only other place that lists them, and the two must match.
 
 ### Decisions
 
