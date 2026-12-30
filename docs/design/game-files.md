@@ -78,25 +78,30 @@ Every maze has these fields:
 
 | Field | What It Holds | Required |
 | --- | --- | --- |
-| `type` | `"designed"` or `"random"` | Yes |
 | `width` | The Number of Columns, from 4 to 20 | Yes |
 | `height` | The Number of Rows, from 4 to 20 | Yes |
 | `hash` | The [Hash](#the-hash) of the Maze | Yes |
+| `designed` | The Rows of a Designed Maze | Exactly One of These Two |
+| `random` | The Seed and Amounts of a Random Maze | Exactly One of These Two |
 
-The type decides which initializer makes the maze, and which other fields there are.
+A maze has either `designed` or `random`, which decides which initializer makes it. Having both or neither is an error. Every field inside them is required.
 
 ### Designed Mazes
 
-A designed maze also has `rows`, which is a picture of the maze. It has one line of text for each row, with north at the top, so the last line is row 0.
+`designed` has one field, `rows`, which is a picture of the maze. It is a list with one string for each row, with north at the top, so the last line is row 0.
 
 ```json
-"rows": [
-  "..t.",
-  ".#.T",
-  ".ps.",
-  "...."
-]
+"designed": {
+  "rows": [
+    "..t.",
+    ".#.T",
+    ".ps.",
+    "...."
+  ]
+}
 ```
+
+JSON allows the whole list to be on one line, but a program that writes a game file must put each row on its own line, so that a person can see the maze.
 
 Each cell is a single character, with nothing between them:
 
@@ -124,7 +129,18 @@ The number of rows must match `height`, and the number of characters in each row
 
 ### Random Mazes
 
-A random maze also has these fields, and all of them are required:
+`random` holds the seed and an amount for each kind of thing:
+
+```json
+"random": {
+  "seed": 48151623,
+  "blocked": 0.1,
+  "pits": 0.2,
+  "treasures": 5,
+  "wumpuses": 2,
+  "supmuws": 1
+}
+```
 
 | Field | What It Holds |
 | --- | --- |
@@ -202,6 +218,7 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The File Is Not Valid JSON
 - A Required Field Is Missing
 - A Field Has a Value That Is Not Allowed
+- The Maze Has Both `designed` and `random`, or Neither
 - The Rows Do Not Match the Width and Height
 - The Starting Cell Is Outside the Maze or Is Not Empty
 - The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
@@ -235,16 +252,17 @@ A field with an unknown name is also a mistake, so that a typing error such as `
     "fallIntoPit": -1000
   },
   "maze": {
-    "type": "designed",
     "width": 4,
     "height": 4,
-    "rows": [
-      "..t.",
-      ".#.T",
-      ".ps.",
-      "...."
-    ],
-    "hash": "53707bf005edd324514f2f6b139a91fe6c0574ff4a68fe6e45935f14e0f6a4d7"
+    "hash": "53707bf005edd324514f2f6b139a91fe6c0574ff4a68fe6e45935f14e0f6a4d7",
+    "designed": {
+      "rows": [
+        "..t.",
+        ".#.T",
+        ".ps.",
+        "...."
+      ]
+    }
   }
 }
 ```
@@ -275,16 +293,17 @@ The hash is made up for this example, because it depends on the initializer's co
     "fallIntoPit": -1000
   },
   "maze": {
-    "type": "random",
     "width": 8,
     "height": 6,
-    "seed": 48151623,
-    "blocked": 0.1,
-    "pits": 0.2,
-    "treasures": 5,
-    "wumpuses": 2,
-    "supmuws": 1,
-    "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46"
+    "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46",
+    "random": {
+      "seed": 48151623,
+      "blocked": 0.1,
+      "pits": 0.2,
+      "treasures": 5,
+      "wumpuses": 2,
+      "supmuws": 1
+    }
   }
 }
 ```
@@ -315,16 +334,17 @@ This is a game played from the random file above, so it has the same made-up has
     "fallIntoPit": -1000
   },
   "maze": {
-    "type": "random",
     "width": 8,
     "height": 6,
-    "seed": 48151623,
-    "blocked": 0.1,
-    "pits": 0.2,
-    "treasures": 5,
-    "wumpuses": 2,
-    "supmuws": 1,
-    "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46"
+    "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46",
+    "random": {
+      "seed": 48151623,
+      "blocked": 0.1,
+      "pits": 0.2,
+      "treasures": 5,
+      "wumpuses": 2,
+      "supmuws": 1
+    }
   },
   "playthrough": {
     "actions": ["move", "turnRight", "move"],
