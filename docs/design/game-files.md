@@ -29,8 +29,7 @@ This document uses the same [programming terms](base-game.md#overview) as the ba
 | `hidden` | The Amounts the Player Is Not Told | Yes |
 | `points` | The Points for Each Action and Event | Yes |
 | `maze` | How to Make the Maze | Yes |
-| `actions` | Every Action the Player Took | Only in a Saved Game |
-| `finalScore` | The Score After the Last Action | Only in a Saved Game |
+| `record` | What Happened When the Game Was Played | Only in a Saved Game |
 
 Nothing is ever assumed for a missing field. If a required field is missing, the file is refused.
 
@@ -176,25 +175,25 @@ If the hash is missing or does not match, the file is refused with a message tha
 
 ## Saved Games
 
-A saved game is a complete game file with two more fields, `actions` and `finalScore`. If a file has one of them, the other is required too.
-
-`actions` holds every action the player took, in order, including the ones that failed.
+A saved game is a complete game file with one more field, `record`:
 
 ```json
-"actions": ["move", "turnRight", "move"]
+"record": {
+  "actions": ["move", "turnRight", "move"],
+  "finalScore": -1002
+}
 ```
+
+| Field | What It Holds | Required |
+| --- | --- | --- |
+| `actions` | Every Action the Player Took, in Order, Including the Ones That Failed | Yes |
+| `finalScore` | The Score After the Last Action | Yes |
 
 The actions are `"grab"`, `"shoot"`, `"turnLeft"`, `"turnRight"`, `"move"`, and `"leave"`. The senses and the messages are not saved, because a replay produces them again.
 
-`finalScore` is the score after the last action. It is a sanity check at the end of a replay:
+The final score is a sanity check at the end of a replay. If the replay ends with a different score, the person is told that the game did not play out as it did the first time.
 
-```json
-"finalScore": -1002
-```
-
-If the replay ends with a different score, the person is told that the game did not play out as it did the first time.
-
-Without `actions` and `finalScore`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
+Without `record`, a saved game is an ordinary game file, so anyone can play the same maze themselves.
 
 ## Errors
 
@@ -203,7 +202,6 @@ A file with a mistake is refused, with a message that says what is wrong and whe
 - The File Is Not Valid JSON
 - A Required Field Is Missing
 - A Field Has a Value That Is Not Allowed
-- Only One of `actions` and `finalScore` Is Present
 - The Rows Do Not Match the Width and Height
 - The Starting Cell Is Outside the Maze or Is Not Empty
 - The Maze Breaks One of the [Rules for Every Maze](initializers.md#rules-for-every-maze)
@@ -328,7 +326,9 @@ This is a game played from the random file above, so it has the same made-up has
     "supmuws": 1,
     "hash": "9f2c5e0b7a41d3868c1f94e27b60ad5538e9017fc2d64ba19035f7e8cd12ab46"
   },
-  "actions": ["move", "turnRight", "move"],
-  "finalScore": -1002
+  "record": {
+    "actions": ["move", "turnRight", "move"],
+    "finalScore": -1002
+  }
 }
 ```
