@@ -34,9 +34,25 @@ These apply to both initializers. A maze that breaks one is never handed to the 
 
 ### Settings
 
-The settings are in the [game file](02-game-files.md#random-mazes). They are the game mode, the arrows, the starting cell and direction, the points, the width and height, the seed, and an amount for each kind of thing: blocked cells, pits, treasures, Wumpuses, and Supmuws.
+The random initializer needs these, which are all in the [game file](02-game-files.md#random-mazes):
 
-Each amount is either a chance or a count, and never both. Different kinds can use different ones. For example, a maze can have a 0.2 chance of a pit in each cell and exactly 5 Wumpuses.
+| Setting | What It Is |
+| --- | --- |
+| Width | The Number of Columns, from 4 to 20 |
+| Height | The Number of Rows, from 4 to 20 |
+| Seed | The Seed for the Random Numbers |
+| Starting Cell | Its Row and Column |
+| Game Mode | Slay the Beasts!, Claim the Treasure!, or Become the Legendary Hunter! |
+| Arrows | The Number the Player Starts With |
+| Blocked Cells | A Chance or a Count |
+| Pits | A Chance or a Count |
+| Treasures | A Chance or a Count |
+| Wumpuses | A Chance or a Count |
+| Supmuws | A Chance or a Count |
+
+It needs the game mode and the arrows to check that the maze is [winnable](#what-makes-a-maze-winnable). It does not need the direction the player faces, because the player can always turn before they move or shoot. It does not need the name, the points, the hidden amounts, or the hash either.
+
+Each amount is either a chance or a count, and never both, by the [same rule](02-game-files.md#amounts) as in a game file. Different kinds can use different ones. For example, a maze can have a 0.2 chance of a pit in each cell and exactly 5 Wumpuses.
 
 ### Settings That Are Refused
 
@@ -50,14 +66,75 @@ Settings that can never work are refused right away, with a reason. Examples are
 ### Making the Maze
 
 1. Create one random number generator from the seed.
-2. Start with an empty maze, and fill it in this order: blocked cells, pits, treasures, Wumpuses, and Supmuws.
+2. [Fill the maze](#filling-the-maze).
 3. Check that the maze is [winnable](#what-makes-a-maze-winnable).
-4. If it is not, or if there was no room for everything, throw it away and go back to step 2 with the same generator.
+4. If it is not, or if there was no room for everything, throw it away and go back to step 2 with the same generator. It is not started over from the seed.
 5. After 1,000 failed mazes, stop with an error that says the settings do not work.
 
-A cell is allowed to hold a thing if that would not break a [rule](#rules-for-every-maze). When a kind of thing has a chance, each allowed cell gets its own roll, and the thing is placed if `random.nextDouble() < chance`. When it has a count, that many allowed cells are picked at random. An amount of 0 is skipped without using any random numbers.
+### Filling the Maze
 
-**Proposal:** cells are visited one row at a time, from south to north, and from west to east within a row.
+Everything is placed first, even where it breaks a [rule](#rules-for-every-maze). Then anything that breaks a rule is moved to a random cell where it is allowed. Nothing is ever deleted, so a count is always exact, and a chance is not lowered by the other things in the maze.
+
+Cells are always visited in the same order. It starts at row 0, column 0, and goes row by row, and column by column within each row.
+
+```text
+KINDS = [blocked, pit, treasure, wumpus, supmuw]
+
+fillMaze(width, height, start, amounts, random):
+    maze  = empty maze, width by height
+    cells = every cell, from (0, 0), row by row,
+            and column by column within each row
+
+    // 1. Place everything, even where it breaks a rule.
+    for each kind in KINDS:
+        amount = amounts[kind]
+        if amount is 0:
+            skip this kind
+        else if amount < 1:                   // chance
+            for each cell in cells, except start:
+                if random.decimal() < amount:
+                    add kind to cell
+        else:                                 // count
+            choices = copy of cells, without start
+            repeat amount times:
+                i = random.integer(size of choices)
+                add kind to choices[i]
+                remove choices[i], keeping the order
+
+    // 2. Move things out of blocked cells.
+    for each cell in cells:
+        if cell has blocked:
+            for each kind in [pit, treasure, wumpus, supmuw]:
+                if cell has kind:
+                    move(kind, cell)
+
+    // 3. Move treasures out of pits.
+    for each cell in cells:
+        if cell has pit and treasure:
+            move(treasure, cell)
+
+    return maze
+
+move(kind, from):
+    choices = every cell in cells where isAllowed(kind, cell)
+    if choices is empty:
+        stop, and report that this maze has no room
+    i = random.integer(size of choices)
+    remove kind from the cell "from"
+    add kind to choices[i]
+
+isAllowed(kind, cell):
+    if cell is start:                          return false
+    if cell has blocked:                       return false
+    if cell already has kind:                  return false
+    if kind is pit and cell has treasure:      return false
+    if kind is treasure and cell has pit:      return false
+    return true
+```
+
+- `random.decimal()` gives a number from 0 up to, but not including, 1.
+- `random.integer(n)` gives a whole number from 0 to `n - 1`.
+- The places where something is allowed are worked out from the maze each time and never stored. A stored copy could go out of date, and even the largest maze is small enough to check quickly.
 
 ### The Same Seed Gives the Same Maze
 
@@ -66,13 +143,15 @@ The same settings and seed must give the same maze on any computer and in any ve
 - Every random choice comes from the one generator, including the choices for mazes that are thrown away.
 - The generator is `java.util.Random`, because its documentation specifies the exact algorithm.
 - A chance is [never rounded](02-game-files.md#amounts) when it is saved. A client can round it to show it to a person, such as 0.2 as 20%.
-- The order in which cells are visited is always the same. It never depends on something with no fixed order, such as a `HashSet`.
+- The order in which cells are visited is always the same. It never depends on a collection that has no fixed order.
 
 Any change to how a maze is filled or checked can change which maze a seed gives, and old replays of random mazes then stop working.
 
 The player is never told the seed, because anyone with the seed and the settings could rebuild the maze.
 
 ### What Makes a Maze Winnable
+
+**Proposal:** how the check works is still being discussed.
 
 A random maze must be winnable without killing a Supmuw. The player may have to kill Wumpuses in any game mode, and may have to take risks, because the senses do not always show which cell is safe.
 
@@ -113,6 +192,8 @@ A warning never stops the game, and the player is not told about it.
 ## Game Info
 
 The game info is what the player is told about the setup. The initializer creates it, because a finished maze cannot say what the chances were. The base game sends it to the player when the game starts.
+
+**Proposal:** the program that reads the game file creates the game info instead, because the random initializer is not given the direction or the points. The same program makes or checks the [hash](02-game-files.md#the-hash) of the finished maze.
 
 | Game Info | Example |
 | --- | --- |
