@@ -312,15 +312,16 @@ Scoring as much as possible is not a game mode. It is mostly a goal for AI playe
 
 ## Game Modes
 
-A game has one of two modes, which decides only whether the player won. The rules are the same in both.
+A game has one of three modes, which decides only whether the player won. The rules are the same in all of them.
 
 | Game Mode | The Player Wins If |
 | --- | --- |
 | Slay the Beasts! | They leave after every Wumpus is dead. |
 | Claim the Treasure! | They leave with every treasure. |
+| Become the Legendary Hunter! | They leave with every treasure after every Wumpus is dead. |
 
-Slay the Beasts! counts only real Wumpuses, not turned Supmuws.
+Slay the Beasts! and Become the Legendary Hunter! count only real Wumpuses, not turned Supmuws. In Become the Legendary Hunter!, the player can kill the Wumpuses and grab the treasures in any order.
 
-In both modes, the game ends only when the player dies or leaves. Running out of arrows, killing the last Wumpus, or grabbing the last treasure does not end it. A player who dies, or who leaves before the goal is met, loses.
+In every mode, the game ends only when the player dies or leaves. Running out of arrows, killing the last Wumpus, or grabbing the last treasure does not end it. A player who dies, or who leaves before the goal is met, loses.
 
 Once the game is over, it refuses every action, and nothing changes.
