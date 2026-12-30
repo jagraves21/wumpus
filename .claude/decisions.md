@@ -9,7 +9,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-26 | The game should be production quality and follow best programming practices and design patterns. |
 | 2026-12-26 | Superseded in part (the language is now Java): design comes first. Platform and language are deliberately not chosen yet. |
 | 2026-12-26 | Decisions and shared project material are kept where all threads can access them. |
-| 2026-12-26 | The game is a variant on Hunt the Wumpus. Its rules may differ from the original. |
+| 2026-12-26 | The game is a variant on Hunt the Wumpus. |
 | 2026-12-26 | Superseded in part (the player now turns to face a direction): the world is a 2D grid. The player can only move N/S/E/W, "with no turns or tunnels". |
 | 2026-12-26 | The grid's edges are solid walls. |
 | 2026-12-26 | Grid size varies and is chosen as part of game setup. |
@@ -225,7 +225,6 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Are the difficulty levels separate programs? | No, they are one client with different settings. |
 | Is the map that works things out, such as marking safe chambers, still wanted? | Nothing is proposed yet. None of the four clients has it. |
 | Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
-| Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
 | In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
 
