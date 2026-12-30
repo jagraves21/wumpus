@@ -123,7 +123,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The manual lists the glory for food and for killing a Supmuw. It does not say where the food comes from, and the penalty is only a hint that killing a Supmuw is bad. |
 | 2026-12-27 | By default, food is worth +100, and killing a Supmuw costs 500. |
 | 2026-12-27 | Starting in the southwest corner is an implementation detail, and the manual does not mention it. The documentation and the code are general enough that the hunt could start in any chamber. |
-| 2026-12-27 | Superseded in part (there is now a third quest, "Become a Legendary Hunter!"): the quests are named "Slay the Beasts!" and "Claim the Treasure!". The exclamation points are part of the names. |
+| 2026-12-27 | Superseded in part (there is now a third quest, "Become the Legendary Hunter!"): the quests are named "Slay the Beasts!" and "Claim the Treasure!". The exclamation points are part of the names. |
 | 2026-12-27 | The manual describes each thing in the maze in its own subsection and ends that section with a summary table. |
 | 2026-12-27 | The manual lists the senses in the order the game gives them, and lists grab first among the player's choices. |
 | 2026-12-27 | The manual includes the bump as one of the senses and leaves out the whimper. |
@@ -204,7 +204,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-30 | The rows of a designed maze are a list of strings, not one long string. A program that writes a game file puts each row on its own line. |
 | 2026-12-30 | The files in `docs/design/` have a number at the start of their names, such as `01-base-game.md`, to show the order in which to read them. |
 | 2026-12-30 | The default points are set in one file, `src/main/resources/defaults/points.json`, which is where Java programs keep the files they read. The design documents link to it instead of repeating the amounts. Programs copy the points into each new game file, and a game file must still list all of them. The manual keeps its own copy for the player. |
-| 2026-12-30 | There is a third quest, "Become a Legendary Hunter!", which combines the other two. The player wins by leaving with every treasure after every real Wumpus is dead. The rules for both of the other quests apply to it, so a random maze must have at least one Wumpus and one treasure, and the player must be able to kill every Wumpus and reach every treasure. The manual lists it with the other quests. |
+| 2026-12-30 | There is a third quest, "Become the Legendary Hunter!", which combines the other two. The player wins by leaving with every treasure after every real Wumpus is dead. The rules for both of the other quests apply to it, so a random maze must have at least one Wumpus and one treasure, and the player must be able to kill every Wumpus and reach every treasure. The manual lists it with the other quests. |
 
 ## Open
 

@@ -19,8 +19,8 @@ will learn yours. It may be to:
 
 - **Slay the Beasts!** Hunt down every last Wumpus in the maze.
 - **Claim the Treasure!** Find every treasure and carry it out.
-- **Become a Legendary Hunter!** Do both! Hunt down every last Wumpus, and carry
-  out every treasure.
+- **Become the Legendary Hunter!** Do both! Hunt down every last Wumpus, and
+  carry out every treasure.
 
 Whatever your quest, reaching your prize is only half the battle. You must still
 find your way back to the chamber where you began and escape the maze!
@@ -38,7 +38,7 @@ A wise hunter never goes in blind. Before setting out, you have learned as much
 as you can from the locals. This is everything that is known about the maze and
 your quest:
 
-- Your Quest (Slay the Beasts!, Claim the Treasure!, or Become a Legendary
+- Your Quest (Slay the Beasts!, Claim the Treasure!, or Become the Legendary
   Hunter!)
 - The Size of the Maze and the Location of the Secret Entrance
 - How Many Arrows You Carry
@@ -202,11 +202,11 @@ action fails if you:
 Your hunt ends only when you die or leave the maze. Out of arrows? Keep going!
 Finished your quest? Well done, but you still have to get out!
 
-| Your Quest                 | You Win If                                               | You Lose If                              |
-| -------------------------- | -------------------------------------------------------- | ---------------------------------------- |
-| Slay the Beasts!           | You Leave After Every Wumpus Is Dead                     | You Die, or Leave While One Is Alive     |
-| Claim the Treasure!        | You Leave with Every Treasure                            | You Die, or Leave Without Them All       |
-| Become a Legendary Hunter! | You Leave with Every Treasure After Every Wumpus Is Dead | You Die, or Leave with Either One Undone |
+| Your Quest                   | You Win If                                               | You Lose If                              |
+| ---------------------------- | -------------------------------------------------------- | ---------------------------------------- |
+| Slay the Beasts!             | You Leave After Every Wumpus Is Dead                     | You Die, or Leave While One Is Alive     |
+| Claim the Treasure!          | You Leave with Every Treasure                            | You Die, or Leave Without Them All       |
+| Become the Legendary Hunter! | You Leave with Every Treasure After Every Wumpus Is Dead | You Die, or Leave with Either One Undone |
 
 Whatever your quest, there is always a way to do it. But nobody said it would be
 safe! Sometimes your senses cannot tell you which chamber is deadly, and you

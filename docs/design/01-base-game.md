@@ -318,9 +318,9 @@ A game has one of three modes, which decides only whether the player won. The ru
 | --- | --- |
 | Slay the Beasts! | They leave after every Wumpus is dead. |
 | Claim the Treasure! | They leave with every treasure. |
-| Become a Legendary Hunter! | They leave with every treasure after every Wumpus is dead. |
+| Become the Legendary Hunter! | They leave with every treasure after every Wumpus is dead. |
 
-Slay the Beasts! and Become a Legendary Hunter! count only real Wumpuses, not turned Supmuws. In Become a Legendary Hunter!, the player can kill the Wumpuses and grab the treasures in any order.
+Slay the Beasts! and Become the Legendary Hunter! count only real Wumpuses, not turned Supmuws. In Become the Legendary Hunter!, the player can kill the Wumpuses and grab the treasures in any order.
 
 In every mode, the game ends only when the player dies or leaves. Running out of arrows, killing the last Wumpus, or grabbing the last treasure does not end it. A player who dies, or who leaves before the goal is met, loses.
 

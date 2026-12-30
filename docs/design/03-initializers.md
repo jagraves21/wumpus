@@ -43,9 +43,9 @@ Each amount is either a chance or a count, and never both. Different kinds can u
 Settings that can never work are refused right away, with a reason. Examples are:
 
 - More of Something Than the Maze Has Room For
-- No Wumpuses in Slay the Beasts! or Become a Legendary Hunter!
-- No Treasures in Claim the Treasure! or Become a Legendary Hunter!
-- A Count of Wumpuses Higher Than the Number of Arrows in Slay the Beasts! or Become a Legendary Hunter!
+- No Wumpuses in Slay the Beasts! or Become the Legendary Hunter!
+- No Treasures in Claim the Treasure! or Become the Legendary Hunter!
+- A Count of Wumpuses Higher Than the Number of Arrows in Slay the Beasts! or Become the Legendary Hunter!
 
 ### Making the Maze
 
@@ -80,7 +80,7 @@ A random maze must be winnable without killing a Supmuw. The player may have to 
 | --- | --- |
 | Slay the Beasts! | There is at least one Wumpus, and the player can kill every one. |
 | Claim the Treasure! | There is at least one treasure, and the player can reach every one. |
-| Become a Legendary Hunter! | There is at least one Wumpus and one treasure, and the player can kill every Wumpus and reach every treasure. |
+| Become the Legendary Hunter! | There is at least one Wumpus and one treasure, and the player can kill every Wumpus and reach every treasure. |
 
 The check plays as a player who can see the whole maze:
 
@@ -105,8 +105,8 @@ A hand-designed level follows the [rules for every maze](#rules-for-every-maze),
 The initializer still runs the check, and it warns the designer if:
 
 - The Level Cannot Be Won Without Killing a Supmuw, or Cannot Be Won at All
-- There Is No Wumpus in Slay the Beasts! or Become a Legendary Hunter!
-- There Is No Treasure in Claim the Treasure! or Become a Legendary Hunter!
+- There Is No Wumpus in Slay the Beasts! or Become the Legendary Hunter!
+- There Is No Treasure in Claim the Treasure! or Become the Legendary Hunter!
 
 A warning never stops the game, and the player is not told about it.
 
