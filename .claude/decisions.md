@@ -149,7 +149,7 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Superseded in part (every observer now gets the same broadcasts, and the GUI and the recorder also get a read-only view of the maze): there are two kinds of updates. The messaging system gets only what the player is allowed to know: the senses, the score, and whether the action failed. The server's GUI and the saved game get the true maze. |
 | 2026-12-27 | The base game document follows the flow of the manual but uses programming terms: the maze, what can be in it and what each thing does, the player's actions, the points, and then the two game modes at the end. |
 | 2026-12-27 | In the base game document, a chamber is a cell, glory is points, a hunt is a game, and a quest is a game mode. The manual keeps its own words. |
-| 2026-12-27 | The default point values are listed in the base game document as well as in the manual, so the two must be kept the same. |
+| 2026-12-27 | Superseded (they are now set in one file, and only the manual repeats them): the default point values are listed in the base game document as well as in the manual, so the two must be kept the same. |
 | 2026-12-27 | The game and the maze are separate. The game holds the maze, the player, the score, and the game info, and it has all the rules. The maze is only the grid and what is in each cell. |
 | 2026-12-27 | The game broadcasts four things: the start, the senses, the result of each action, and game over. It broadcasts the senses whenever it wants an action, and game over is a separate broadcast after the last result. |
 | 2026-12-27 | The result of an action holds the action, whether it succeeded (true or false), a text message, and the score so far. |
@@ -212,16 +212,10 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 
 | Question | Current Proposal |
 |---|---|
-| What exists in the world? | The world has squares, outer walls, the player, Wumpuses, pits, treasure, arrows, and warnings (stench, breeze). Other pickups are left out. |
-| Does a room next to both a dead and a living Wumpus still have a stench? | Yes, it has the stench of the living one. |
-| Where is the player after a bump? | The player stays in the same room. |
-| What if the player leaves a kill-every-Wumpus game while one is alive? | They lose, matching the treasure rule. |
 | How does the manual talk about more than one Wumpus? | It says "the Wumpus" or "every Wumpus", and never uses a plural. This follows the wording "free of pits and the Wumpus", still to be confirmed. |
 | In easy versions, can the player shoot in any direction without turning first? | Yes, the same as moving. |
-| How long do the scream and the bump last? | They are true for only the action that caused them. |
 | When turning has a cost, can the player still say to move north, south, east, or west? | Yes, in a client that turns for them. The turns it makes cost the same as any others. |
 | Does the medium client make the turns for the player? | Nothing is proposed yet. |
-| Does the base game keep the score? | Yes. |
 | Does the player choose the type of game when they connect? | Yes. |
 | Should players have to log in? | No, not in the first version. A player gives a name and gets a random token for reconnecting. |
 | Is each of the other parts its own package, as the GUI is? | Yes, and each is also a separate build module, so that a client cannot use the true maze by mistake. |
@@ -231,7 +225,6 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | Are the difficulty levels separate programs? | No, they are one client with different settings. |
 | Is the map that works things out, such as marking safe chambers, still wanted? | Nothing is proposed yet. None of the four clients has it. |
 | Where do players connect from: the same computer, a home network, or the internet? | Nothing is proposed yet. |
-| What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
 | In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |

@@ -1,6 +1,6 @@
 # Base Game
 
-> **Draft.** This is written for discussion. Anything marked **Proposal** still needs to be agreed. The rules as the player reads them are in the [game manual](../manual.md).
+The rules as the player reads them are in the [game manual](../manual.md).
 
 ## Overview
 
