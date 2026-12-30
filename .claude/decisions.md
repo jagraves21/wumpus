@@ -37,10 +37,10 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | Point values are configurable per game. |
 | 2026-12-27 | A game ends only when the player dies or leaves the maze from the room they started in. Nothing else ends it, including running out of arrows or killing the last Wumpus. |
 | 2026-12-27 | There are different world initialization strategies. Some generate the world randomly with a percent chance for each thing, some use fixed numbers, and some combine the two. |
-| 2026-12-27 | Superseded in part (a hand-designed level can start in any empty chamber): the starting room is always empty and always in the bottom left of the maze. |
+| 2026-12-27 | Superseded in part (any game can start in any chamber): the starting room is always empty and always in the bottom left of the maze. |
 | 2026-12-27 | Superseded in part (a hand-designed level does not have to be winnable): when a game has a fixed objective, such as killing the Wumpuses or finding the treasures, the maze must be winnable. Treasure cannot be walled off where it can't be reached. |
 | 2026-12-27 | Winnable does not mean solvable without risk: it may be impossible to work out safely where the treasure is. |
-| 2026-12-27 | Superseded in part (the player is told nothing about how many Supmuws there are): the player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
+| 2026-12-27 | Superseded in part (a game file can hide any chance or count from the player): the player knows all the game's settings, including the size of the maze and any percent chances, such as the chance of a pit. |
 | 2026-12-27 | The player always knows their starting position and where it is in the maze. This holds even if a later decision allows starts other than the bottom left. |
 | 2026-12-27 | The maze can be any rectangle. It does not have to be square. |
 | 2026-12-27 | Different versions of the game will handle the map differently, and all will be supported eventually: a map of only what the player has found, a map that also works things out (such as marking safe rooms), and no map. |
@@ -154,8 +154,8 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | The game broadcasts four things: the start, the senses, the result of each action, and game over. It broadcasts the senses whenever it wants an action, and game over is a separate broadcast after the last result. |
 | 2026-12-27 | The result of an action holds the action, whether it succeeded (true or false), a text message, and the score so far. |
 | 2026-12-27 | The observers are the server, which sends every broadcast to the player, the GUI, which draws the maze, and the recorder. The GUI and the recorder get a read-only view of the true maze, and the player's side never does. |
-| 2026-12-27 | The initializer produces the maze and the game info. The game info tells the player the game mode, the maze size, the starting cell and direction, the number of arrows, all the point values, and the chance or count of each kind of thing, whichever was used. It is mostly for AI players. |
-| 2026-12-27 | The player is never told a chance or a count for Supmuws. |
+| 2026-12-27 | Superseded in part (a game file can hide any chance or count from the player): the initializer produces the maze and the game info. The game info tells the player the game mode, the maze size, the starting cell and direction, the number of arrows, all the point values, and the chance or count of each kind of thing, whichever was used. It is mostly for AI players. |
+| 2026-12-27 | Superseded (it is sent like any other amount, and most games will probably hide it): the player is never told a chance or a count for Supmuws. |
 | 2026-12-27 | A replay is a real game. The replay player makes the recorded actions in the same maze, which works because nothing is random after the maze is made. |
 | 2026-12-27 | Superseded in part (the recorder saves what is needed to make the maze again, not the maze or the game info): the recorder and the replay player are separate. The recorder is in the server, and it saves the starting maze, the game info, the actions, the final score, and the version of the rules. |
 | 2026-12-27 | The player is told when a friendly Supmuw gives them food and when a hostile Supmuw kills them, but not why it was friendly or hostile. They have to work that out for themselves. |
@@ -169,16 +169,39 @@ What has been decided about the game and the project, and what is still open. Re
 | 2026-12-27 | A random maze must be winnable without killing a Supmuw. The player may have to kill Wumpuses to win in either game mode. |
 | 2026-12-27 | The random initializer fills the maze in this order: blocked cells, pits, treasures, Wumpuses, and Supmuws. A maze that is not winnable is thrown away and another is made from the same generator, up to 1,000 times. |
 | 2026-12-27 | Settings that can never work are refused right away with a reason. |
-| 2026-12-27 | By default, the player faces north at the start. |
+| 2026-12-27 | Superseded (every game file says which way the player faces): by default, the player faces north at the start. |
 | 2026-12-27 | The smallest maze is 4 by 4, and the largest is 20 by 20. |
-| 2026-12-27 | A hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
+| 2026-12-27 | Superseded in part (the file is now JSON, and the points and the start are required): a hand-designed level is a text file with a picture of the maze. It holds the whole game: the game mode, the arrows, the maze, and optionally the points and the starting direction. |
 | 2026-12-27 | A hand-designed level does not have to be winnable, and it does not have to have a Wumpus or a treasure, so the player might win just by leaving. The designer gets a warning in these cases. Every other rule still applies, such as a pit and a treasure never sharing a cell. |
-| 2026-12-27 | For a hand-designed level, the player is told the exact number of each thing except Supmuws. |
-| 2026-12-27 | A saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
-| 2026-12-27 | A saved game also holds the final score and the version of the rules, to show when a rule has changed. |
+| 2026-12-27 | Superseded in part (a game file can hide any count from the player, and Supmuws are no longer an exception): for a hand-designed level, the player is told the exact number of each thing except Supmuws. |
+| 2026-12-27 | Superseded in part (every kind of game file can have a hash, and a saved designed game holds the rows of the maze): a saved game does not hold the maze. For a random maze, it holds the initializer's settings, the moves, and a hash of the starting maze, which shows when the initializer has changed and the game can no longer be replayed. For a hand-designed level, it holds the text of the file and the moves. |
+| 2026-12-27 | Superseded in part (only the final score is saved): a saved game also holds the final score and the version of the rules, to show when a rule has changed. |
 | 2026-12-28 | The manual stays as it is. It still says that there is always a way to complete the quest, even though a hand-designed level can be impossible to win. |
 | 2026-12-28 | There is a level editor with a GUI. It is its own part of the project, reuses the GUI package that the server uses, and saves the same level file that a person can write by hand. It uses the initializer's checks to warn the designer. |
 | 2026-12-28 | The GUI is its own package. It draws mazes and reports clicks, and it does nothing else. |
+| 2026-12-28 | The game targets Java 16, which is the version the owner uses. |
+| 2026-12-28 | Superseded in part (0 means none and 1 is a count of one, so a chance is more than 0 and less than 1): a chance is a `double` from 0 to 1, including both ends, and a thing is placed if `random.nextDouble() < chance`. `Math.random()` is not used, because it cannot be given a seed. |
+| 2026-12-28 | A chance is saved in full and never rounded, so that it is exactly the same number when it is read back. |
+| 2026-12-28 | The file format for hand-designed levels is JSON. |
+| 2026-12-28 | Designed games, random games, and saved games share one JSON format, which has its own document, `docs/design/game-files.md`. |
+| 2026-12-28 | A game file holds the name, the mode, the arrows, the start (column, row, and facing), what is hidden, the points, and the maze. The maze always holds its width, height, and hash. It also has exactly one of two parts: `designed`, which has the rows, or `random`, which has the seed and an amount for each kind of thing. |
+| 2026-12-28 | A random game can start in any chamber, not only the southwest corner. The start is not marked in the rows of a designed maze. |
+| 2026-12-28 | An amount is a single number. 0 means none, more than 0 and less than 1 is a chance, and a whole number of 1 or larger is a count. Anything else is an error. |
+| 2026-12-28 | A game file can list amounts that are hidden from the player, for harder games. The start broadcast then sends `?` for them. |
+| 2026-12-28 | For a designed maze, the initializer counts what is in it for the start broadcast. The counts are not in the file. |
+| 2026-12-28 | A saved game is a game file plus a list of the player's actions and the final score. The final score is a sanity check at the end of a replay. |
+| 2026-12-28 | Every game file lists all of the points. None can be missing, and no default is ever assumed. |
+| 2026-12-28 | Every game file has a hash of the maze. It can never be empty, so a person who writes a designed game by hand must use the level editor or a small tool to fill it in. The recorder fills it in for saved games. A file whose hash is missing or does not match is refused. |
+| 2026-12-28 | Every field in a game file is required except `playthrough`, which only a saved game has. If nothing is hidden, `hidden` is an empty list. |
+| 2026-12-28 | The chance or count of Supmuws is sent to the player like any other amount. Most games will probably put it in `hidden`, so that the player gets a `?`, which fits the Supmuw's secret nature. |
+| 2026-12-28 | In a designed maze, each cell is a single character, with no spaces between them. Every allowed combination of things has its own character. An uppercase letter means that there is a Wumpus in the cell, and a lowercase letter means that there is not. |
+| 2026-12-28 | Only a program writes the file for a random game, because a person cannot easily make the maze from the seed to get its hash. |
+| 2026-12-28 | A field with an unknown name in a game file is an error, so that typing errors are caught. |
+| 2026-12-28 | The documents do not mention changes to the rules. If there are ever variants with different rules, that is decided when it comes up. |
+| 2026-12-30 | A seed is any whole number that fits in a Java `long`, which is what `java.util.Random` takes. |
+| 2026-12-30 | The player is not told that throwing away unwinnable mazes shifts the chances slightly. |
+| 2026-12-30 | In a saved game, the actions and the final score are together in their own part, `playthrough`. It is optional in a game file, and both fields in it are required. |
+| 2026-12-30 | The rows of a designed maze are a list of strings, not one long string. A program that writes a game file puts each row on its own line. |
 
 ## Open
 
@@ -208,8 +231,7 @@ The [manual](../docs/manual.md) and [design document](../docs/design.md) are wri
 | What does the manual say instead of "points"? | It says "glory" for points, and "score" for the total at the end of the game. |
 | Which rules differ from the original Hunt the Wumpus, and how? | Three directions are proposed: the Wumpus hunts back, deeper deduction, or an expedition through several caves. |
 | Can a replay step backward? | Yes. It starts over and runs quickly to the action before. |
-| How exactly does the random initializer roll? | A chance is a whole percent from 0 to 100. Cells are visited one row at a time, from south to north, and from west to east within a row. |
-| How are points written in a level file? | Each amount has its own line, such as `Points for Shoot: -20`. |
+| In what order does the random initializer visit the cells? | One row at a time, from south to north, and from west to east within a row. |
 
 ## Later
 
@@ -217,11 +239,11 @@ These wait until the rules are settled.
 
 | Question | Current Proposal |
 |---|---|
-| Is the player told that regenerating unwinnable mazes makes the real odds differ slightly from the stated percent chances? | Yes. |
 | Which map version is built first? | Nothing is proposed yet. |
 | What are the settings for an ordinary game? | Nothing is proposed yet. |
 | What is the architecture? | It is the one in the [design document](../docs/design.md), where each part not yet agreed is marked as a proposal. |
 | How much freedom does the builder get over classes and code structure? | It is decided after the documents and the whole project are designed. |
-| Which Java version, GUI library, and build tool are used? | Nothing is proposed yet. |
+| How is JSON read and written, and where are the library jars kept? | Use Jackson 2, because Java 16 has no JSON reader and Jackson 3 needs Java 17. The owner wants the jars kept in the repository, so that the internet is not needed. The details will be revisited later. |
+| Which GUI library and build tool are used? | Nothing is proposed yet. |
 | How is the repository checked before the build attempt? | A fresh Claude session reads only the repository and lists every question it would have to ask. Those gaps are filled first. |
 | What does each kind of game show the player? | Nothing is proposed yet. It is decided only that this varies by game. The manual's lines on what the player can't see stay as they are for now. |

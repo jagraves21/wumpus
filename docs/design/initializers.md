@@ -4,7 +4,7 @@
 
 ## Overview
 
-An initializer sets up a new game. It takes settings and produces two things, which it hands to the [base game](base-game.md):
+An initializer sets up a new game. It takes a [game file](game-files.md) and produces two things, which it hands to the [base game](base-game.md):
 
 - The Maze, Ready to Play
 - The [Game Info](#game-info), Which Tells the Player How the Maze Was Made
@@ -14,9 +14,9 @@ There are two initializers:
 | Initializer | How It Makes the Maze |
 | --- | --- |
 | Random | It fills the maze at random, from a chance or a count for each kind of thing. |
-| Hand-Designed | It reads a level file, in which a person has decided what is in every cell. |
+| Hand-Designed | It reads the rows of a maze in which a person has decided what is in every cell. |
 
-Both always produce the same maze from the same settings. [Replays](../design.md#saved-games-and-replays) depend on this, because a saved game holds the settings and not the maze.
+Both always produce the same maze from the same file. [Replays](../design.md#saved-games-and-replays) depend on this, because a saved random game holds the settings and the seed, but not the maze.
 
 This document uses the same [programming terms](base-game.md#overview) as the base game document, such as cell for chamber.
 
@@ -25,7 +25,7 @@ This document uses the same [programming terms](base-game.md#overview) as the ba
 These apply to both initializers. A maze that breaks one is never handed to the base game.
 
 - The maze is at least 4 by 4 cells and at most 20 by 20. The width and height can be different.
-- There is exactly one starting cell, and it is empty.
+- There is exactly one starting cell, and it is empty. It can be any cell in the maze.
 - A cell holds at most one of each kind of thing: one Wumpus, one pit, one treasure, and one Supmuw.
 - A pit and a treasure never share a cell.
 - A blocked cell holds nothing.
@@ -34,18 +34,9 @@ These apply to both initializers. A maze that breaks one is never handed to the 
 
 ### Settings
 
-| Setting | What It Can Be | Required |
-| --- | --- | --- |
-| Width and Height | From 4 to 20 Each | Yes |
-| Game Mode | Slay the Beasts! or Claim the Treasure! | Yes |
-| Arrows | A Count | Yes |
-| Seed | A Whole Number That Fits in a Java `long` | Yes |
-| Blocked Cells, Pits, Treasures, Wumpuses, and Supmuws | A Chance or a Count for Each | Yes |
-| Points | An Amount for Each Action and Event | No, the Defaults Are Used |
+The settings are in the [game file](game-files.md#random-mazes). They are the game mode, the arrows, the starting cell and direction, the points, the width and height, the seed, and an amount for each kind of thing: blocked cells, pits, treasures, Wumpuses, and Supmuws.
 
-Each kind of thing has one amount, which is either a chance or a count, and never both. Different kinds can use different ones. For example, a maze can have a 20% chance of a pit in each cell and exactly 5 Wumpuses.
-
-The player starts in the southwest corner, facing north.
+Each amount is either a chance or a count, and never both. Different kinds can use different ones. For example, a maze can have a 0.2 chance of a pit in each cell and exactly 5 Wumpuses.
 
 ### Settings That Are Refused
 
@@ -63,9 +54,9 @@ Settings that can never work are refused right away, with a reason. Examples are
 4. If it is not, or if there was no room for everything, throw it away and go back to step 2 with the same generator.
 5. After 1,000 failed mazes, stop with an error that says the settings do not work.
 
-A cell is allowed to hold a thing if that would not break a [rule](#rules-for-every-maze). When a kind of thing has a chance, each allowed cell gets its own roll. When it has a count, that many allowed cells are picked at random.
+A cell is allowed to hold a thing if that would not break a [rule](#rules-for-every-maze). When a kind of thing has a chance, each allowed cell gets its own roll, and the thing is placed if `random.nextDouble() < chance`. When it has a count, that many allowed cells are picked at random. An amount of 0 is skipped without using any random numbers.
 
-**Proposal:** a chance is a whole percent from 0 to 100. Cells are visited one row at a time, from south to north, and from west to east within a row.
+**Proposal:** cells are visited one row at a time, from south to north, and from west to east within a row.
 
 ### The Same Seed Gives the Same Maze
 
@@ -73,6 +64,7 @@ The same settings and seed must give the same maze on any computer and in any ve
 
 - Every random choice comes from the one generator, including the choices for mazes that are thrown away.
 - The generator is `java.util.Random`, because its documentation specifies the exact algorithm.
+- A chance is [never rounded](game-files.md#amounts) when it is saved. A client can round it to show it to a person, such as 0.2 as 20%.
 - The order in which cells are visited is always the same. It never depends on something with no fixed order, such as a `HashSet`.
 
 Any change to how a maze is filled or checked can change which maze a seed gives, and old replays of random mazes then stop working.
@@ -100,47 +92,9 @@ The player can always walk back to the starting cell the way they came, so the c
 
 ## The Hand-Designed Initializer
 
-The level file holds the whole game: the game mode, the arrows, the points, and the maze. The initializer needs no other settings.
+The maze is drawn in the [game file](game-files.md#designed-mazes), which a person can make in the [level editor](level-editor.md), or write in a text editor and finish with the [hash tool](game-files.md#the-hash). The file also holds the rest of the game: the game mode, the arrows, the starting cell and direction, and the points.
 
-### The Level File
-
-A level is a plain text file. A person can write it in any text editor, or make it in the [level editor](level-editor.md). The settings come first, then a blank line, and then a picture of the maze with north at the top.
-
-```text
-Name: The First Cave
-Mode: Claim the Treasure!
-Arrows: 2
-
-.   .   T   .   .
-.   #   .   WT  .
-.   .   S   .   P
-.   P   .   .   .
-@   .   .   .   .
-```
-
-| Setting | Required | If It Is Left Out |
-| --- | --- | --- |
-| Mode | Yes | The level is refused. |
-| Arrows | Yes | The level is refused. |
-| Name | No | The level has no name. |
-| Facing | No | The player faces north. |
-| Points | No | The default points are used. |
-
-**Proposal:** each amount of points has its own line, such as `Points for Shoot: -20`. Any that are left out use the defaults.
-
-| Symbol | What Is in the Cell |
-| --- | --- |
-| `.` | Nothing |
-| `@` | The Starting Cell |
-| `#` | A Blocked Cell |
-| `W` | A Wumpus |
-| `S` | A Supmuw |
-| `P` | A Pit |
-| `T` | A Treasure |
-
-Cells are separated by one or more spaces. Letters are combined when things share a cell, so `WT` is a Wumpus guarding a treasure. The width and height come from the picture, and every row must have the same number of cells. The starting cell can be anywhere.
-
-A file with a mistake is refused, with a message that says what is wrong and where.
+The initializer reads the rows, checks them, and counts what is in the maze for the [game info](#game-info).
 
 ### Levels That Cannot Be Won
 
@@ -163,23 +117,20 @@ The game info is what the player is told about the setup. The initializer create
 | Maze Size | 8 Wide, 6 High |
 | Starting Cell and Direction | Column 0, Row 0, Facing North |
 | Arrows | 3 |
-| Pits | 20% Chance in Each Cell |
-| Treasures | Exactly 5 |
-| Wumpuses | Exactly 2 |
-| Blocked Cells | 10% Chance in Each Cell |
+| Pits | `0.2`, Which Is a Chance for Each Cell |
+| Treasures | `5`, Which Is a Count |
+| Wumpuses | `2`, Which Is a Count |
+| Supmuws | `"?"`, Because the Game File Hides It |
+| Blocked Cells | `0.1`, Which Is a Chance for Each Cell |
 | Points | Every Action and Event, with Its Amount |
 
-Each amount is marked as either a chance or a count, whichever the initializer was given. For a hand-designed level, every amount is a count. This is mostly for AI players, which can use it in their calculations, but human players may want to see it too.
+Each amount is a single number, which is a chance or a count by the [same rule](game-files.md#amounts) as in a game file. For a hand-designed level, the initializer counts what is in the maze, so every amount is a count. This is mostly for AI players, which can use it in their calculations, but human players may want to see it too.
 
-The game info never holds the seed, or a chance or a count for Supmuws. The points still include the ones for food and for killing a Supmuw, as the manual does.
+A game file can [hide](game-files.md#hidden) any of these amounts. The player is then told `"?"` instead.
 
-**Proposal:** the player is told that a chance is the chance before unwinnable mazes are thrown away, because throwing mazes away shifts the real odds slightly.
+Most games will probably hide the Supmuws, to keep them a secret. The points still include the ones for food and for killing a Supmuw, as the manual does.
 
-## The Maze as Text
-
-A maze can be written out as text, in the same format as the picture in a level file. A saved game holds a SHA-256 hash of this text for a random maze, to check that a replay has built the same one.
-
-The same maze must always give the same text, so there is exactly one space between cells, letters that share a cell are always in the order `W`, `S`, `P`, and `T`, and every row ends with a single newline character. The text is encoded as UTF-8.
+The game info never holds the seed.
 
 ## Still to Settle
 
